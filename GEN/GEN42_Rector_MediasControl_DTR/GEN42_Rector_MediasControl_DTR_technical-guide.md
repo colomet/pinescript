@@ -1,11 +1,11 @@
-# [GEN42 Rector] Control SMAs: 6/70/200 (Trullas) · Guía técnica
+# [GEN42 Trend] Control SMAs: 6/70/200 · Guía técnica
 
 Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configuración, en la guía operativa.
 
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Agrupación y períodos de David Trullás, citados por cortesía; el código es propio. Los períodos 6, 70 y 200 son `[Aportado]` |
-| Script | Versión 0.1.0.0 (ver control de cambios) |
+| Script | Versión 0.1.1.0 (ver control de cambios) |
 
 ---
 
@@ -78,6 +78,10 @@ Cada media aparece cuando hay N velas cargadas: antes de eso no tiene valor.
 
 Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificación propia · `[Aportado]` = de terceros · `[Elaboración]` = extensión editorial · `[Hueco declarado]` = la fuente lo tiene y el código no.
 
+## Tipo de media
+
+Las tres medias son `ta.sma` de TradingView: suma de las últimas N velas dividida entre N. Pesos iguales; retraso medio de (N−1)/2 velas. Comparación con las demás medias del lote: ver la guía operativa, apartado «Tipo de media y comparación con otros scripts».
+
 ## Control de cambios
 
 | Versión | Fecha | Cambios |
@@ -87,3 +91,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-14 | Descrita como agrupación de tres SMA |
 | 0.3.1.0 | 2026-11-15 | «Del cierre» pasa a «de la fuente elegida (por defecto, el cierre)», según el código |
 | 0.4.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.0.0. Cifras y descripción de las líneas contrastadas con el código original de Trullás |
+| 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Título sin «Rector» ni autor: script 0.1.1.0. |

@@ -3,10 +3,10 @@
 // © colomet 2026
 
 //@version=6
-indicator("[GEN74 Management] Follow-up SMAs 20/50/150", shorttitle = "GEN74 Follow-up SMAs", overlay = true)
+indicator("[GEN72 Management] Follow-up SMAs 20/50/150", shorttitle = "GEN72 Follow-up SMAs", overlay = true)
 
 // ————— About
-// Versión: 0.1.1.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.1.2.1 · Explicit Versioning (W.X.Y.Z) · 25/11/2026
 // Qué es: tres medias móviles simples (SMA) del cierre, calculadas sobre velas semanales y dibujadas sobre el
 // precio: corta (20, verde), media (50, amarilla) y larga (150, roja). Son los tramos de seguimiento de una
 // posición según Goat Academy: la corta marca la salida, la media la entrada y la larga el filtro de fondo.
@@ -17,9 +17,7 @@ indicator("[GEN74 Management] Follow-up SMAs 20/50/150", shorttitle = "GEN74 Fol
 // que cierre la semana.
 // Fuente: Felix, Goat Academy. Periodos 20, 50 y 150 y su uso: parámetros del autor, sin fuente que los fije en
 // este script. Cálculo con ta.sma de TradingView.
-// Créditos: adaptación del script «Tríada de Medias Semanales (20 / 50 / 150)» de Felix (Goat Academy). Mejoras:
-// estructura del lote, ajustes con límites, constantes, ficha en ajustes y comentarios. El cálculo es el del
-// original.
+// Créditos: código propio; los periodos y su uso proceden de Felix (Goat Academy).
 // Marcas: sin marca = regla de la fuente.
 // [Aportado] Periodos 20, 50 y 150 y los usos de salida, entrada y filtro: de Goat Academy, sin fuente que los
 // fije en este script.
@@ -67,7 +65,7 @@ string infoInput = input.text_area("Tres SMA calculadas en semanal y dibujadas s
 
 // ————— Calculations
 // Medias sobre velas semanales, para que se vean igual con el gráfico en diario o intradía. Misma llamada que el
-// original: request.security sin desplazamiento.
+// request.security sin desplazamiento.
 float smaShort = request.security(syminfo.tickerid, TF_WEEKLY, ta.sma(close, shortLenInput))
 float smaMid = request.security(syminfo.tickerid, TF_WEEKLY, ta.sma(close, midLenInput))
 float smaLong = request.security(syminfo.tickerid, TF_WEEKLY, ta.sma(close, longLenInput))
