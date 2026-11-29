@@ -3,11 +3,11 @@
 // © colomet 2026
 
 //@version=6
-indicator("[GEN42 Rector] Control SMAs: 6/70/200 (Trullas)", shorttitle = "GEN42 Control SMAs", overlay = true, precision = 2)
+indicator("[GEN42 Trend] Control SMAs: 6/70/200", shorttitle = "GEN42 Control SMAs", overlay = true, precision = 2)
 
 // ————— About
 // Datos del script: versión, qué es, fuente, créditos y marcas. Sin enlaces ni referencias privadas.
-// Versión: 0.1.0.0 (Explicit Versioning W.X.Y.Z) · 2026-11-14
+// Versión: 0.1.1.0 (Explicit Versioning W.X.Y.Z) · 2026-11-25
 // Qué es: tres medias móviles simples (SMA) del precio en un solo script: rápida, media y lenta.
 //   Se dibujan sobre las velas. No emite señales ni alertas.
 // Fuente: media aritmética de las últimas N velas. Indicador estándar. Los periodos 6, 70 y 200

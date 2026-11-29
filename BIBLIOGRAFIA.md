@@ -60,9 +60,9 @@ Algunas reglas de los libros las atribuyen a otros autores. Aquí se mencionan p
 | GEN21 Amplitud S&P 500 | Sin autor concreto | Código propio. Los símbolos S5FI y S5TH y los niveles 30/50/70 son convención técnica de uso general. |
 | GEN41 Rector Canal de regresión largo plazo | okhanLAB, sobre el Linear Regression Channel de TradingView | Parte del código original, con su licencia (MPL 2.0). Añade las bandas de dispersión, el inicio fijo, automático o por fecha, una tabla en el gráfico y alertas. |
 | GEN42 Rector Medias de control | David Trullás | Agrupación de tres medias simples y sus periodos por defecto (6, 70 y 200), citados por cortesía. El código es propio. |
-| GEN44 Rector EMA 50 | TradingView, indicador integrado «Moving Average Exponential» | Plantilla oficial sin cambios de cálculo; el periodo por defecto pasa a 50. El periodo 50 no tiene fuente confirmada. |
+| GEN43 Rector EMA 50 | TradingView, indicador integrado «Moving Average Exponential»; periodo 50 de Alex Ruiz | Plantilla oficial sin cambios de cálculo; el periodo por defecto pasa a 50 (Alex Ruiz). |
 | GEN71 Gestión SMMA 150 | Felix Prehn, Goat Academy (canal «Felix and Friends») | Criterio de salida al cortar la media de 150 sesiones, de un vídeo sin identificar. El código es propio. Tipo de media (SMMA) sin confirmar contra el vídeo. |
-| GEN74 Gestión Seguimiento SMA | Felix, Goat Academy, script «Tríada de Medias Semanales (20 / 50 / 150)» | Adaptación: periodos 20, 50 y 150 y su uso. Añade estructura, ajustes con límites y comentarios; el cálculo es el del original. |
+| GEN72 Gestión Seguimiento SMA | Felix, Goat Academy | Periodos 20, 50 y 150 y su uso. Código propio. |
 | GEN81 Pack RSI y MACD | David Trullás, script «RSI y MACD Completo» | Adaptación. El script original no declara licencia. Añade estructura, ayudas en los ajustes y línea cero ajustable; el cálculo es el del original. |
 | GEN82 Pack Estocástico y RSI | Pablo Gil, script «Estocástico + RSI Unificados» | De Gil solo vienen los parámetros (estocástico 18-9-5 y RSI 14); el código es propio. |
 

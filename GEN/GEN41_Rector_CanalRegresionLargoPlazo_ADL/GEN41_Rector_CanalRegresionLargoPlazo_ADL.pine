@@ -1,23 +1,33 @@
 // This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
-// © okhanLAB (original) · modificado para el lote [GEN41 Trend]
-
-// Versión: 1.6.2.0 · Explicit Versioning (W.X.Y.Z)
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
 
 //@version=6
-indicator("[GEN41 Trend] Long-term linear regression channel (300 bars) {1 sigma / 90-95-99 % dispersion} (okhanLAB)", shorttitle="GEN41 LinReg channel", overlay = true, max_bars_back = 5000)
+indicator("[GEN41 Trend] Long-term linear regression channel (300 bars) {1 sigma / 90-95-99 % dispersion}", shorttitle="GEN41 LinReg channel", overlay = true, max_bars_back = 5000)
 
-// -- Qué es ---------------------------------------------------------------
-// Canal de regresión lineal: la recta que mejor encaja con los cierres de un
-// tramo y dos bandas a su alrededor. Por defecto el tramo tiene largo fijo (300
-// barras); con Inicio = Automático empieza en la última vela de mucho volumen.
-//
-// -- Fuente ----------------------------------------------------------------
-// Origen: okhanLAB, sobre el Linear Regression Channel de TradingView.
-// [Aportado]: no es de Cava, no hay capítulo ni página que citar.
-// Cifras: 70 y 300 son del original [Aportado]. z = 1,6449 / 1,9600 / 2,5758
-// son cuantiles de la normal [Verificado: cálculo]. Resto del diseño: [Propuesta].
-// [Hueco declarado] Con menos de 3 barras de historial no se dibuja el canal.
-// -------------------------------------------------------------------------
+// ————— About
+// Versión: 1.8.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Qué es: canal de regresión lineal: la recta que mejor encaja con los cierres de un tramo y dos bandas a su
+//   alrededor. De serie, el tramo es de largo fijo (300 barras) y termina en el último cierre semanal; con
+//   Inicio = Automático empieza en la última vela de mucho volumen. Es el canal de largo plazo.
+// Cómo se lee: recta = tendencia media. Banda interior = 1 sigma, unos 2 de cada 3 cierres. Banda exterior = 90,
+//   95 o 99 % de los cierres del tramo. El panel dice R, barras, modo, a cuántas sigmas está el precio, avisos y
+//   fechas. Es dispersión, no previsión: hacia delante, la banda del 95 % contiene unos 3 de cada 4 cierres de
+//   la semana siguiente.
+// Datos y marco: gráfico actual, diario o semanal (300 barras son unos 14 meses en diario y unos 6 años en
+//   semanal). No pide símbolos externos. El volumen solo se usa con Inicio = Automático.
+// Fuente: okhanLAB, indicador «Linear Regression Channel - Auto Volume Based» de TradingView, sobre el Linear
+//   Regression Channel de TradingView. No procede de Cava: no hay capítulo ni página que citar.
+// Créditos: la base del código es de okhanLAB, con licencia Mozilla Public License 2.0 (el aviso de licencia de
+//   arriba se mantiene). Rediseño de colomet: inicio fijo, por volumen o por fecha; final en el último cierre
+//   semanal, hoy o fecha fija; panel con R, sigmas y fechas; líneas proyectadas una semana; aviso de mezcla de
+//   regímenes; alertas; modo verificación.
+// Marcas: sin marca = regla de la fuente.
+//   [Aportado] 70 y 300 barras: cifras del original de okhanLAB, no de Cava.
+//   [Verificado: cálculo] z = 1,6449 / 1,9600 / 2,5758: cuantiles de la normal.
+//   [Propuesta] resto del diseño: modos de inicio y final, panel, aviso de mezcla, proyección y alertas.
+//   [Hueco declarado] con menos de 3 barras de historial no se dibuja el canal.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
 
 // ————— Constants
 float Z_90 = 1.6449
@@ -50,7 +60,7 @@ int minLengthInput = input.int(300, "Longitud mínima (barras)", minval = 3, max
 
 string GRP_SEARCH = "2 · Búsqueda de la vela de volumen (solo con Inicio = Automático)"
 int maxLengthInput = input.int(600, "Ventana de volumen (barras)", minval = 5, maxval = 1000, group = GRP_SEARCH, tooltip = "Solo con Inicio = Automático. Hasta cuántas barras atrás busca la vela de más volumen. La zona de búsqueda va de ahí hasta la barra de la Longitud mínima.\n• Más grande: puede anclarse en sucesos antiguos y el canal sale más largo.\n• Más pequeña: solo mira lo reciente.\nDebe ser mayor que la mínima. De serie, 600 ≈ 28 meses en diario.")
-string recentModeInput = input.string(REC_FIXED, "Si la vela más fuerte es muy reciente", options = [REC_FIXED, REC_OLDER], group = GRP_SEARCH, tooltip = "Solo con Inicio = Automático. La vela de más volumen es «muy reciente» si está a menos barras que la Longitud mínima: un canal desde ella sería demasiado corto. Qué hacer entonces:\n• Usar el canal de la mínima: se ignora esa vela y se dibuja el canal de la Longitud mínima. Es lo que mejor funcionó en el estudio de la bitácora (D8).\n• Buscar la mayor anterior a la mínima: se busca otra vela de más volumen, más antigua, en la zona sombreada, y se dibuja el más recto entre el canal desde ella y el de la mínima.\nEn el gráfico: ▼ naranja = vela de la que arranca el canal; ▼ gris = vela de más volumen que no se usa; ◆ gris = la más fuerte, descartada por reciente.")
+string recentModeInput = input.string(REC_FIXED, "Si la vela más fuerte es muy reciente", options = [REC_FIXED, REC_OLDER], group = GRP_SEARCH, tooltip = "Solo con Inicio = Automático. La vela de más volumen es «muy reciente» si está a menos barras que la Longitud mínima: un canal desde ella sería demasiado corto. Qué hacer entonces:\n• Usar el canal de la mínima: se ignora esa vela y se dibuja el canal de la Longitud mínima. Es lo que mejor funcionó en el estudio previo del autor.\n• Buscar la mayor anterior a la mínima: se busca otra vela de más volumen, más antigua, en la zona sombreada, y se dibuja el más recto entre el canal desde ella y el de la mínima.\nEn el gráfico: ▼ naranja = vela de la que arranca el canal; ▼ gris = vela de más volumen que no se usa; ◆ gris = la más fuerte, descartada por reciente.")
 
 string GRP_END = "3 · Final del canal"
 string endModeInput = input.string(END_WEEK, "Final del canal", options = [END_WEEK, END_TODAY, END_DATE], group = GRP_END, tooltip = "Dónde termina el canal.\n• Último cierre semanal (de serie): la última barra de la última semana completa. No cambia hasta que cierre la siguiente; si la semana ya cerró (fin de semana), termina en la última barra. Una raya punteada azul marca el final. No da alertas; el panel dice a cuántas sigmas está hoy.\n• Hoy: la última barra; se recalcula con cada dato. Es el único final con alertas.\n• Fecha fija: la última barra con fecha igual o anterior a la Fecha final. Sirve para comprobar después si lo ocurrido estaba previsto; activa Extender líneas a la derecha para ver el precio posterior.")
@@ -505,9 +515,9 @@ bool backFromAbove = barstate.islast and alertsOn and prevAbove and close <= upp
 bool backFromBelow = barstate.islast and alertsOn and prevBelow and close >= lowerEnd2
 bool crossUp = barstate.islast and alertsOn and close[1] < prevEnd and close >= endPrice
 bool crossDown = barstate.islast and alertsOn and close[1] > prevEnd and close <= endPrice
-alertcondition(newAbove, "44 LinReg · sale por encima de la banda exterior", "{{ticker}}: el precio sale por encima de la banda exterior del canal de regresión. Dispersión, no previsión. [Aportado] [Propuesta]")
-alertcondition(newBelow, "44 LinReg · sale por debajo de la banda exterior", "{{ticker}}: el precio sale por debajo de la banda exterior del canal de regresión. Dispersión, no previsión. [Aportado] [Propuesta]")
-alertcondition(backFromAbove, "44 LinReg · vuelve a la banda desde arriba", "{{ticker}}: el precio vuelve dentro de la banda exterior del canal de regresión desde arriba. Dispersión, no previsión. [Aportado] [Propuesta]")
-alertcondition(backFromBelow, "44 LinReg · vuelve a la banda desde abajo", "{{ticker}}: el precio vuelve dentro de la banda exterior del canal de regresión desde abajo. Dispersión, no previsión. [Aportado] [Propuesta]")
-alertcondition(crossUp, "44 LinReg · cruza la recta central hacia arriba", "{{ticker}}: el precio cruza la recta central del canal de regresión hacia arriba. Dispersión, no previsión. [Aportado] [Propuesta]")
-alertcondition(crossDown, "44 LinReg · cruza la recta central hacia abajo", "{{ticker}}: el precio cruza la recta central del canal de regresión hacia abajo. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(newAbove, "GEN41 LinReg · sale por encima de la banda exterior", "{{ticker}}: el precio sale por encima de la banda exterior del canal de regresión. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(newBelow, "GEN41 LinReg · sale por debajo de la banda exterior", "{{ticker}}: el precio sale por debajo de la banda exterior del canal de regresión. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(backFromAbove, "GEN41 LinReg · vuelve a la banda desde arriba", "{{ticker}}: el precio vuelve dentro de la banda exterior del canal de regresión desde arriba. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(backFromBelow, "GEN41 LinReg · vuelve a la banda desde abajo", "{{ticker}}: el precio vuelve dentro de la banda exterior del canal de regresión desde abajo. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(crossUp, "GEN41 LinReg · cruza la recta central hacia arriba", "{{ticker}}: el precio cruza la recta central del canal de regresión hacia arriba. Dispersión, no previsión. [Aportado] [Propuesta]")
+alertcondition(crossDown, "GEN41 LinReg · cruza la recta central hacia abajo", "{{ticker}}: el precio cruza la recta central del canal de regresión hacia abajo. Dispersión, no previsión. [Aportado] [Propuesta]")

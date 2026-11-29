@@ -1,11 +1,11 @@
-# [GEN44 Trend] EMA 50 + smoothing · Guía técnica
+# [GEN43 Trend] EMA 50 + smoothing · Guía técnica
 
 Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configuración, en la guía operativa.
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Indicador integrado «Moving Average Exponential» de TradingView, con la longitud por defecto cambiada a 50. No es autoría propia ni de Cava. El periodo 50 es `[Aportado]` y no tiene fuente confirmada |
-| Script | Versión 0.1.1.0, estable (archivo `GEN44_Rector_EMA50.pine`) |
+| Procedencia | GEN. Indicador integrado «Moving Average Exponential» de TradingView, con la longitud por defecto cambiada a 50. No es autoría propia ni de Cava. El periodo 50 es `[Aportado]`, de Alex Ruiz |
+| Script | Versión 0.1.2.1, estable (archivo `GEN43_Rector_EMA50.pine`) |
 | Probada en TradingView | Sí (Antonio, 22/11/2026) |
 | Validada en conector | No (límite de cuota diaria) |
 
@@ -18,14 +18,14 @@ La media móvil exponencial (EMA) de 50 velas del precio, dibujada sobre el prec
 ## Qué dice la fuente
 
 - **Base** `[Aportado]`: según la cabecera del script, el indicador integrado «Moving Average Exponential» de TradingView (plantilla oficial). El único cambio de cálculo es la longitud por defecto, 50.
-- **Periodo 50** `[Aportado]`: sin fuente confirmada. El código que Antonio tenía en TradingView mencionaba, sin verificar, a Alex Ruiz como posible origen; la v0.1.1.0 no lo cita.
+- **Periodo 50** `[Aportado]`: de Alex Ruiz (confirmado por Antonio, 25/11/2026). Sin enlace a su publicación `[Por confirmar]`.
 - **No es de Cava:** según el código anterior, ni «El arte de especular» ni «Sistemas de especulación en bolsa» definen una EMA de 50 general sobre el precio. Esa afirmación y la referencia a una media de 25/50 días del bono americano (SEB, «p. ~144») salen del comentario del código anterior y no se han comprobado contra el libro `[Por confirmar]`.
 
 **Cifras del script y su origen**
 
 | Cifra | Valor | Origen |
 |---|---|---|
-| Longitud de la EMA | 50 velas (mínimo 1) | `[Aportado]`: sin fuente confirmada |
+| Longitud de la EMA | 50 velas (mínimo 1) | `[Aportado]`: de Alex Ruiz |
 | Serie de precio | El cierre, ajustable | De la plantilla de TradingView |
 | Desplazamiento | 0 (de −500 a 500) | De la plantilla de TradingView |
 | Suavizado: longitud | 14 | De la plantilla de TradingView |
@@ -64,7 +64,7 @@ La media móvil exponencial (EMA) de 50 velas del precio, dibujada sobre el prec
 ## Qué NO dice
 
 - No da entradas ni salidas y no tiene alertas.
-- El periodo 50 no tiene respaldo de fuente.
+- El periodo 50 es de Alex Ruiz; no hay enlace a su publicación.
 - No tiene respaldo de Cava.
 
 ---
@@ -73,11 +73,16 @@ La media móvil exponencial (EMA) de 50 velas del precio, dibujada sobre el prec
 
 Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificación propia · `[Aportado]` = de terceros · `[Elaboración]` = extensión editorial · `[Hueco declarado]` = la fuente lo tiene y el código no.
 
+## Tipo de media
+
+La media base es `ta.ema`: cada vela nueva pesa 2/(N+1). El suavizado opcional aplica sobre la EMA un `ta.sma`, `ta.ema`, `ta.rma`, `ta.wma` o `ta.vwma`. Comparación con las demás medias del lote: ver la guía operativa, apartado «Tipo de media y comparación con otros scripts».
+
 ## Control de cambios
 
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-11-15 | Creación, a partir del código legado 0.1.0.0 (nombre GEN72) |
 | 0.2.0.0 | 2026-11-21 | Plantilla estándar para el código legado 0.1.0.0 |
-| 0.3.0.0 | 2026-11-22 | Renombrada a GEN44 Trend. Describe el código 0.1.1.0. Las citas del código anterior (Cava, SEB p. ~144) siguen sin comprobar contra el libro |
+| 0.3.0.0 | 2026-11-22 | Renombrada a GEN43 Trend. Describe el código 0.1.1.0. Las citas del código anterior (Cava, SEB p. ~144) siguen sin comprobar contra el libro |
 | 0.4.0.0 | 2026-11-22 | Script declarado estable y probado en TradingView por Antonio; campos «Probada» y «Validada en conector»; pasa a la carpeta del repo en Drive |
+| 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |

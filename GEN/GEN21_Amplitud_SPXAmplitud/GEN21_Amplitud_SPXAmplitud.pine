@@ -7,7 +7,7 @@ indicator("[GEN21 Breadth] SPX vs S5FI/S5TH: divergence {50d/200d}", shorttitle 
  precision = 1)
 
 // ————— About
-// Versión: 0.1.1.0 (Explicit Versioning W.X.Y.Z) · 2026-11-21.
+// Versión: 0.1.2.0 (Explicit Versioning W.X.Y.Z) · 2026-11-25.
 // Qué es: panel de amplitud del S&P 500. Dibuja el % de valores sobre su media de 50 sesiones (S5FI) y de 200
 // (S5TH) y marca cuando el índice hace máximos (o mínimos) de la ventana mientras la amplitud no lo
 // acompaña: divergencia.
@@ -78,12 +78,14 @@ bool dataOk = not na(s5fi) and not na(s5th) and not na(indexClose)
 
 // Divergencia bajista: índice en máximos de la ventana y amplitud por debajo de donde estaba hace N velas.
 // Basta con que caiga UNA de las dos series (S5FI o S5TH).
-bool indexAtHigh = dataOk and indexClose >= ta.highest(indexClose, windowInput)
+float indexHighest = ta.highest(indexClose, windowInput) // Fuera de la condición: se calcula en todas las velas
+float indexLowest = ta.lowest(indexClose, windowInput)
+bool indexAtHigh = dataOk and indexClose >= indexHighest
 bool breadthFalls = dataOk and (s5fi < s5fi[windowInput] or s5th < s5th[windowInput])
 bool bearishDiv = indexAtHigh and breadthFalls
 
 // Divergencia alcista: simétrica [Elaboración]. Basta con que suba UNA de las dos series.
-bool indexAtLow = dataOk and indexClose <= ta.lowest(indexClose, windowInput)
+bool indexAtLow = dataOk and indexClose <= indexLowest
 bool breadthRises = dataOk and (s5fi > s5fi[windowInput] or s5th > s5th[windowInput])
 bool bullishDiv = indexAtLow and breadthRises
 

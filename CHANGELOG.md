@@ -35,6 +35,95 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN41 1.8.0.0 - 2026-11-25 ==
+
+ * UPDATE
+ * Cambia el título a «[GEN41 Trend] Long-term linear regression channel (300 bars) {1 sigma / 90-95-99 % dispersion}», sin autor
+ * Pone el prefijo del script a las alertas
+ * Estandariza la cabecera (© colomet 2026, bloque About); okhanLAB queda como base en Créditos, con su licencia MPL 2.0
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN43 0.1.2.1 - 2026-11-25 ==
+
+ * UPDATE
+ * Cita a Alex Ruiz como origen del periodo 50 en cabecera, ficha y guías
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_EMA50.pine
+user-guide.md
+technical-guide.md
+BIBLIOGRAFIA.md
+
+== GEN72 0.1.2.1 - 2026-11-25 ==
+
+ * UPDATE
+ * Cita a Felix (Goat Academy) solo como fuente de información; sin enlace ni adaptación, código propio
+
+= Archivos revisados =
+-----------------------
+GEN72_Gestion_SeguimientoSMA_GOA.pine
+user-guide.md
+technical-guide.md
+BIBLIOGRAFIA.md
+
+== GEN42 0.1.1.0 - 2026-11-25 ==
+
+ * UPDATE
+ * Cambia el título a «[GEN42 Trend] Control SMAs: 6/70/200», sin «Rector» ni autor
+
+= Archivos revisados =
+-----------------------
+GEN42_Rector_MediasControl_DTR.pine
+user-guide.md
+technical-guide.md
+
+== GEN21 0.1.2.0 - 2026-11-25 ==
+
+ * CORRECTIONS
+ * Calcula ta.highest y ta.lowest fuera de la condición, en todas las velas (aviso del validador de TradingView)
+
+= Archivos revisados =
+-----------------------
+GEN21_Amplitud_SPXAmplitud.pine
+
+== GEN43 0.1.2.0 - 2026-11-25 ==
+
+ * CORRECTIONS
+ * Calcula las medias y la desviación típica en todas las velas, sin llamarlas dentro de switch ni de condiciones (6 avisos del validador de TradingView)
+
+ * RESTRUCTURED
+ * Renumera el script de GEN44 a GEN43; cambian el título, el título corto, la carpeta y los archivos
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_EMA50.pine
+user-guide.md
+technical-guide.md
+
+== GEN72 0.1.2.0 - 2026-11-25 ==
+
+ * RESTRUCTURED
+ * Renumera el script de GEN74 a GEN72; cambian el título, el título corto, la carpeta y los archivos
+
+= Archivos revisados =
+-----------------------
+GEN72_Gestion_SeguimientoSMA_GOA.pine
+user-guide.md
+technical-guide.md
+
+== GEN71 0.1.2.0 - 2026-11-25 ==
+
+ * CORRECTIONS
+ * Calcula la SMA de arranque de la SMMA fuera del ternario (aviso del validador de TradingView)
+
+= Archivos revisados =
+-----------------------
+GEN71_Gestion_SMMA150_GOA.pine
+
 == JLC91 0.3.0.0 - 2026-11-22 ==
 
  * ADDITIONS

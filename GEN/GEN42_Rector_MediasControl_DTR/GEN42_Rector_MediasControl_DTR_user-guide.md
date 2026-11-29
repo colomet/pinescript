@@ -1,12 +1,12 @@
-# [GEN42 Rector] Control SMAs: 6/70/200 (Trullas) · Guía operativa
+# [GEN42 Trend] Control SMAs: 6/70/200 · Guía operativa
 
 Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía técnica.
 
 | Campo | Valor |
 |---|---|
-| Título en TradingView | `[GEN42 Rector] Control SMAs: 6/70/200 (Trullas)` |
+| Título en TradingView | `[GEN42 Trend] Control SMAs: 6/70/200` |
 | Nombre corto | `GEN42 Control SMAs` |
-| Script | Versión 0.1.0.0 (ver control de cambios) |
+| Script | Versión 0.1.1.0 (ver control de cambios) |
 
 ---
 
@@ -64,6 +64,38 @@ El del gráfico: el script no fuerza ninguno y las tres medias cuentan velas del
 
 ---
 
+## Tipo de media y comparación con otros scripts
+
+Este script usa tres SMA (6, 70 y 200 por defecto) sobre las velas del gráfico y el precio que elijas en «Fuente». Es la media más neutra: todas las velas pesan igual. Al cambiar de marco, las tres se recalculan con las velas del nuevo marco.
+
+**Los tres tipos**
+
+| Tipo | Cómo pesa cada vela | Cómo se comporta con la misma longitud N |
+|---|---|---|
+| SMA (simple) | Las últimas N velas pesan igual; la vela que sale de la ventana deja de contar de golpe | Retraso medio de (N−1)/2 velas |
+| EMA (exponencial) | Cada vela nueva pesa 2/(N+1) y las antiguas se olvidan poco a poco | Mismo retraso medio que la SMA, pero da más peso a lo último |
+| SMMA (suavizada) | Cada vela nueva pesa 1/N; se olvida más despacio que la EMA | La más lenta: equivale a una EMA de 2N−1 velas |
+
+**Cada script, de un vistazo**
+
+| Script | Tipo de media | Períodos por defecto | Velas que usa |
+|---|---|---|---|
+| GEN42 Control SMAs | SMA (simple) | 6, 70 y 200 | Las del gráfico |
+| GEN43 EMA 50 | EMA (exponencial); suavizado opcional encima | 50 | Las del gráfico |
+| GEN71 SMMA 150 | SMMA (suavizada, la RMA de TradingView) | 150 | Las del gráfico |
+| GEN72 Follow-up SMAs | SMA (simple) | 20, 50 y 150 | Siempre semanales, con el gráfico en el marco que sea |
+| JLC31 SMA + MACD | SMA (simple) | 10 y 40 | Siempre semanales |
+| JLC61 Price EMA20 | EMA (exponencial) | 20 | Las del gráfico |
+| JLC81 Price | EMA 20, 55 y 50; SMMA 150; SMA 3, 7 y 25 desplazadas | los citados | Las del gráfico |
+
+**Qué puedes hacer con los otros scripts**
+
+- **Misma longitud, otro tipo.** Para una media de 150 velas: SMA en GEN42 (poniendo 150 en la media lenta), EMA en GEN43 (longitud 150), SMMA en GEN71, o SMA semanal fija en GEN72.
+- **Imitar una SMMA con una EMA.** Una SMMA de N velas pesa lo mismo que una EMA de 2N−1 [Verificado: 1/N = 2/((2N−1)+1)]. Por ejemplo, la SMMA 150 de GEN71 se parece a una EMA 299 de GEN43; difiere solo en el arranque.
+- **Ver medias semanales sin cambiar de marco.** GEN72 (SMA 20/50/150) y JLC31 (SMA 10/40) calculan siempre en semanal. GEN42, GEN43, GEN71, JLC61 y JLC81 usan las velas del gráfico: al pasar de semanal a diario son otras medias, porque 150 velas semanales son casi 3 años y 150 diarias, unos 7 meses.
+- **Si necesitas la misma media en cualquier marco**, usa GEN72 o JLC31, o ajusta a mano la longitud (una semana son 5 sesiones) sabiendo que será una aproximación, sobre todo en la SMMA, cuyo valor depende del histórico cargado [Interpretación].
+- **Medias de Cava:** EMA 20 en JLC61 y, en JLC81, EMA 20/55 y SMMA 150 junto a las SMA 3, 7 y 25 desplazadas.
+
 ## Control de cambios
 
 | Versión | Fecha | Cambios |
@@ -73,3 +105,4 @@ El del gráfico: el script no fuerza ninguno y las tres medias cuentan velas del
 | 0.3.0.0 | 2026-11-14 | Ajustes del script 0.1.0.0: fuente, períodos, color y grosor |
 | 0.3.1.0 | 2026-11-15 | Añadidos el rango de períodos (1 a 1000), el rango de grosor (1 a 4) y el grupo «Info», según el código 0.1.0.0 |
 | 0.4.0.0 | 2026-11-21 | Rehecha con la plantilla estándar. Describe el código 0.1.0.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
+| 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media y comparación con otros scripts». Título sin «Rector» ni autor: script 0.1.1.0. |

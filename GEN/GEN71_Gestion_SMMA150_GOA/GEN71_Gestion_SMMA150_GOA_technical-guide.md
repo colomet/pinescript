@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Criterio externo, atribuido en la cabecera del script a Felix Prehn (Goat Academy, canal «Felix and Friends»). No es de Cava. La regla y el periodo son `[Aportado]`; la implementación es del propio script |
-| Script | Versión 0.1.1.0 (ver control de cambios) |
+| Script | Versión 0.1.2.0 (ver control de cambios) |
 
 ---
 
@@ -69,6 +69,10 @@ Es la recursión de la media suavizada de Wilder (SMMA, que TradingView también
 
 Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificación propia · `[Aportado]` = de terceros · `[Elaboración]` = extensión editorial · `[Hueco declarado]` = la fuente lo tiene y el código no.
 
+## Tipo de media
+
+La media es una recursión de Wilder (`ta.rma` en TradingView): cada vela nueva pesa 1/N. En el código se calcula a mano: arranca con la SMA de las primeras N velas y después `smma = (smma anterior × (N−1) + precio) / N`. Equivale a una EMA de 2N−1 velas. Comparación con las demás medias del lote: ver la guía operativa, apartado «Tipo de media y comparación con otros scripts».
+
 ## Control de cambios
 
 | Versión | Fecha | Cambios |
@@ -76,3 +80,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Creación, a partir del código legado 0.1.0.0 |
 | 0.2.0.0 | 2026-11-21 | Plantilla estándar para el código legado 0.1.0.0 |
 | 0.3.0.0 | 2026-11-22 | Describe el código 0.1.1.0. Autor del criterio (Felix Prehn) y tipo de media SMMA con su duda; peso de la SMMA corregido respecto a la cabecera antigua (igual que la SMA, casi la mitad que la EMA) |
+| 0.4.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |
