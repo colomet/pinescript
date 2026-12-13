@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC12 Sentiment] Put/Call ratio + Bollinger bands` |
 | Nombre corto | `JLC12 PutCall` |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -44,7 +44,7 @@ La fuente mide en diario. En semanal el script calcula lo mismo con velas semana
 | Put/Call | Línea verde, grosor 2 | Cierre del ratio |
 | Suavizado `[Aportado]` | Línea verde clara, grosor 1 | Media simple del ratio |
 | Bollinger superior e inferior | Líneas grises con relleno gris claro | Bandas de 20 sesiones y desviación 2 |
-| Bollinger base | Línea gris tenue | Media de 20 sesiones |
+| Bollinger base | Línea gris tenue | Media simple de 20 sesiones |
 | Suelo (1,13) y techo (0,52) | Líneas grises discontinuas | Niveles de giro del ratio global que da la fuente |
 | Extremo de miedo | Punto rojo, arriba del panel | Primer cierre del ratio sobre la banda superior |
 | Extremo de complacencia `[Elaboración]` | Punto verde, abajo del panel | Primer cierre del ratio bajo la banda inferior |
@@ -74,3 +74,4 @@ Diario, que es el marco de la fuente. En otros marcos el script pide el ratio en
 | 0.2.0.0 | 2026-11-21 | Versión para el código 1.0.0.0 |
 | 0.3.0.0 | 2026-11-21 | Rehecha con la plantilla estándar: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto, marcos temporales |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
+| 0.5.0.0 | 2026-12-07 | Alineada con el código 0.4.0.0: la media de las bandas es simple |

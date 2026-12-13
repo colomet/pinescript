@@ -7,7 +7,7 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
  overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 07/12/2026
 // Qué es: ratio put/call de la CBOE (Bolsa de Opciones de Chicago): volumen de opciones de venta dividido entre
 //   el de opciones de compra, con bandas de Bollinger de 20 sesiones y desviación 2. Se lee por opinión contraria.
 // Cómo se lee: ratio alto = miedo y suelo probable; ratio bajo = confianza y techo probable.
@@ -20,6 +20,8 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
 //   extremo de miedo con cierre sobre la banda superior de Bollinger de 20 sesiones y desviación 2 (p. 64).
 // Créditos: código propio, sin partes de terceros.
 // Marcas: sin marca = regla de la fuente.
+//   [Propuesta] tipo de media de las bandas: media simple (SMA). La fuente dice «media de 20 sesiones» sin tipo
+//   (p. 64); la media exponencial que cita Cava es la del Rydex Cash-Flow Ratio (p. 72), no la del put/call.
 //   [Aportado] suavizado SMA del ratio: Cava cita medias de 5 y 10 días (pp. 63 y 65); el script no usa los
 //   niveles que da para la de 5 días.
 //   [Elaboración] cierre bajo la banda inferior como extremo de complacencia: Cava describe esa zona (pp. 64-65)
@@ -30,7 +32,7 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
 // Cifras de la fuente: cap. II.2.4.1, pp. 63-64.
 const float PCC_NIVEL_SUELO = 1.13 // exceso de miedo: suelo probable a corto plazo (p. 63)
 const float PCC_NIVEL_TECHO = 0.52 // exceso de confianza: techo probable a corto plazo (p. 63)
-const int   PCC_BB_LENGTH   = 20   // media de 20 sesiones (p. 64)
+const int   PCC_BB_LENGTH   = 20   // media de 20 sesiones (p. 64); tipo de media simple [Propuesta]
 const float PCC_BB_MULT     = 2.0  // desviación 2 (p. 64)
 // [Aportado]: valor por defecto del suavizado; no es cifra de la fuente.
 const int   PCC_SUAVIZADO_LENGTH = 10

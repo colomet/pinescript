@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (regla de Cava, *El arte de especular*, apartados II.2.4 y II.2.4.1; en adelante EA) |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -36,6 +36,7 @@ Dibuja el ratio put/call de la CBOE (volumen de opciones de venta dividido entre
 | Nivel de techo | 0,52 | EA II.2.4.1, p. 63 |
 | Período de Bollinger | 20 sesiones (ajustable) | EA II.2.4.1, p. 64 |
 | Desviación de Bollinger | 2 (ajustable) | EA II.2.4.1, p. 64 |
+| Tipo de media de las bandas | Simple (SMA) | `[Propuesta]`: la p. 64 dice «media de 20 sesiones» sin tipo. La media exponencial de 20 y desviación 2 que cita Cava es la del Rydex Cash-Flow Ratio (p. 72), no la del put/call |
 | Suavizado | 10 sesiones (ajustable) | `[Aportado]`: Cava cita medias de 10 o 5 días (p. 63) pero no da regla con ellas |
 | Cierre bajo la banda inferior | — | `[Elaboración]`: Cava describe esa zona (p. 65), no una regla de cierre |
 
@@ -82,6 +83,7 @@ Dibuja el ratio put/call de la CBOE (volumen de opciones de venta dividido entre
 - No marca el máximo de miedo (cierre sobre la banda y regreso bajo ella al día siguiente), que Cava considera la señal significativa. `[Hueco declarado]`
 - No comprueba la tendencia del precio ni las pautas de agotamiento o los cruces de medias que la fuente pide mirar (pp. 64-65). `[Hueco declarado]`
 - No implementa la media de 5 días con sus niveles 1 y 0,55 (p. 65) ni el ratio de índices. `[Hueco declarado]`
+- Usa media simple en las bandas; la fuente no fija el tipo de media para el put/call (p. 64). `[Hueco declarado]`
 - No es confirmación fuerte de JLC11: ambos miden miedo por vías distintas; si coinciden en el extremo, el aviso gana peso. `[Elaboración]`
 
 ---
@@ -98,3 +100,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.2.0.0 | 2026-11-21 | Contrastada con EA II.2.4 y II.2.4.1 (pp. 62-65). Corregido: la regla de Bollinger está en la p. 64; el libro sí cita medias de 10 o 5 días y sí describe el lado de la confianza |
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 1.0.0.0. El lado de la confianza pasa a la p. 65 |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
+| 0.5.0.0 | 2026-12-07 | Contrastada de nuevo con EA (pp. 63-65 y 72). Añadido: tipo de media de las bandas (SMA) como `[Propuesta]`, con el aviso de que la media exponencial de Cava es la del Rydex (p. 72). Alineada con el código 0.4.0.0 (solo cabecera y comentario; señales iguales) |

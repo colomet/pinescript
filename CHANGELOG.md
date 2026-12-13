@@ -35,6 +35,120 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN41 1.14.0.0 - 2026-12-07 ==
+
+ * ADDITIONS
+ * Añade el ajuste «Escala del cálculo» (Lineal o Logarítmica): con Logarítmica, la recta y la sigma se calculan sobre el logaritmo del precio y las bandas se dibujan de vuelta en precio
+ * Añade el aviso de precios que no son mayores que cero con escala logarítmica
+ * ENHANCEMENTS
+ * La leyenda del gráfico muestra también la escala elegida
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+user-guide.md
+technical-guide.md
+
+== GEN41 1.12.2.0 - 2026-12-07 ==
+
+ * ENHANCEMENTS
+ * La leyenda del gráfico muestra solo Inicio, Final y Nivel de la banda, que valen en todos los modos
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+user-guide.md
+technical-guide.md
+
+== GEN41 1.12.1.0 - 2026-12-07 ==
+
+ * CORRECTIONS
+ * Oculta de la leyenda los valores de las entradas que no cambian con el modo
+ * Con M2 global, la fila «Búsqueda» y el aviso de inicio anterior al primer dato dicen lo que corresponde a M2
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.12.0.0 - 2026-12-07 ==
+
+ * UPDATE
+ * Longitud mínima de serie 1597 y ventana de volumen de serie 2584 (serie de Fibonacci), hasta 4900 barras; la serie de referencia va en sus ayudas
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+user-guide.md
+technical-guide.md
+
+== GEN41 1.10.0.0 - 2026-12-07 ==
+
+ * ADDITIONS
+ * Inicio «M2 global (desde mar-2020)»: fecha fija del giro de la M2 global, sin alertas
+ * UPDATE
+ * La fecha de inicio de serie pasa a 2020-03-01
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+user-guide.md
+technical-guide.md
+
+== GEN41 1.9.5.0 - 2026-12-06 ==
+
+ * ENHANCEMENTS
+ * Etiquetas de inicio y final más cortas (la fecha va en su ayuda) y marca de volumen sin texto
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.9.4.0 - 2026-12-06 ==
+
+ * UPDATE
+ * Quita «(300 bars)» del título, porque el largo se configura
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.9.3.0 - 2026-12-06 ==
+
+ * ENHANCEMENTS
+ * El nivel de la banda exterior muestra su equivalencia en sigma
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.9.2.0 - 2026-12-06 ==
+
+ * ADDITIONS
+ * Rayas con fecha en los extremos de la zona de búsqueda
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.9.1.0 - 2026-12-06 ==
+
+ * ENHANCEMENTS
+ * Marcas de inicio y final ancladas por fecha
+ * Los ajustes sin uso en el modo elegido se atenúan
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
+== GEN41 1.9.0.0 - 2026-12-06 ==
+
+ * ENHANCEMENTS
+ * Inicio, final y tramo usado siempre dibujados, en todos los modos
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+
 == GEN41 1.8.0.0 - 2026-11-25 ==
 
  * UPDATE
@@ -267,6 +381,18 @@ JLC32_Comparativa_OBVLiderazgo_technical-guide.md
 JLC31_Comparativa_MurphySMAMACD.pine
 JLC31_Comparativa_MurphySMAMACD_user-guide.md
 JLC31_Comparativa_MurphySMAMACD_technical-guide.md
+
+== JLC12 0.4.0.0 - 2026-12-07 ==
+
+ * ENHANCEMENTS
+ * Declara que la media de las bandas de Bollinger es simple por decisión propia, porque la fuente no fija el tipo de media
+ * Corrige las guías: la media exponencial de Cava es la del Rydex, no la del put/call
+
+= Archivos revisados =
+-----------------------
+JLC12_Sentimiento_PutCall.pine
+JLC12_Sentimiento_PutCall_user-guide.md
+JLC12_Sentimiento_PutCall_technical-guide.md
 
 == JLC12 0.3.0.0 - 2026-11-22 ==
 
