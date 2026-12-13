@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Código propio; periodos y usos de Felix (Goat Academy), solo como fuente de información. No es regla de Cava. Periodos y usos: `[Aportado]` |
+| Procedencia | GEN. Código propio; periodos y usos de Felix (Goat Academy), solo como fuente de información. No es regla de Cava. Periodos y usos: `[Aportado]`. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
 | Script | Versión 0.1.2.1, estable |
 | Probada en TradingView | Sí (Antonio, 22/11/2026: «funciona»; símbolo y marco sin anotar) |
 | Validada en conector | No (no intentada) |
@@ -78,3 +78,4 @@ Cada media es `ta.sma` evaluada dentro de `request.security` en marco semanal (`
 | 0.1.0.0 | 2026-11-22 | Creación para el código 0.1.1.0 |
 | 0.2.0.0 | 2026-11-22 | Script probado por Antonio y declarado estable; sin cambios de contenido |
 | 0.3.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |
+| 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

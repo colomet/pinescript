@@ -4,8 +4,8 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Parte MACD del script «RSI y MACD Completo» de David Trullás; según la cabecera, el cálculo es el del original (se quita el factor de zoom), pero el código es propio y de Trullás solo vienen los parámetros (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. MACD 12-26-9 es `[Aportado]`, de Trullás. Las citas de Cava son de *El arte de especular* (EA) |
-| Script | Versión 0.1.0.1 (ver control de cambios) |
+| Procedencia | GEN. Parte MACD del script «RSI y MACD Completo» de David Trullás; según la cabecera, el código es propio y de Trullás solo vienen los parámetros; el cálculo es el integrado de TradingView, igual que en el original (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. MACD 12-26-9 es `[Aportado]`, de Trullás. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
+| Script | Versión 0.1.0.2 (ver control de cambios) |
 
 ---
 
@@ -84,3 +84,5 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-12-13 | Creación. Sale de partir la guía técnica de GEN81 (0.3.0.0). Citas contrastadas con el libro el 13/12/2026: EA IV.1 (p. 101), IV.2.1 (p. 102), IV.2.2 (p. 103), IV.2.2.2 (p. 105), IV.2.3 (p. 109) y IV.4.1 (pp. 132-134). No contrastadas: EA III.2, pp. 90-92, y la página de EA 1.5.3 |
 | 0.1.0.1 | 2026-12-13 | Contrasta con el libro las dos citas que quedaban: EA I.5.3 (p. 37, definición de tendencia con el MACD mensual y semanal) y EA III.2.1-III.2.2 (pp. 90-92, divergencia como condición necesaria y no suficiente). Quita las dos marcas de «sin contrastar» |
 | 0.1.0.2 | 2026-12-13 | Alineada con el script 0.1.0.1: la cabecera dice que el código es propio y de Trullás solo vienen los parámetros; ajusta la fila Procedencia y la versión del script de la tabla inicial |
+| 0.1.0.3 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); ajusta la fila Procedencia |
+| 0.1.0.4 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | JLC (estocástico de Lane según Cava, capítulo V de *El arte de especular*; en adelante EA) |
+| Procedencia | JLC (estocástico de Lane según Cava, capítulo V de *El arte de especular*; en adelante EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
 | Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
@@ -100,3 +100,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.1.0. Citas contrastadas con EA (pp. 37, 141-159) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Indicador integrado «Moving Average Exponential» de TradingView, con la longitud por defecto cambiada a 50. No es autoría propia ni de Cava. El periodo 50 es `[Aportado]`, de Alex Ruiz |
+| Procedencia | GEN. Indicador integrado «Moving Average Exponential» de TradingView, con la longitud por defecto cambiada a 50. No es autoría propia ni de Cava. El periodo 50 es `[Aportado]`, de Alex Ruiz. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
 | Script | Versión 0.1.2.1, estable (archivo `GEN43_Rector_EMA50.pine`) |
 | Probada en TradingView | Sí (Antonio, 22/11/2026) |
 | Validada en conector | No (límite de cuota diaria) |
@@ -86,3 +86,4 @@ La media base es `ta.ema`: cada vela nueva pesa 2/(N+1). El suavizado opcional a
 | 0.3.0.0 | 2026-11-22 | Renombrada a GEN43 Trend. Describe el código 0.1.1.0. Las citas del código anterior (Cava, SEB p. ~144) siguen sin comprobar contra el libro |
 | 0.4.0.0 | 2026-11-22 | Script declarado estable y probado en TradingView por Antonio; campos «Probada» y «Validada en conector»; pasa a la carpeta del repo en Drive |
 | 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |
+| 0.5.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

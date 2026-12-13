@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Criterio externo, atribuido en la cabecera del script a Felix Prehn (Goat Academy, canal «Felix and Friends»). No es de Cava. La regla y el periodo son `[Aportado]`; la implementación es del propio script |
+| Procedencia | GEN. Criterio externo, atribuido en la cabecera del script a Felix Prehn (Goat Academy, canal «Felix and Friends»). No es de Cava. La regla y el periodo son `[Aportado]`; la implementación es del propio script. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
 | Script | Versión 0.1.2.0 (ver control de cambios) |
 
 ---
@@ -81,3 +81,4 @@ La media es una recursión de Wilder (`ta.rma` en TradingView): cada vela nueva 
 | 0.2.0.0 | 2026-11-21 | Plantilla estándar para el código legado 0.1.0.0 |
 | 0.3.0.0 | 2026-11-22 | Describe el código 0.1.1.0. Autor del criterio (Felix Prehn) y tipo de media SMMA con su duda; peso de la SMMA corregido respecto a la cabecera antigua (igual que la SMA, casi la mitad que la EMA) |
 | 0.4.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |
+| 0.4.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

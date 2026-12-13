@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | JLC (regla de Cava del capítulo VIII de *El arte de especular*; en adelante EA). Los pivotes de 5 velas son `[Propuesta]` |
+| Procedencia | JLC (regla de Cava del capítulo VIII de *El arte de especular*; en adelante EA). Los pivotes de 5 velas son `[Propuesta]`. Publicación: posible, revisar antes de publicar (N87 y N106): usa un indicador integrado y lo propio es la regla de Cava |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
@@ -96,3 +96,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |
 | 0.5.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.5.0.2 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN45 Trend] MACD` |
 | Nombre corto | `GEN45 MACD` |
-| Script | Versión 0.1.0.1 (ver control de cambios) |
+| Script | Versión 0.1.0.2 (ver control de cambios) |
 
 ---
 
@@ -65,3 +65,4 @@ Este script sustituye a la parte MACD de GEN81. Dos diferencias: ya **no hay zoo
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación. Sale de partir `[GEN81 Pack] RSI and MACD` (0.1.2.0): queda solo el MACD, sin el factor de zoom y con cuatro decimales. Cálculo igual al de GEN81 |
 | 0.1.0.1 | 2026-12-13 | Alineada con el script 0.1.0.1: solo cambia la versión de la tabla inicial; los ajustes y el dibujo no cambian |
+| 0.1.0.2 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); solo cambia la versión de la tabla inicial |

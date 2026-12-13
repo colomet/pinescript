@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Adaptación del script «Estocástico + RSI Unificados» de Pablo Gil, sin enlace a su publicación `[Por confirmar]`; según la cabecera, el código es propio y de Gil solo vienen los parámetros (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. Estocástico 18-9-5 y RSI 14 son `[Aportado]`, atribuidos a Gil. Las citas de Cava son de *El arte de especular* (EA) |
+| Procedencia | GEN. Adaptación del script «Estocástico + RSI Unificados» de Pablo Gil, sin enlace a su publicación `[Por confirmar]`; según la cabecera, el código es propio y de Gil solo vienen los parámetros (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. Estocástico 18-9-5 y RSI 14 son `[Aportado]`, atribuidos a Gil. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
 | Script | Versión 0.1.1.0 (ver control de cambios) |
 
 ---
@@ -94,3 +94,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 |---|---|---|
 | 0.2.0.0 | 2026-11-22 | Versión anterior, en el formato antiguo (la versión iba en el cuerpo del documento y no había control de cambios). Describía el script 0.1.1.0 |
 | 0.3.0.0 | 2026-12-13 | Pasa al formato de las plantillas 0.4.0.0. Contrasta con el libro el estocástico (EA V.1.1 a V.1.4, pp. 141-147), el RSI (EA VI.2, VI.4, VI.6) y la divergencia (EA III.2, pp. 90-92), y cierra así la comparación con Cava que quedaba abierta. Pasa a la guía técnica la lectura de señales que estaba en la guía operativa. Quita las referencias internas (pendientes, «no he vuelto a abrir JLC62»). Describe el script 0.1.1.0 |
+| 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

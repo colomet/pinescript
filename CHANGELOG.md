@@ -35,6 +35,28 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN64 0.1.0.2 - 2026-12-13 ==
+
+ * UPDATE
+ * Unifica en la cabecera la procedencia: los parámetros son de Trullás y el código es propio; quita «adaptación»; sin cambios de cálculo ni de dibujo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== GEN45 0.1.0.2 - 2026-12-13 ==
+
+ * UPDATE
+ * Unifica en la cabecera la procedencia: los parámetros son de Trullás y el código es propio; quita «adaptación»; sin cambios de cálculo ni de dibujo
+
+= Archivos revisados =
+-----------------------
+GEN45_Rector_MACD_DTR.pine
+GEN45_Rector_MACD_DTR_user-guide.md
+GEN45_Rector_MACD_DTR_technical-guide.md
+
 == GEN64 0.1.0.1 - 2026-12-13 ==
 
  * UPDATE

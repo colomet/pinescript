@@ -4,8 +4,8 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Parte RSI del script «RSI y MACD Completo» de David Trullás; según la cabecera, el cálculo y el dibujo son los del original, pero el código es propio y de Trullás solo vienen los parámetros (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. RSI 14 y nivel clave 40 son `[Aportado]`, de Trullás. Las citas de Cava son de *El arte de especular* (EA) |
-| Script | Versión 0.1.0.1 (ver control de cambios) |
+| Procedencia | GEN. Parte RSI del script «RSI y MACD Completo» de David Trullás; según la cabecera, el código es propio y de Trullás solo vienen los parámetros; el cálculo es el integrado de TradingView, igual que en el original (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. RSI 14 y nivel clave 40 son `[Aportado]`, de Trullás. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
+| Script | Versión 0.1.0.2 (ver control de cambios) |
 
 ---
 
@@ -79,3 +79,5 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-12-13 | Creación. Sale de partir la guía técnica de GEN81 (0.3.0.0). Citas contrastadas con el libro el 13/12/2026: EA VI.2 (p. 166), VI.4 (pp. 166-167), VI.5 (p. 168) y VI.6 (p. 176). No contrastada: EA VI.6, p. 174 (eje 50) |
 | 0.1.0.1 | 2026-12-13 | Contrasta con el libro EA VI.6, p. 174: el RSI mensual por encima o por debajo de 50 marca la tendencia (el eje 50, no el 70 ni el 30). Quita la marca «No contrastada» |
 | 0.1.0.2 | 2026-12-13 | Alineada con el script 0.1.0.1: la cabecera dice que el código es propio y de Trullás solo vienen los parámetros; ajusta la fila Procedencia y la versión del script de la tabla inicial |
+| 0.1.0.3 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); ajusta la fila Procedencia |
+| 0.1.0.4 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

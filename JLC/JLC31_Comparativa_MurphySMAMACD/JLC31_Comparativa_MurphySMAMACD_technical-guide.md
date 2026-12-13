@@ -4,7 +4,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | JLC (criterio de Murphy recogido por Cava en *Sistemas de especulación en bolsa*, apartado IX.2; en adelante SEB. El MACD se cita de *El arte de especular*; en adelante EA) |
+| Procedencia | JLC (criterio de Murphy recogido por Cava en *Sistemas de especulación en bolsa*, apartado IX.2; en adelante SEB. El MACD se cita de *El arte de especular*; en adelante EA). Publicación: posible, revisar antes de publicar (N87 y N106): usa un indicador integrado y lo propio es la regla de Cava |
 | Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
@@ -96,3 +96,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.2.0.0 | 2026-11-21 | Guía técnica para el código 0.2.0.0 |
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.2.0.0. Citas contrastadas con SEB (pp. 188 y 198) y EA (pp. 101-106) |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
+| 0.4.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |

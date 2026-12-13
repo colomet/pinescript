@@ -6,7 +6,7 @@
 indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.1.0.1 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.1.0.2 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: RSI del cierre en un panel propio, de 0 a 100, con una línea horizontal en el nivel clave (40 por
 //   defecto). Sale de partir en dos el script «RSI y MACD Completo» de David Trullás: aquí queda solo el RSI, sin
 //   mezclarlo con el MACD, que tiene otra escala.
@@ -15,9 +15,9 @@ indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, p
 // Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos.
 // Fuente: David Trullás, script «RSI y MACD Completo». RSI 14 y nivel 40: parámetros del autor, sin fuente que los
 //   fije. Cálculo con ta.rsi de TradingView.
-// Créditos: adaptación de la parte RSI del script «RSI y MACD Completo» de David Trullás, que no declara licencia;
-//   el código es propio y de Trullás solo vienen los parámetros. Mejoras: estructura del lote, tooltips, ficha en
-//   ajustes y color de la línea ajustable. El cálculo es el del original.
+// Créditos: de David Trullás, script «RSI y MACD Completo» (no declara licencia), solo vienen los parámetros (RSI 14 y
+//   nivel 40). El código es propio; el cálculo es ta.rsi de TradingView, como en el original. Añadidos: estructura
+//   del lote, tooltips, ficha en ajustes y color de la línea ajustable.
 // Marcas: sin marca = regla de la fuente.
 //   [Aportado] RSI 14 y nivel clave 40: de Trullás, sin fuente que los fije.
 // Aviso: herramienta de análisis; no es una recomendación de inversión.

@@ -6,7 +6,7 @@
 indicator("[GEN45 Trend] MACD", shorttitle = "GEN45 MACD", overlay = false, precision = 4)
 
 // ————— About
-// Versión: 0.1.0.1 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.1.0.2 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: MACD del cierre en un panel propio, con línea, señal e histograma y la línea cero. Sale de partir en dos
 //   el script «RSI y MACD Completo» de David Trullás: aquí queda solo el MACD, a su escala real, sin el factor de
 //   zoom que lo igualaba al RSI.
@@ -17,10 +17,9 @@ indicator("[GEN45 Trend] MACD", shorttitle = "GEN45 MACD", overlay = false, prec
 // Fuente: David Trullás, script «RSI y MACD Completo». MACD 12-26-9: parámetros del autor, sin fuente que los
 //   fije aquí; coinciden con los habituales de José Luis Cava, El arte de especular, cap. IV «Especulando con
 //   el MACD», apdo. IV.1, p. 101. Cálculo con ta.macd de TradingView.
-// Créditos: adaptación de la parte MACD del script «RSI y MACD Completo» de David Trullás, que no declara
-//   licencia; el código es propio y de Trullás solo vienen los parámetros. Mejoras: estructura del lote,
-//   tooltips, ficha en ajustes, valores reales (sin zoom), cuatro decimales y línea cero gris y ajustable. El
-//   cálculo es el del original.
+// Créditos: de David Trullás, script «RSI y MACD Completo» (no declara licencia), solo vienen los parámetros (MACD
+//   12-26-9). El código es propio; el cálculo es ta.macd de TradingView, como en el original. Añadidos: estructura
+//   del lote, tooltips, ficha en ajustes, valores reales (sin zoom), cuatro decimales y línea cero gris y ajustable.
 // Marcas: sin marca = regla de la fuente.
 //   [Aportado] MACD 12-26-9: de Trullás, sin fuente que los fije en este script.
 // Aviso: herramienta de análisis; no es una recomendación de inversión.
