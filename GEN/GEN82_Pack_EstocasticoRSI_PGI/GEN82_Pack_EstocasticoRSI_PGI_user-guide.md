@@ -1,44 +1,75 @@
-# GEN82 · Pack Estocástico + RSI (Pablo Gil) · Guía operativa
+# [GEN82 Pack] Stochastic and RSI · Guía operativa
 
-Versión del documento: 0.2.0.0 · 22/11/2026
-Script: `[GEN82 Pack] Stochastic and RSI` v0.1.1.0 · probado en TradingView por Antonio
+Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía técnica.
 
-## Qué muestra
+| Campo | Valor |
+|---|---|
+| Título en TradingView | `[GEN82 Pack] Stochastic and RSI` |
+| Nombre corto | `GEN82 Stoch+RSI` |
+| Script | Versión 0.1.1.0 (ver control de cambios) |
 
-Dos indicadores en el mismo panel inferior:
-- Estocástico: dos líneas, %K (azul) y %D (naranja). Mide dónde está el cierre dentro del rango máximo-mínimo de las últimas 18 velas, suavizado.
-- RSI: una línea morada. Mide la fuerza de los movimientos recientes.
-Líneas horizontales: 80 y 20 (estocástico), 70 y 30 (RSI), 50 (centro).
-El script no da señales ni alertas. Solo dibuja.
+---
 
-## Cómo añadirlo
+## Cómo se añade
 
-1. Pegar el código del `.pine` en el editor de Pine de TradingView y «Añadir al gráfico».
-2. Aparece en un panel aparte bajo el precio, con el nombre «GEN82 Stoch+RSI».
+1. Abre el gráfico del activo, en el marco con el que operes.
+2. Pega el código del `.pine` en el editor de Pine de TradingView y pulsa «Añadir al gráfico».
+3. Se dibuja en un panel propio debajo del precio, con el nombre «GEN82 Stoch+RSI». Lleva dos indicadores juntos: el estocástico (líneas %K y %D) y el RSI.
 
 ## Ajustes
 
-| Ajuste | Por defecto | Qué cambia |
+Cuatro grupos: «Estocástico», «RSI», «Aspecto» e «Info». Los ajustes de cálculo llevan una explicación al pasar el ratón (tooltip).
+
+| Ajuste | Por defecto | Qué hace | Cuándo tocarlo |
+|---|---|---|---|
+| %K longitud (velas) | 18 | Velas del rango (máximo y mínimo) sobre el que se mide el cierre; de 1 a 500. Menos velas, más nervioso; más velas, más suave | `[Aportado]`: 18 es el valor atribuido a Pablo Gil. Cava trabaja con 14 (EA V.1.1, p. 141) |
+| %K suavizado (velas) | 9 | Media simple que suaviza la línea %K; de 1 a 200. Con 1 no se suaviza | `[Aportado]`: 9 es el valor atribuido a Gil |
+| %D suavizado (velas) | 5 | Media simple de %K que da la línea %D; de 1 a 200 | `[Aportado]`: 5 es el valor atribuido a Gil. Cava usa 3 (EA V.1.1, p. 143) |
+| Periodo RSI (velas) | 14 | Velas con las que se calcula el RSI; de 1 a 500. Menos velas, más nervioso; más velas, más suave | 14 es uno de los tres que cita Cava: 7, 9 o 14 (EA VI.2, p. 166) |
+| Fuente RSI | close | Serie sobre la que se calcula el RSI | Casi nunca: lo habitual es el cierre |
+| Color línea %K / %D / RSI | azul / naranja / morado | Color de cada línea | A gusto: solo cambia el dibujo |
+
+El grupo «Info» trae un resumen de solo lectura. Los niveles horizontales (80, 20, 70, 30 y 50) van fijos: no son ajustes.
+
+## Equivalencia en tiempo
+
+Son velas, no días. Con 5 sesiones por semana:
+
+| Ajuste | Valor | En diario | En semanal |
+|---|---|---|---|
+| %K longitud (velas) | 18 | 18 sesiones, casi 4 semanas | 18 semanas, unos 4 meses |
+| %K suavizado (velas) | 9 | 9 sesiones, casi 2 semanas | 9 semanas, unos 2 meses |
+| %D suavizado (velas) | 5 | 5 sesiones, una semana | 5 semanas, más de un mes |
+| Periodo RSI (velas) | 14 | 14 sesiones, casi 3 semanas | 14 semanas, unos 3 meses |
+
+## Colores y marcas
+
+| Elemento | Color o forma | Qué indica |
 |---|---|---|
-| %K longitud | 18 | Velas del rango. Menos, más nervioso; más, más suave |
-| %K suavizado | 9 | Media que suaviza %K. Con 1 no suaviza |
-| %D suavizado | 5 | Media de %K que forma %D |
-| Periodo RSI | 14 | Velas del RSI |
-| Fuente RSI | close | Serie sobre la que se calcula el RSI |
-| Color %K / %D / RSI | azul / naranja / morado | Solo aspecto |
+| %K | Línea azul, grosor 1 | El estocástico rápido, suavizado con la media del ajuste: dónde cierra el precio dentro del rango de las últimas velas, de 0 a 100 |
+| %D | Línea naranja, grosor 1 | La media de %K: la línea lenta |
+| RSI | Línea morada, grosor 1 | El RSI de la fuente elegida (el cierre por defecto), de 0 a 100 |
+| Nivel 80 | Línea roja discontinua | Nivel alto del estocástico |
+| Nivel 20 | Línea verde discontinua | Nivel bajo del estocástico |
+| Nivel 70 | Línea morada punteada | Nivel alto del RSI |
+| Nivel 30 | Línea morada punteada | Nivel bajo del RSI |
+| Nivel 50 | Línea gris continua | Centro del panel |
 
-Cada ajuste lleva una explicación al pasar el ratón. La tabla completa de ajustes con la hoja G4 queda pendiente (T6 de pendientes).
+No dibuja triángulos, círculos ni otras marcas sobre el gráfico.
 
-## Cómo se lee
+## Alertas
 
-Lectura del origen, sin contrastar con una fuente [Interpretación; T12 de pendientes]:
-- RSI sobre 50 y %K cruza %D hacia arriba fuera de la zona baja: fuerza compradora
-- RSI bajo 50 y %K cruza %D hacia abajo: debilidad o inicio de corrección
-- Estocástico y RSI a la vez en zona alta: posible agotamiento del movimiento alcista
-- Precio hace nuevos máximos y ni RSI ni estocástico los acompañan: posible divergencia bajista
-Zonas: estocástico alto sobre 80 y bajo bajo 20; RSI alto sobre 70 y bajo bajo 30. El origen decía 25 en el texto; la línea era 20 y así se ha dejado.
+Este script no define alertas.
 
-## Límites
+## Marcos temporales
 
-- Herramienta de análisis; no es una recomendación de inversión
-- No pide símbolos externos; funciona en cualquier marco temporal
+El del gráfico: el script no fuerza ninguno y no pide símbolos externos.
+
+---
+
+## Control de cambios
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 0.2.0.0 | 2026-11-22 | Versión anterior, en el formato antiguo (la versión iba en el cuerpo del documento y no había control de cambios). Describía el script 0.1.1.0 |
+| 0.3.0.0 | 2026-12-13 | Pasa al formato de las plantillas 0.4.0.0: secciones de cómo se añade, ajustes con «cuándo tocarlo», equivalencia en tiempo, colores y marcas, alertas y marcos. Quita las referencias internas (hoja G4, tareas pendientes) y la lectura de señales, que pasa a la guía técnica. Añade los límites de los ajustes, las atribuciones `[Aportado]` y la comparación con Cava (EA V.1.1, p. 141 y p. 143; VI.2, p. 166). Describe el script 0.1.1.0 |

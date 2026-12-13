@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC91 Backtest] Systems: EMA55 + MACD / EMA20 + ADX` |
 | Nombre corto | `JLC91 Systems` |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -94,3 +94,4 @@ El del gráfico, que conviene que sea el diario: la fuente formula la media de 5
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.2.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |
+| 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |

@@ -71,7 +71,9 @@ La familia dice para qué sirve el script, no de dónde viene:
 | 8 | Pack | Varios de los anteriores reunidos en un solo indicador. |
 | 9 | Backtest | ¿Habría funcionado? |
 
-En TradingView el título del indicador va en inglés y sin tildes, con la forma `[PRENN Category] Indicator: key params`, sin nombre de autor. Por ejemplo, `[JLC63 Diagnostic] Indicator: CCI`.
+En TradingView el título del indicador va en inglés y sin tildes, con la forma `[PRENN Category] Name`, a veces seguida de los parámetros clave, y sin nombre de autor. `Name` es el nombre del indicador y `Category`, la familia en inglés: Sentiment, Breadth, Comparative, Trend (la familia Rector), Regime, Diagnostic, Management, Pack o Backtest. Por ejemplo, `[JLC63 Diagnostic] CCI: 14 {threshold +/-50 in / 0 out}`.
+
+Todos los scripts son indicadores de TradingView salvo `JLC91`, que es una estrategia (`strategy`) para hacer backtest.
 
 ## Marcas que aparecen en el código
 

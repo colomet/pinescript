@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC31 Comparative] SMA 10w/40w + weekly MACD` |
 | Nombre corto | `JLC31 SMA+MACD` |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -88,3 +88,4 @@ Semanal, que es el marco del criterio: medias de 10 y 40 semanas y MACD semanal.
 | 0.3.0.0 | 2026-11-21 | Rehecha con la plantilla estándar. Describe el código 0.2.0.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
+| 0.5.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |

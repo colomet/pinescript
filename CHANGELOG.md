@@ -35,6 +35,62 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN64 0.1.0.1 - 2026-12-13 ==
+
+ * UPDATE
+ * Aclara en la cabecera los créditos: el código es propio y de Trullás solo vienen los parámetros; sin cambios de cálculo ni de dibujo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== GEN64 0.1.0.0 - 2026-12-13 ==
+
+ * ADDITIONS
+ * Nuevo script: RSI del cierre en un panel propio, con línea en el nivel clave (40 por defecto). Sale de partir GEN81, cuyo RSI queda aquí sin cambios de cálculo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== GEN45 0.1.0.1 - 2026-12-13 ==
+
+ * UPDATE
+ * Aclara en la cabecera los créditos: el código es propio y de Trullás solo vienen los parámetros; sin cambios de cálculo ni de dibujo
+
+= Archivos revisados =
+-----------------------
+GEN45_Rector_MACD_DTR.pine
+GEN45_Rector_MACD_DTR_user-guide.md
+GEN45_Rector_MACD_DTR_technical-guide.md
+
+== GEN45 0.1.0.0 - 2026-12-13 ==
+
+ * ADDITIONS
+ * Nuevo script: MACD 12-26-9 del cierre en un panel propio, con línea, señal, histograma y cero. Sale de partir GEN81, cuyo MACD queda aquí sin cambios de cálculo
+ * Muestra los valores reales del MACD, sin el factor de zoom de GEN81, y cuatro decimales en la leyenda
+
+= Archivos revisados =
+-----------------------
+GEN45_Rector_MACD_DTR.pine
+GEN45_Rector_MACD_DTR_user-guide.md
+GEN45_Rector_MACD_DTR_technical-guide.md
+
+== GEN81 0.1.2.0 - 2026-12-13 ==
+
+ * REMOVED
+ * BREAKING CHANGE: se retira el script combinado «[GEN81 Pack] RSI and MACD»: se sustituye por GEN64 (RSI) y GEN45 (MACD), cada uno con su escala. El número 81 no se reutiliza
+
+= Archivos revisados =
+-----------------------
+GEN81_Pack_RSIMACD_DTR.pine
+GEN81_Pack_RSIMACD_DTR_user-guide.md
+GEN81_Pack_RSIMACD_DTR_technical-guide.md
+
 == JLC32 0.5.0.0 - 2026-12-13 ==
 
  * CORRECTIONS
@@ -574,6 +630,66 @@ JLC12_Sentimiento_PutCall_technical-guide.md
 JLC11_Sentimiento_VIX.pine
 JLC11_Sentimiento_VIX_user-guide.md
 JLC11_Sentimiento_VIX_technical-guide.md
+
+== GEN82 0.1.1.0 - 2026-11-22 ==
+
+ * ADDITIONS
+ * Adds primera publicación del script en el repositorio
+ * Adds guía de uso y guía técnica
+
+= Archivos revisados =
+-----------------------
+GEN82_Pack_EstocasticoRSI_PGI.pine
+GEN82_Pack_EstocasticoRSI_PGI_user-guide.md
+GEN82_Pack_EstocasticoRSI_PGI_technical-guide.md
+
+== GEN81 0.1.2.0 - 2026-11-22 ==
+
+ * ADDITIONS
+ * Adds primera publicación del script en el repositorio
+ * Adds guía de uso y guía técnica
+
+= Archivos revisados =
+-----------------------
+GEN81_Pack_RSIMACD_DTR.pine
+GEN81_Pack_RSIMACD_DTR_user-guide.md
+GEN81_Pack_RSIMACD_DTR_technical-guide.md
+
+== GEN71 0.1.1.0 - 2026-11-22 ==
+
+ * ADDITIONS
+ * Adds primera publicación del script en el repositorio
+ * Adds guía de uso y guía técnica
+
+= Archivos revisados =
+-----------------------
+GEN71_Gestion_SMMA150_GOA.pine
+GEN71_Gestion_SMMA150_GOA_user-guide.md
+GEN71_Gestion_SMMA150_GOA_technical-guide.md
+
+== GEN42 0.1.0.0 - 2026-11-22 ==
+
+ * ADDITIONS
+ * Adds primera publicación del script en el repositorio
+ * Adds guía de uso y guía técnica
+
+= Archivos revisados =
+-----------------------
+GEN42_Rector_MediasControl_DTR.pine
+GEN42_Rector_MediasControl_DTR_user-guide.md
+GEN42_Rector_MediasControl_DTR_technical-guide.md
+
+== GEN21 0.1.1.0 - 2026-11-22 ==
+
+ * ADDITIONS
+ * Adds primera publicación del script en el repositorio
+ * Adds guía de uso y guía técnica
+
+= Archivos revisados =
+-----------------------
+GEN21_Amplitud_SPXAmplitud.pine
+GEN21_Amplitud_SPXAmplitud_user-guide.md
+GEN21_Amplitud_SPXAmplitud_technical-guide.md
 
 == GEN41 1.6.2.0 - 2026-11-17 ==
 

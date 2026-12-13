@@ -17,7 +17,7 @@ Este proyecto es independiente: ninguna de las personas y entidades que figuran 
 | Obra | Autor | Editorial, año y edición | Scripts |
 |---|---|---|---|
 | *El arte de especular: las técnicas que mejor funcionan* | José Luis Cava | [Por confirmar] | JLC11, JLC12, JLC41, JLC42, JLC51, JLC61, JLC62, JLC63, JLC71, JLC81, JLC82, JLC91 |
-| *Sistemas de especulación en bolsa* | José Luis Cava | [Por confirmar] | JLC31, JLC32 |
+| *Sistemas de especulación en bolsa* | José Luis Cava | 2001, publicado por el autor (prólogo de *El arte de especular*, p. 8; nota 4, p. 17: 1.ª edición, Madrid, 2001). Edición de la que salen las páginas de los scripts: [Por confirmar] | JLC31, JLC32 |
 
 Capítulos principales de cada script (el detalle, con páginas, está en la cabecera del código):
 
@@ -61,9 +61,12 @@ Algunas reglas de los libros las atribuyen a otros autores. Aquí se mencionan p
 | GEN41 Rector Canal de regresión largo plazo | okhanLAB, sobre el Linear Regression Channel de TradingView | Parte del código original, con su licencia (MPL 2.0). Añade las bandas de dispersión, el inicio fijo, automático o por fecha, una tabla en el gráfico y alertas. |
 | GEN42 Rector Medias de control | David Trullás | Agrupación de tres medias simples y sus periodos por defecto (6, 70 y 200), citados por cortesía. El código es propio. |
 | GEN43 Rector EMA 50 | TradingView, indicador integrado «Moving Average Exponential»; periodo 50 de Alex Ruiz | Plantilla oficial sin cambios de cálculo; el periodo por defecto pasa a 50 (Alex Ruiz). |
+| GEN45 Rector MACD | David Trullás, script «RSI y MACD Completo» | De Trullás solo vienen los parámetros (MACD 12-26-9, que coinciden con los de *El arte de especular*, IV.1, p. 101). El script original no declara licencia. El código es propio (MPL 2.0) y el cálculo es el MACD de TradingView (`ta.macd`). |
+| GEN63 Diagnóstico Bandas de Bollinger | José Luis Cava, *El arte de especular*, cap. VIII, p. 220 (uso de las bandas en mercado lateral); bandas de John Bollinger | Código propio (MPL 2.0). Cava no da parámetros ni regla de señal para las bandas sobre el precio: el periodo 20, las 2 desviaciones y el tipo de media son una propuesta propia (en la p. 64 Cava usa 20 y 2 para el ratio put/call) y las marcas de salida y de regreso a la banda son una elaboración propia. |
+| GEN64 Diagnóstico RSI | David Trullás, script «RSI y MACD Completo» | De Trullás solo vienen los parámetros (RSI 14 y nivel clave 40). El script original no declara licencia. El código es propio (MPL 2.0) y el cálculo es el RSI de TradingView (`ta.rsi`). |
 | GEN71 Gestión SMMA 150 | Felix Prehn, Goat Academy (canal «Felix and Friends») | Criterio de salida al cortar la media de 150 sesiones, de un vídeo sin identificar. El código es propio. Tipo de media (SMMA) sin confirmar contra el vídeo. |
 | GEN72 Gestión Seguimiento SMA | Felix, Goat Academy | Periodos 20, 50 y 150 y su uso. Código propio. |
-| GEN81 Pack RSI y MACD | David Trullás, script «RSI y MACD Completo» | Adaptación. El script original no declara licencia. Añade estructura, ayudas en los ajustes y línea cero ajustable; el cálculo es el del original. |
+| GEN81 Pack RSI y MACD (retirado el 13/12/2026) | David Trullás, script «RSI y MACD Completo» | Retirado: lo sustituyen GEN45 (MACD) y GEN64 (RSI). Era una adaptación del script original, que no declara licencia. |
 | GEN82 Pack Estocástico y RSI | Pablo Gil, script «Estocástico + RSI Unificados» | De Gil solo vienen los parámetros (estocástico 18-9-5 y RSI 14); el código es propio. |
 
 ### Indicadores estándar

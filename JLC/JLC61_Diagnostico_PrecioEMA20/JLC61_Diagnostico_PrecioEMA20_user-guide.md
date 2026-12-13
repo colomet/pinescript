@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC61 Diagnostic] Price: EMA20 + isolated max/min` |
 | Nombre corto | `JLC61 Price EMA20` |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -76,3 +76,4 @@ Diario, que es el marco de las 20 sesiones de la fuente. En semanal funciona igu
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar. Describe el código 0.1.3.0: tabla de datos sin estado interno, nombres exactos de los ajustes en la equivalencia en tiempo y colores fijados en el código |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |
+| 0.5.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
