@@ -14,7 +14,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 
 1. Abre el gráfico del valor en el marco con el que operes. El script no fuerza ningún marco: usa el del gráfico.
 2. En Indicadores, busca el título o el nombre corto y añádelo.
-3. Se dibuja sobre el precio, sin panel aparte: las medias, las medias desplazadas, los triángulos de máximo y mínimo aislado y sus líneas.
+3. Se dibuja sobre el precio, sin panel aparte: las medias, las medias desplazadas, los rombos de máximo y mínimo aislado y sus líneas.
 4. Todo se enciende y se apaga por separado. Vienen encendidas las piezas de fuente (EMA 20, EMA 55 y las tres medias desplazadas) y los máximos y mínimos aislados con sus líneas. Vienen apagadas la EMA 50, la SMMA 150 y el fondo de tendencia.
 5. Las medias desplazadas se proyectan hacia delante: sus últimos tramos quedan sobre barras que aún no existen. Es lo que significa «desplazada».
 
@@ -34,9 +34,9 @@ Tres grupos en el diálogo del indicador: «De fuente (Cava)», «[Aportado] —
 | EMA 50 · período | 50 | Período de la EMA 50 (mínimo 1) | Solo cuenta si la EMA 50 está activada |
 | SMMA 150 [Aportado] | No | Muestra la SMMA 150 (violeta): la media de Wilder (RMA) de 150 períodos | Solo si la usas por criterio propio: no procede de Cava |
 | SMMA 150 · período | 150 | Período de la SMMA 150 (mínimo 1) | Solo cuenta si la SMMA 150 está activada |
-| Máximos/mínimos aislados | Sí | Marca con un triángulo cada máximo aislado (rojo, sobre la barra) y cada mínimo aislado (verde, bajo la barra) | Apágalo si no quieres las marcas; apaga también las líneas proyectadas |
+| Máximos/mínimos aislados | Sí | Marca con un rombo gris cada máximo aislado (sobre la barra) y cada mínimo aislado (bajo la barra) | Apágalo si no quieres las marcas; apaga también las líneas proyectadas |
 | Velas izquierda (filtro) | 5 | Velas a la izquierda con las que se compara un máximo o un mínimo para darlo por aislado (mínimo 1) | `[Propuesta]`: Cava, tomando a Drummond, define el aislado con un día a cada lado; el 5 es del script. Con menos velas salen más marcas y menos relevantes |
-| Velas derecha (confirmación) | 5 | Velas a la derecha con las que se compara. El pivote se confirma esas velas después de formarse, y el triángulo se dibuja ya sobre el propio máximo o mínimo (mínimo 1) | Con menos velas la marca aparece antes y con menos confirmación; con más, más tarde |
+| Velas derecha (confirmación) | 5 | Velas a la derecha con las que se compara. El pivote se confirma esas velas después de formarse, y el rombo se dibuja ya sobre el propio máximo o mínimo (mínimo 1) | Con menos velas la marca aparece antes y con menos confirmación; con más, más tarde |
 | Proyectar líneas de soporte/resistencia | Sí | Proyecta hacia la derecha una línea discontinua desde el último máximo aislado (roja) y otra desde el último mínimo aislado (verde). Solo se conserva la última de cada tipo | Apágalo si las líneas estorban. Necesita «Máximos/mínimos aislados» activado |
 
 ## Equivalencia en tiempo
@@ -54,6 +54,8 @@ Las medias desplazadas tienen longitud y desplazamiento fijos: 3 períodos despl
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | EMA 20 | Línea azul, grosor 2 | Media exponencial de 20 sesiones |
@@ -64,8 +66,8 @@ Las medias desplazadas tienen longitud y desplazamiento fijos: 3 períodos despl
 | SMA 7x5 | Línea amarilla, grosor 1 | Media simple de 7 períodos, desplazada 5 hacia delante |
 | SMA 25x5 | Línea marrón, grosor 1 | Media simple de 25 períodos, desplazada 5 hacia delante |
 | Tendencia por medias desplazadas (I.5.2) | Fondo verde o rojo muy suave | Verde: el precio está por encima de las tres desplazadas. Rojo: por debajo de las tres. Sin color: discrepan. Solo con «Colorear fondo según las desplazadas» |
-| Máximo aislado | Triángulo rojo hacia abajo, sobre la barra, pequeño | Máximo aislado confirmado. Se dibuja sobre el propio máximo |
-| Mínimo aislado | Triángulo verde hacia arriba, bajo la barra, pequeño | Mínimo aislado confirmado. Se dibuja sobre el propio mínimo |
+| Máximo aislado | Rombo gris, sobre la barra, diminuto | Máximo aislado confirmado. Se dibuja sobre el propio máximo |
+| Mínimo aislado | Rombo gris, bajo la barra, diminuto | Mínimo aislado confirmado. Se dibuja sobre el propio mínimo |
 | Línea del último máximo | Línea roja discontinua, hacia la derecha | Nivel del último máximo aislado |
 | Línea del último mínimo | Línea verde discontinua, hacia la derecha | Nivel del último mínimo aislado |
 
@@ -99,3 +101,4 @@ El del gráfico. La fuente plantea las medias de 20 y de 55 sesiones en diario, 
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.2.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)»); nombres de alerta con su prefijo exacto |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

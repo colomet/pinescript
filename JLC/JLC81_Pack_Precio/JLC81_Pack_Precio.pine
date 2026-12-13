@@ -6,13 +6,13 @@
 indicator("[JLC81 Pack] Price: moving averages + displaced averages + pivots", shorttitle="JLC81 Price", overlay=true, max_lines_count=100)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: pack de precio en un solo slot: EMA 20, EMA 55, las tres medias desplazadas de Cava (3x3, 7x5 y 25x5) y los
 //   máximos y mínimos aislados con sus líneas. Agrupa lo de JLC61 y añade las desplazadas; opcionalmente suma la EMA 50
 //   y la SMMA 150 [Aportado]. Los scripts individuales siguen existiendo y no se tocan.
 // Cómo se lee: precio sobre la media desplazada = tendencia alcista; bajo ella = bajista. Las desplazadas se proyectan
 //   hacia delante: sus últimos tramos quedan sobre barras que aún no existen, es lo que significa «desplazada».
-//   EMA 20 = zona de entrada tras retroceso; EMA 55 = predisposición del sistema tendencial. Triángulos =
+//   EMA 20 = zona de entrada tras retroceso; EMA 55 = predisposición del sistema tendencial. Rombos grises =
 //   máximo o mínimo aislado, con línea discontinua a la derecha. Fondo opcional: verde si el precio está sobre las
 //   tres desplazadas, rojo si está bajo las tres.
 // Datos y marco: símbolo y marco del gráfico; la fuente usa 3x3 y 7x5 en semanal y diario. Los pivotes se confirman 5
@@ -104,8 +104,8 @@ plot(verDesplazadasInput ? sma25 : na, "SMA 25x5", color = color.new(#6D4C41, 0)
 
 bgcolor(verSemaforoDesplInput ? (todasAlcistas ? color.new(#2E7D32, 92) : todasBajistas ? color.new(#C62828, 92) : na) : na, title = "Tendencia por medias desplazadas (I.5.2)")
 
-plotshape(verPivotsInput and not na(maxAislado), style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 0), size = size.small, offset = -rightBarsInput, title = "Máximo aislado")
-plotshape(verPivotsInput and not na(minAislado), style = shape.triangleup, location = location.belowbar, color = color.new(color.green, 0), size = size.small, offset = -rightBarsInput, title = "Mínimo aislado")
+plotshape(verPivotsInput and not na(maxAislado), style = shape.diamond, location = location.abovebar, color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput, title = "Máximo aislado")
+plotshape(verPivotsInput and not na(minAislado), style = shape.diamond, location = location.belowbar, color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput, title = "Mínimo aislado")
 
 var line maxLine = na
 var line minLine = na

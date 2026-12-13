@@ -37,6 +37,8 @@ El script usa el marco del gráfico; no fuerza ninguno.
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | CCI | Línea morada, grosor 2 | Distancia del precio a su media, medida en su desviación habitual; no tiene techo ni suelo fijos |
@@ -66,3 +68,4 @@ El del gráfico, el que operes. Cava usa los 14 periodos igual en semanal, diari
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, ausencia de alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |

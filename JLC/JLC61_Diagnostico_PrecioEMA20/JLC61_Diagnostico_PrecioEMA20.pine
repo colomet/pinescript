@@ -6,16 +6,16 @@
 indicator("[JLC61 Diagnostic] Price: EMA20 + isolated max/min", shorttitle = "JLC61 Price EMA20", overlay = true)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: dibuja la media exponencial de 20 velas sobre el precio, marca los máximos y mínimos aislados y avisa
 //   cuando el cierre cruza la media. Sirve para localizar la zona de entrada tras un retroceso dentro de una
 //   tendencia, y el stop.
-// Cómo se lee: línea azul = EMA de 20. Triángulo rojo = máximo aislado; triángulo verde = mínimo aislado, cada uno con
-//   una línea discontinua que se extiende a la derecha hasta el siguiente. Las alertas avisan cuando el cierre
+// Cómo se lee: línea azul = EMA de 20. Rombo gris arriba = máximo aislado; rombo gris abajo = mínimo aislado,
+//   cada uno con una línea discontinua que se extiende a la derecha hasta el siguiente. Las alertas avisan cuando el cierre
 //   recupera la EMA (zona de entrada tras retroceso) o la pierde (zona del stop). Las alertas no comprueban el ADX:
 //   la fuente exige ADX con pendiente positiva o sobre 30, míralo antes de actuar.
 // Datos y marco: símbolo y marco del gráfico; la fuente habla del diario. Cada máximo o mínimo aislado se confirma
-//   5 velas después de formarse, así que el triángulo aparece con ese retraso (se dibuja sobre la vela del pico).
+//   5 velas después de formarse, así que el rombo aparece con ese retraso (se dibuja sobre la vela del pico).
 // Fuente: José Luis Cava, El arte de especular, cap. VIII.6.6, pp. 216-218: retroceso a la media exponencial de 20
 //   sesiones para incorporarse a la tendencia, con el stop junto a la media, cuando el ADX tiene pendiente positiva o
 //   lecturas sobre 30 (paráfrasis).
@@ -46,7 +46,7 @@ int leftBarsInput = input.int(PIVOT_BARS_DEFAULT, "Velas a la izquierda (filtro)
 int rightBarsInput = input.int(PIVOT_BARS_DEFAULT, "Velas a la derecha (confirmación)", minval = 1, maxval = 50,
      group = GRP_CALC,
      tooltip = "Velas posteriores necesarias para confirmar el pico. [Propuesta]. Más velas: más " +
-     "seguridad y más retraso: el triángulo aparece esas velas después del pico.")
+     "seguridad y más retraso: el rombo aparece esas velas después del pico.")
 
 string infoInput = input.text_area("EMA de 20 velas con máximos y mínimos aislados. Los avisos de cruce de la " +
      "EMA no comprueban el ADX: míralo antes de actuar.",
@@ -66,11 +66,11 @@ bool perdeEma = ta.crossunder(close, emaVal) // Cambio de estado: el cierre pasa
 // ————— Visuals
 plot(emaVal, "EMA", color = color.blue, linewidth = 2)
 
-// El triángulo se dibuja sobre la vela del pico (offset negativo), aunque se confirme rightBarsInput velas después
-plotshape(hayMaxAislado, "Máximo aislado", style = shape.triangledown, location = location.abovebar,
-     color = color.red, size = size.small, offset = -rightBarsInput)
-plotshape(hayMinAislado, "Mínimo aislado", style = shape.triangleup, location = location.belowbar,
-     color = color.green, size = size.small, offset = -rightBarsInput)
+// El rombo se dibuja sobre la vela del pico (offset negativo), aunque se confirme rightBarsInput velas después
+plotshape(hayMaxAislado, "Máximo aislado", style = shape.diamond, location = location.abovebar,
+     color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput)
+plotshape(hayMinAislado, "Mínimo aislado", style = shape.diamond, location = location.belowbar,
+     color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput)
 
 // Líneas horizontales desde el último máximo y el último mínimo; se borra la anterior para no llenar el gráfico
 var line maxLine = na

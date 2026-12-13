@@ -36,8 +36,8 @@ Dibuja la media exponencial de 20 velas sobre el precio, marca los máximos y m�
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | Línea azul | Media exponencial del cierre (20 velas por defecto) | En tendencia alcista, soporte probable; en bajista, resistencia (EA VIII.6.8, pp. 221-222) |
-| Triángulo rojo sobre la vela | Máximo aislado | Pico rodeado de velas más bajas. Se confirma 5 velas después, con los valores por defecto: el triángulo aparece con retraso sobre la vela del pico |
-| Triángulo verde bajo la vela | Mínimo aislado | Valle rodeado de velas más altas. Misma confirmación |
+| Rombo gris sobre la vela | Máximo aislado | Pico rodeado de velas más bajas. Se confirma 5 velas después, con los valores por defecto: el triángulo aparece con retraso sobre la vela del pico |
+| Rombo gris bajo la vela | Mínimo aislado | Valle rodeado de velas más altas. Misma confirmación |
 | Línea roja discontinua | Último máximo aislado, hacia la derecha | Resistencia de referencia hasta que aparezca otro |
 | Línea verde discontinua | Último mínimo aislado, hacia la derecha | Soporte de referencia hasta que aparezca otro |
 
@@ -45,8 +45,8 @@ Dibuja la media exponencial de 20 velas sobre el precio, marca los máximos y m�
 
 1. Calcula la media exponencial del cierre con la longitud elegida.
 2. Busca máximos y mínimos aislados: un máximo lo es si las velas de los dos lados, en el número elegido, quedan más bajas; un mínimo, si quedan más altas.
-3. Un pivote solo se confirma cuando han pasado las velas de la derecha. Por eso el triángulo se dibuja sobre la vela del pico, pero aparece con retraso.
-4. Dibuja la media, los triángulos y las dos líneas discontinuas desde el último máximo y el último mínimo. Cada pivote nuevo sustituye a la línea anterior de su clase.
+3. Un pivote solo se confirma cuando han pasado las velas de la derecha. Por eso el rombo se dibuja sobre la vela del pico, pero aparece con retraso.
+4. Dibuja la media, los rombos y las dos líneas discontinuas desde el último máximo y el último mínimo. Cada pivote nuevo sustituye a la línea anterior de su clase.
 5. Ofrece cuatro alertas: el cierre cruza la media al alza, la cruza a la baja, hay un nuevo máximo aislado y hay un nuevo mínimo aislado. Ninguna mira el ADX ni el sentido de la tendencia.
 
 ## Cómo leerlo en situaciones concretas
@@ -59,7 +59,7 @@ Dibuja la media exponencial de 20 velas sobre el precio, marca los máximos y m�
 | Alerta «pierde la EMA» tras un rebote en tendencia bajista | La entrada que describe la fuente en bajista, con el stop ligeramente por encima de la media (EA VIII.6.6, p. 217) | Una venta confirmada: falta mirar el ADX |
 | El cierre pierde la media con una posición larga abierta | El precio llega a la zona donde la fuente coloca el stop, ligeramente por debajo de la media (EA VIII.6.6, p. 217) | Que el stop haya saltado: va algo por debajo y el script no lo dibuja |
 | Toca la media con el ADX cayendo bajo 30 | Una señal menos fiable: aumentan las señales falsas (EA VIII.6.6, p. 217) | Un lateral confirmado |
-| Triángulo rojo o verde | Nivel de referencia | Señal de compra o de venta |
+| Rombo gris | Nivel de referencia | Señal de compra o de venta |
 
 La entrada no es tocar la media sino volver a superarla después de tocarla, o perderla después de un rebote en bajista: son dos momentos distintos.
 
@@ -67,7 +67,7 @@ La entrada no es tocar la media sino volver a superarla después de tocarla, o p
 
 - **Sí:** con tendencia definida y el ADX con pendiente positiva o por encima de 30 (EA VIII.6.6, p. 217). Gráfico diario, que es el marco de las 20 sesiones de la fuente.
 - **No:** con el ADX cayendo bajo 30, donde la fuente avisa de más señales falsas (EA VIII.6.6, p. 217); en un lateral, donde el precio cruza la media una y otra vez y las alertas saltan igual. Tampoco como sistema completo: no lleva filtro de tendencia dentro.
-- **Mal uso frecuente** `[Elaboración]`: entrar al tocar la media; actuar sobre una alerta sin mirar el ADX; usar los triángulos como señal.
+- **Mal uso frecuente** `[Elaboración]`: entrar al tocar la media; actuar sobre una alerta sin mirar el ADX; usar los rombos como señal.
 
 ## Qué NO dice
 
@@ -94,3 +94,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.2.0.0 | 2026-11-20 | Contrastada con el código 0.1.1.0; solapamientos con JLC81 |
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.3.0. Citas contrastadas con EA (pp. 36-37, 41-42, 215-218, 221-222) |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

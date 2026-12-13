@@ -6,12 +6,12 @@
 strategy("[JLC91 Backtest] Systems: EMA55 + MACD / EMA20 + ADX", shorttitle="JLC91 Systems", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=20, commission_type=strategy.commission.percent, commission_value=0.05, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=true)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: estrategia de backtesting que prueba en el histórico dos sistemas de Cava, a elegir con un selector: A (EMA
 //   55 + MACD diario) y B (retroceso a la EMA 20 con ADX). Lleva stop, comisión y tamaño de posición. No es una
 //   herramienta de operativa.
 // Cómo se lee: en el gráfico, la EMA del sistema elegido (la otra atenuada), el stop activo (línea roja) y las
-//   operaciones; el resultado está en el Probador de estrategias. Los triángulos de máximos y mínimos aislados son solo
+//   operaciones; el resultado está en el Probador de estrategias. Los rombos de máximos y mínimos aislados son solo
 //   visuales. Para operar usa JLC41, JLC62, JLC63 y JLC51.
 // Datos y marco: símbolo y marco del gráfico; los dos sistemas son diarios en la fuente. Capital 10.000, comisión 0,05
 //   % y 20 % del capital por operación son valores de referencia: ajústalos antes de sacar conclusiones. El filtro
@@ -206,5 +206,5 @@ bgcolor(filtroSemaforoInput ? (semaforoAlcista ? color.new(color.green, 93) : se
 maxAislado = ta.pivothigh(high, leftBarsInput, rightBarsInput)
 minAislado = ta.pivotlow(low, leftBarsInput, rightBarsInput)
 
-plotshape(mostrarPivotsInput and not na(maxAislado), style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 40), size = size.tiny, offset = -rightBarsInput, title = "Máximo aislado (solo visual)")
-plotshape(mostrarPivotsInput and not na(minAislado), style = shape.triangleup, location = location.belowbar, color = color.new(color.green, 40), size = size.tiny, offset = -rightBarsInput, title = "Mínimo aislado (solo visual)")
+plotshape(mostrarPivotsInput and not na(maxAislado), style = shape.diamond, location = location.abovebar, color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput, title = "Máximo aislado (solo visual)")
+plotshape(mostrarPivotsInput and not na(minAislado), style = shape.diamond, location = location.belowbar, color = color.new(color.gray, 40), size = size.tiny, offset = -rightBarsInput, title = "Mínimo aislado (solo visual)")

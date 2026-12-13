@@ -6,7 +6,7 @@
 indicator("[JLC71 Management] Stops: support / EMA20 / MACD invalidation", shorttitle="JLC71 Stops", overlay=true)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: calcula hoy dónde caería el stop según tres reglas de Cava: bajo el soporte (último mínimo aislado), bajo
 //   la media exponencial de 20 y la invalidación por cruce a la baja del MACD diario. Es un indicador, no una
 //   estrategia: no sabe si tienes posición ni a qué precio entraste, y no gestiona órdenes.
@@ -107,11 +107,11 @@ plot(verReglaBInput ? stopB_largo : na, "Stop B · bajo EMA20", color = color.ne
 plot(verReglaBInput and permitirCortosInput ? stopB_corto : na, "Stop B · sobre EMA20 (corto)", color = color.new(color.orange, 40), linewidth = 1)
 plot(verReglaBInput ? ema20 : na, "EMA20 (referencia)", color = color.new(color.gray, 70), linewidth = 1)
 
-plotshape(verReglaAInput and not na(minAislado), title = "Nuevo soporte (pivote)", style = shape.triangleup, location = location.belowbar, color = color.new(color.green, 50), size = size.tiny)
-plotshape(verReglaAInput and permitirCortosInput and not na(maxAislado), title = "Nueva resistencia (pivote)", style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 50), size = size.tiny)
+plotshape(verReglaAInput and not na(minAislado), title = "Nuevo soporte (pivote)", style = shape.diamond, location = location.belowbar, color = color.new(color.gray, 40), size = size.tiny)
+plotshape(verReglaAInput and permitirCortosInput and not na(maxAislado), title = "Nueva resistencia (pivote)", style = shape.diamond, location = location.abovebar, color = color.new(color.gray, 40), size = size.tiny)
 
-plotshape(tocaStopA or tocaStopB, title = "STOP TOCADO (largo)", style = shape.xcross, location = location.abovebar, color = color.new(color.red, 0), size = size.small)
-plotshape(tocaStopACorto or tocaStopBCorto, title = "STOP TOCADO (corto)", style = shape.xcross, location = location.belowbar, color = color.new(color.red, 0), size = size.small)
+plotshape(tocaStopA or tocaStopB, title = "STOP TOCADO (largo)", style = shape.xcross, location = location.abovebar, color = color.new(#C62828, 40), size = size.small)
+plotshape(tocaStopACorto or tocaStopBCorto, title = "STOP TOCADO (corto)", style = shape.xcross, location = location.belowbar, color = color.new(#C62828, 40), size = size.small)
 
 bgcolor(verReglaCInput and invalidaLargo ? color.new(color.red, 85) : na, title = "Invalidación MACD (largo)")
 bgcolor(verReglaCInput and permitirCortosInput and invalidaCorto ? color.new(color.green, 85) : na, title = "Invalidación MACD (corto)")

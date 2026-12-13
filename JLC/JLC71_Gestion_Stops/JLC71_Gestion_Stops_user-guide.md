@@ -60,6 +60,8 @@ El script usa el marco del gráfico; no fuerza ninguno. El soporte de la Regla A
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | Stop A · bajo soporte | Línea roja, grosor 1 | Stop de la Regla A: último soporte menos el margen. Cambia de nivel solo cuando se confirma un soporte nuevo |
@@ -67,8 +69,8 @@ El script usa el marco del gráfico; no fuerza ninguno. El soporte de la Regla A
 | Stop B · bajo EMA20 | Línea naranja, grosor 1 | Stop de la Regla B: la media menos el margen. Se recalcula en cada barra |
 | Stop B · sobre EMA20 (corto) | Línea naranja tenue, grosor 1 | Espejo del anterior para cortos: la media más el margen. Solo con el lado corto |
 | EMA20 (referencia) | Línea gris muy tenue, grosor 1 | La media exponencial sobre la que se calcula el stop B |
-| Nuevo soporte (pivote) | Triángulo verde tenue hacia arriba, bajo la barra, diminuto | Se confirma un mínimo aislado y el stop A pasa a ese nivel. Aparece en la barra de la confirmación, no sobre el propio mínimo |
-| Nueva resistencia (pivote) | Triángulo rojo tenue hacia abajo, sobre la barra, diminuto | Se confirma un máximo aislado. Solo con el lado corto |
+| Nuevo soporte (pivote) | Rombo gris, bajo la barra, diminuto | Se confirma un mínimo aislado y el stop A pasa a ese nivel. Aparece en la barra de la confirmación, no sobre el propio mínimo |
+| Nueva resistencia (pivote) | Rombo gris, sobre la barra, diminuto | Se confirma un máximo aislado. Solo con el lado corto |
 | STOP TOCADO (largo) | Aspa roja sobre la barra, pequeña | El cierre cruza a la baja el stop A o el stop B |
 | STOP TOCADO (corto) | Aspa roja bajo la barra, pequeña | El cierre cruza al alza el stop A o el stop B del lado corto. Solo con el lado corto |
 | Invalidación MACD (largo) | Fondo rojo suave | Las líneas del MACD se cortan a la baja: cierre por señal de la Regla C, sin nivel de precio |
@@ -105,3 +107,4 @@ El del gráfico. La cabecera del script pide el gráfico diario, y la fuente pla
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)»); nombres de alerta con su prefijo exacto |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); pivotes como rombos grises (antes triángulos) |

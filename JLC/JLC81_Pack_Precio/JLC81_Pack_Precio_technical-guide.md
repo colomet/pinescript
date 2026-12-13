@@ -46,8 +46,8 @@ Agrupa en un solo indicador, sobre el precio: la EMA 20 y la EMA 55, las tres me
 | Línea amarilla fina | SMA 7x5 | Media de 7 períodos desplazada 5 hacia delante |
 | Línea marrón fina | SMA 25x5 | Media de 25 períodos desplazada 5 hacia delante |
 | Fondo verde o rojo muy suave | Criterio de las tres desplazadas | Verde: precio sobre las tres. Rojo: bajo las tres. Sin color: discrepan. Solo si se activa |
-| Triángulo rojo sobre la barra | Máximo aislado | Zona de resistencia candidata (EA I.5.4, pp. 41-42) |
-| Triángulo verde bajo la barra | Mínimo aislado | Zona de soporte candidata (EA I.5.4, pp. 41-42) |
+| Rombo gris sobre la barra | Máximo aislado | Zona de resistencia candidata (EA I.5.4, pp. 41-42) |
+| Rombo gris bajo la barra | Mínimo aislado | Zona de soporte candidata (EA I.5.4, pp. 41-42) |
 | Línea roja o verde discontinua a la derecha | Nivel del último máximo o del último mínimo aislado | Solo queda la última de cada tipo |
 | Línea gris o violeta fina | EMA 50 o SMMA 150 | Piezas `[Aportado]`, apagadas por defecto |
 
@@ -71,7 +71,7 @@ Agrupa en un solo indicador, sobre el precio: la EMA 20 y la EMA 55, las tres me
 | Sin fondo con las desplazadas activas | Las tres desplazadas discrepan: el precio está entre ellas | Una lectura de Cava: es del script `[Elaboración]` |
 | Alerta `Precio · recupera la EMA20` | El cierre vuelve a superar la media de 20 sesiones: primer paso de la regla de EA VIII.6.6 | La entrada completa: falta el ADX con pendiente positiva o sobre 30, el MACD girado y el estocástico cortado (p. 217), que el indicador no calcula |
 | Alerta `Precio · pierde la EMA55` | El precio deja de estar sobre la media de la predisposición alcista (EA I.1.1, p. 14) | Un cambio de tendencia: la predisposición también depende de la pendiente de la media (p. 14) |
-| Triángulo y línea discontinua | Máximo o mínimo aislado: zona de resistencia o de soporte candidata (EA I.5.4, pp. 41-42) | Un nivel definido como lo define Cava: Cava usa un día a cada lado y el script, 5 por defecto |
+| Rombo y línea discontinua | Máximo o mínimo aislado: zona de resistencia o de soporte candidata (EA I.5.4, pp. 41-42) | Un nivel definido como lo define Cava: Cava usa un día a cada lado y el script, 5 por defecto |
 | Línea gris o violeta | EMA 50 o SMMA 150, activadas a propósito | Reglas de Cava |
 
 ## Cuándo usarlo y cuándo no
@@ -103,3 +103,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.2.0. Citas contrastadas con EA (pp. 13-14, 36-38, 41-42, 217-218) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

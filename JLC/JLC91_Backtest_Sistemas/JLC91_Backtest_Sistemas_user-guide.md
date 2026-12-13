@@ -64,14 +64,16 @@ La tolerancia, el múltiplo de ATR del stop y el porcentaje del stop no se miden
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | EMA 55 (Sistema A) | Línea azul; gruesa si se prueba el Sistema A, fina y tenue si no | Media exponencial de 55 sesiones |
 | EMA 20 (Sistema B) | Línea naranja; gruesa si se prueba el Sistema B, fina y tenue si no | Media exponencial de 20 sesiones |
 | Stop activo | Línea roja fina, con cortes, solo con posición abierta | Nivel del stop fijado al entrar. No se mueve hasta cerrar |
 | Semáforo I.5.3 | Fondo verde, rojo o gris muy suave, solo con el filtro activo | Verde: semáforo alcista. Rojo: bajista. Gris: ni lo uno ni lo otro |
-| Máximo aislado (solo visual) | Triángulo rojo hacia abajo, sobre la barra, diminuto y semitransparente | Máximo aislado confirmado. No interviene en las órdenes |
-| Mínimo aislado (solo visual) | Triángulo verde hacia arriba, bajo la barra, diminuto y semitransparente | Mínimo aislado confirmado. No interviene en las órdenes |
+| Máximo aislado (solo visual) | Rombo gris, sobre la barra, diminuto y semitransparente | Máximo aislado confirmado. No interviene en las órdenes |
+| Mínimo aislado (solo visual) | Rombo gris, bajo la barra, diminuto y semitransparente | Mínimo aislado confirmado. No interviene en las órdenes |
 
 En la lista de operaciones del probador de estrategias, las órdenes se llaman así: entrada `Largo` o `Corto`; salida por stop `Stop L` o `Stop C`; salida por señal, con el comentario «MACD corta a la baja» o «Pierde la EMA20» en largo y «MACD corta al alza» o «Supera la EMA20» en corto.
 
@@ -91,3 +93,4 @@ El del gráfico, que conviene que sea el diario: la fuente formula la media de 5
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.2.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

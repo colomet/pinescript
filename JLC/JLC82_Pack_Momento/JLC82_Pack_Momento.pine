@@ -6,7 +6,7 @@
 indicator("[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI", shorttitle="JLC82 Momentum", overlay=false)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: pack de momento en un solo panel y un solo slot: estocástico (%K sin suavizar y %D), ADX con +DI y -DI, y
 //   CCI reescalado. Reúne tal cual las reglas de JLC62, JLC51 y JLC63, que siguen existiendo sin tocar; cada bloque se
 //   puede apagar por separado.
@@ -178,14 +178,14 @@ h20 = hline(NIVEL_20, "20 · sobreventa / ADX bajo", color = color.gray, linesty
 h30 = hline(NIVEL_30, "30 · ADX tendencia fuerte", color = color.new(color.gray, 50), linestyle = hline.style_dotted)
 fill(h80, h20, color = color.new(color.gray, 95))
 
-plotshape(verAdxInput and condCompra, title = "ADX · mejor señal de compra (VIII.6.2)", style = shape.triangleup, location = location.bottom, color = color.new(color.green, 0), size = size.small)
-plotshape(verAdxInput and condVenta, title = "ADX · mejor señal de venta (VIII.6.2)", style = shape.triangledown, location = location.top, color = color.new(color.red, 0), size = size.small)
-plotshape(verAdxInput and elderSignal, title = "ADX · giro de Elder (4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(color.orange, 0), size = size.tiny)
+plotshape(verAdxInput and condCompra, title = "ADX · mejor señal de compra (VIII.6.2)", style = shape.triangleup, location = location.bottom, color = color.new(#2E7D32, 40), size = size.small)
+plotshape(verAdxInput and condVenta, title = "ADX · mejor señal de venta (VIII.6.2)", style = shape.triangledown, location = location.top, color = color.new(#C62828, 40), size = size.small)
+plotshape(verAdxInput and elderSignal, title = "ADX · giro de Elder (4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(color.orange, 60), size = size.tiny)
 
-plotshape(verCciInput and entradaLarga, title = "CCI · entrada larga", style = shape.triangleup, location = location.top, color = color.new(#7B1FA2, 0), size = size.tiny)
-plotshape(verCciInput and cancelaLarga, title = "CCI · cancela larga", style = shape.xcross, location = location.top, color = color.new(#7B1FA2, 40), size = size.tiny)
-plotshape(verCciInput and entradaCorta, title = "CCI · entrada corta", style = shape.triangledown, location = location.bottom, color = color.new(#7B1FA2, 0), size = size.tiny)
-plotshape(verCciInput and cancelaCorta, title = "CCI · cancela corta", style = shape.xcross, location = location.bottom, color = color.new(#7B1FA2, 40), size = size.tiny)
+plotshape(verCciInput and entradaLarga, title = "CCI · entrada larga", style = shape.triangleup, location = location.top, color = color.new(#7B1FA2, 40), size = size.tiny)
+plotshape(verCciInput and cancelaLarga, title = "CCI · cancela larga", style = shape.xcross, location = location.top, color = color.new(#7B1FA2, 60), size = size.tiny)
+plotshape(verCciInput and entradaCorta, title = "CCI · entrada corta", style = shape.triangledown, location = location.bottom, color = color.new(#7B1FA2, 40), size = size.tiny)
+plotshape(verCciInput and cancelaCorta, title = "CCI · cancela corta", style = shape.xcross, location = location.bottom, color = color.new(#7B1FA2, 60), size = size.tiny)
 
 // ————— Alerts
 // ADX, CCI y salida de sobrecompra y sobreventa del estocástico.

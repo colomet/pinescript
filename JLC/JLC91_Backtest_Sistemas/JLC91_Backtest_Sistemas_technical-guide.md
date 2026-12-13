@@ -64,8 +64,8 @@ Sobre el precio dibuja las dos medias, el stop de la posición abierta, los máx
 | EMA 20 (Sistema B) | Media exponencial de 20 sesiones del cierre | Al revés: gruesa en el Sistema B, tenue en el A |
 | Stop activo | Nivel del stop fijado al entrar | Línea roja con cortes, solo con posición abierta. Queda quieta hasta cerrar |
 | Semáforo I.5.3 | Fondo suave, solo con el filtro activo | Verde: tendencia alcista según I.5.3. Rojo: bajista. Gris: ni una ni otra |
-| Máximo aislado (solo visual) | Triángulo rojo hacia abajo sobre la barra | Aparece sobre la vela del máximo cuando han pasado 5 velas a cada lado, así que llega con retraso. No interviene en las órdenes |
-| Mínimo aislado (solo visual) | Triángulo verde hacia arriba bajo la barra | Igual, para los mínimos |
+| Máximo aislado (solo visual) | Rombo gris sobre la barra | Aparece sobre la vela del máximo cuando han pasado 5 velas a cada lado, así que llega con retraso. No interviene en las órdenes |
+| Mínimo aislado (solo visual) | Rombo gris bajo la barra | Igual, para los mínimos |
 | Entradas y salidas del probador | Marcas del probador de estrategias | `Largo` y `Corto` son las entradas; `Stop L` y `Stop C`, las salidas por stop; las salidas por señal llevan el comentario «MACD corta a la baja», «MACD corta al alza», «Pierde la EMA20» o «Supera la EMA20» |
 
 ## Cómo funciona, paso a paso
@@ -127,3 +127,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.2.0. Citas contrastadas con EA (pp. 13-16, 19, 37, 41-42, 101, 141, 187-188, 214-218) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

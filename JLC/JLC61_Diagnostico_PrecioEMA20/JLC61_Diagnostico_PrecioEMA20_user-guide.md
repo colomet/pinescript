@@ -36,11 +36,13 @@ Cada ajuste lleva su explicación al pasar el ratón (tooltip). Los ajustes est�
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | EMA | Línea azul, grosor 2 | Media exponencial |
-| Máximo aislado | Triángulo rojo hacia abajo, sobre la vela | Pico confirmado |
-| Mínimo aislado | Triángulo verde hacia arriba, bajo la vela | Valle confirmado |
+| Máximo aislado | Rombo gris, sobre la vela | Pico confirmado |
+| Mínimo aislado | Rombo gris, bajo la vela | Valle confirmado |
 | Último máximo | Línea roja discontinua a la derecha | Resistencia de referencia |
 | Último mínimo | Línea verde discontinua a la derecha | Soporte de referencia |
 
@@ -73,3 +75,4 @@ Diario, que es el marco de las 20 sesiones de la fuente. En semanal funciona igu
 | 0.2.0.0 | 2026-11-21 | Rehecha para el código 0.1.3.0: ajustes, línea y alertas con nombres nuevos |
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar. Describe el código 0.1.3.0: tabla de datos sin estado interno, nombres exactos de los ajustes en la equivalencia en tiempo y colores fijados en el código |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |

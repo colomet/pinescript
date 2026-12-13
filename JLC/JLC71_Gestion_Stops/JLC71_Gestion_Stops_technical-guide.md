@@ -50,8 +50,8 @@ Según la cabecera del script, se consulta antes de entrar: la distancia entre e
 | Línea naranja (Stop B) | La media menos el margen | Se recalcula en cada barra: sube con la media y también baja con ella |
 | Línea naranja tenue (Stop B corto) | La media más el margen | Solo con el lado corto |
 | Línea gris muy tenue | La media exponencial de referencia | Sigue el período de la Regla B, aunque se llame «EMA20» |
-| Triángulo verde tenue bajo la barra | Se confirma un soporte nuevo | Aparece tantas barras después del mínimo como velas a la derecha se hayan fijado; no se dibuja sobre el propio mínimo |
-| Triángulo rojo tenue sobre la barra | Se confirma una resistencia nueva | Solo con el lado corto |
+| Rombo gris bajo la barra | Se confirma un soporte nuevo | Aparece tantas barras después del mínimo como velas a la derecha se hayan fijado; no se dibuja sobre el propio mínimo |
+| Rombo gris sobre la barra | Se confirma una resistencia nueva | Solo con el lado corto |
 | Aspa roja sobre la barra | STOP TOCADO (largo) | El cierre cruza a la baja el stop A o el stop B |
 | Aspa roja bajo la barra | STOP TOCADO (corto) | El cierre cruza al alza el stop A o el stop B del lado corto |
 | Fondo rojo suave | Invalidación MACD (largo) | Las líneas del MACD se cortan a la baja: cierre por señal, sin nivel de precio |
@@ -109,3 +109,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.1.0. Citas contrastadas con EA (pp. 13-16, 19, 24-25, 38-42, 101, 178, 217-218) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); pivotes como rombos grises (antes triángulos) |
