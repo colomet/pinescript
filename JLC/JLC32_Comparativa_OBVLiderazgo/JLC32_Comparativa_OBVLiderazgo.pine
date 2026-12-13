@@ -6,7 +6,7 @@
 indicator("[JLC32 Comparative] OBV leadership", shorttitle="JLC32 OBV", overlay=false)
 
 // ————— About
-// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: OBV (On Balance Volume: volumen acumulado, suma si el precio sube y resta si baja) con una SMA de ayuda,
 //   y marcas cuando el OBV lidera al precio o diverge de él. Se aplica al gráfico normal de un valor o ETF.
 // Cómo se lee: cuenta la dirección del OBV, no su valor. Triángulo verde abajo: el OBV marca máximo de la ventana
@@ -35,8 +35,8 @@ int ventanaInput = input.int(20, "[Propuesta] Ventana de comparación (barras)",
 sinVolumen = na(volume) or volume == 0
 
 // OBV: acumula el volumen con el signo del cambio del cierre (Cava, IX.2, pp. 198-199)
-var float obv = 0.0
-obv := obv[1] + (close > close[1] ? nz(volume) : close < close[1] ? -nz(volume) : 0)
+float obvDelta = close > close[1] ? nz(volume) : close < close[1] ? -nz(volume) : 0.0
+float obv = ta.cum(obvDelta)
 
 obvSmooth = ta.sma(obv, obvSmoothLenInput)
 
