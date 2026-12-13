@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC32 Comparative] OBV leadership` |
 | Nombre corto | `JLC32 OBV` |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -78,3 +78,4 @@ Diario o semanal, el marco con el que decidas. Cava señala que no suele trabaja
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script, título (sin «(Murphy)») y nombres de alerta con su prefijo exacto |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: el OBV se calcula bien y la línea y las marcas se dibujan; sin cambios de ajustes |

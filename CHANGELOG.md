@@ -35,6 +35,17 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== JLC32 0.5.0.0 - 2026-12-13 ==
+
+ * CORRECTIONS
+ * Corrige el cálculo del OBV, que quedaba vacío desde la primera barra: la 0.4.0.0 no dibujaba la línea del OBV, su suavizado ni las marcas
+
+= Archivos revisados =
+-----------------------
+JLC32_Comparativa_OBVLiderazgo.pine
+JLC32_Comparativa_OBVLiderazgo_user-guide.md
+JLC32_Comparativa_OBVLiderazgo_technical-guide.md
+
 == JLC12 0.5.0.0 - 2026-12-13 ==
 
  * ADDITIONS
