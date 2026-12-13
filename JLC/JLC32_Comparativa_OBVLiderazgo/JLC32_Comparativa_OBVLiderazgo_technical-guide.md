@@ -42,8 +42,8 @@ Dibuja el On Balance Volume (OBV) del símbolo del gráfico y su media simple, y
 | OBV suavizado (naranja ámbar) | Media simple del OBV | Ayuda a ver la tendencia del OBV `[Propuesta]` |
 | Triángulo verde, abajo | El OBV marca el máximo de la ventana y el precio no | Liderazgo alcista `[Propuesta]` |
 | Triángulo rojo, arriba | El OBV marca el mínimo de la ventana y el precio no | Liderazgo bajista `[Propuesta]` |
-| Círculo naranja, arriba | Precio en máximo de la ventana, OBV no y por debajo de hace una ventana | Divergencia: la subida no tiene respaldo de volumen `[Propuesta]` |
-| Círculo azul, abajo | Precio en mínimo de la ventana, OBV no y por encima de hace una ventana | Divergencia: la caída no tiene respaldo de volumen `[Propuesta]` |
+| Círculo rojo, arriba | Precio en máximo de la ventana, OBV no y por debajo de hace una ventana | Divergencia: la subida no tiene respaldo de volumen `[Propuesta]` |
+| Círculo verde, abajo | Precio en mínimo de la ventana, OBV no y por encima de hace una ventana | Divergencia: la caída no tiene respaldo de volumen `[Propuesta]` |
 | Etiqueta roja | El símbolo no aporta volumen utilizable | El OBV no es interpretable en ese símbolo |
 
 ## Cómo funciona, paso a paso
@@ -63,8 +63,8 @@ Dibuja el On Balance Volume (OBV) del símbolo del gráfico y su media simple, y
 |---|---|---|
 | Triángulo verde | Liderazgo alcista `[Propuesta]`: el OBV va por delante del precio, que para Murphy es señal alcista (según la cabecera del script) y para Granville es lo habitual en el OBV (EA p. 256) | No es una orden de compra ni dice cuánto tardará el precio en seguirlo |
 | Triángulo rojo | Liderazgo bajista `[Propuesta]`: el OBV marca mínimo y, según EA p. 256, el control es de los vendedores | No es una orden de venta por sí solo |
-| Círculo naranja | Divergencia bajista `[Propuesta]`: el precio sube sin respaldo de volumen (EA p. 256) | No anuncia un techo: indica que la tendencia se debilita |
-| Círculo azul | Divergencia alcista `[Propuesta]`: el precio cae sin que el volumen acompañe (EA p. 256) | No anuncia un suelo |
+| Círculo rojo | Divergencia bajista `[Propuesta]`: el precio sube sin respaldo de volumen (EA p. 256) | No anuncia un techo: indica que la tendencia se debilita |
+| Círculo verde | Divergencia alcista `[Propuesta]`: el precio cae sin que el volumen acompañe (EA p. 256) | No anuncia un suelo |
 | OBV y precio en la misma dirección | Confirmación: lo más probable es que la tendencia continúe (EA p. 256) | El script no marca nada: sin marca no hay lectura especial |
 | Etiqueta roja | Sin volumen utilizable | No es «el volumen no confirma»: sin dato no hay lectura |
 | Línea del OBV plana o vacía | Falta de datos de volumen | No es falta de confirmación |
@@ -94,3 +94,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.1.0. Citas contrastadas con EA (pp. 237-257) y SEB (p. 198) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Murphy)») |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |

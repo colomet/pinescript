@@ -39,6 +39,8 @@ La fuente mide en diario. En semanal el script calcula lo mismo con velas semana
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | VIX | Línea casi negra, grosor 2 | Cierre del VIX |
@@ -76,3 +78,4 @@ Diario, que es el marco de la fuente. En semanal o mensual hay cálculo, pero no
 | 0.1.0.0 | 2026-11-21 | Primer borrador, para el código 1.1.0.0 |
 | 0.2.0.0 | 2026-11-21 | Rehecha con la plantilla estándar. Describe la versión 1.2.0.0 del script: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
+| 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |

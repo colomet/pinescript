@@ -49,8 +49,10 @@ Dibuja el ratio put/call de la CBOE (volumen de opciones de venta dividido entre
 | Bollinger superior e inferior | Media de 20 sesiones ± 2 desviaciones típicas | Ratio fuera de la banda: extremo |
 | Bollinger base | Media de 20 sesiones | Referencia central |
 | Líneas discontinuas en 1,13 y 0,52 | Niveles de giro del ratio global que da la fuente | Se leen junto a las bandas, no en su lugar |
-| Punto rojo arriba | Primer cierre sobre la banda superior | Extremo de miedo: por opinión contraria, suelo probable a corto plazo |
-| Punto verde abajo `[Elaboración]` | Primer cierre bajo la banda inferior | Extremo de confianza: techo probable a corto plazo |
+| Círculo verde arriba | Primer cierre sobre la banda superior | Extremo de miedo (aviso): por opinión contraria, suelo probable a corto plazo |
+| Círculo rojo abajo `[Elaboración]` | Primer cierre bajo la banda inferior | Extremo de confianza (aviso): techo probable a corto plazo |
+| Triángulo verde abajo | El ratio vuelve a entrar bajo la banda superior tras el extremo de miedo | Señal significativa de Cava (p. 64): máximo de miedo |
+| Triángulo rojo arriba `[Elaboración]` | El ratio vuelve a entrar sobre la banda inferior tras el extremo de confianza | Giro al alza del ratio en la parte inferior (p. 65) |
 
 ## Cómo funciona, paso a paso
 
@@ -65,9 +67,9 @@ Dibuja el ratio put/call de la CBOE (volumen de opciones de venta dividido entre
 
 | Lectura | Significa | Qué no significa |
 |---|---|---|
-| Punto rojo (cierre sobre la banda superior) | Extremo de miedo; por opinión contraria, suelo probable a corto plazo (p. 64) | No es orden de compra: la fuente pide mirar el precio y poner stop |
-| Cierre sobre la banda y regreso bajo ella al día siguiente | Máximo de miedo: señal significativa (p. 64) | El script no lo marca |
-| Punto verde (cierre bajo la banda inferior) | Confianza alta; techo probable `[Elaboración]` | No es regla de la fuente: Cava describe la zona sin regla de cierre |
+| Círculo verde (cierre sobre la banda superior) | Extremo de miedo; por opinión contraria, suelo probable a corto plazo (p. 64) | No es orden de compra: la fuente pide mirar el precio y poner stop |
+| Triángulo verde (regreso bajo la banda al día siguiente) | Máximo de miedo: señal significativa (p. 64) | Cava pide mirar el precio y poner stop; el script no lo comprueba |
+| Círculo rojo (cierre bajo la banda inferior) | Confianza alta; techo probable `[Elaboración]` | No es regla de la fuente: Cava describe la zona sin regla de cierre |
 | Ratio cerca de 1,13 o de 0,52 | Suelo o techo probable a corto plazo (p. 63) | Los niveles son rangos habituales de su época, no fijos |
 | Media de 5 días en 1 o cerca de 0,55 | Suelo o techo probable (p. 65) | El script no lo implementa |
 
@@ -80,7 +82,7 @@ Dibuja el ratio put/call de la CBOE (volumen de opciones de venta dividido entre
 ## Qué NO dice
 
 - No dice qué comprar ni cuándo entrar.
-- No marca el máximo de miedo (cierre sobre la banda y regreso bajo ella al día siguiente), que Cava considera la señal significativa. `[Hueco declarado]`
+- No comprueba la confirmación con el precio (pauta de agotamiento o cruce de medias) ni propone el stop que pide Cava (p. 64). `[Hueco declarado]`
 - No comprueba la tendencia del precio ni las pautas de agotamiento o los cruces de medias que la fuente pide mirar (pp. 64-65). `[Hueco declarado]`
 - No implementa la media de 5 días con sus niveles 1 y 0,55 (p. 65) ni el ratio de índices. `[Hueco declarado]`
 - Usa media simple en las bandas; la fuente no fija el tipo de media para el put/call (p. 64). `[Hueco declarado]`
@@ -101,3 +103,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 1.0.0.0. El lado de la confianza pasa a la p. 65 |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.5.0.0 | 2026-12-07 | Contrastada de nuevo con EA (pp. 63-65 y 72). Añadido: tipo de media de las bandas (SMA) como `[Propuesta]`, con el aviso de que la media exponencial de Cava es la del Rydex (p. 72). Alineada con el código 0.4.0.0 (solo cabecera y comentario; señales iguales) |
+| 0.6.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: regreso tras el miedo y tras la complacencia (triángulos, con alertas); avisos en círculo; color por lectura (verde = posible compra, rojo = posible venta); cuatro colores editables con opacidad |

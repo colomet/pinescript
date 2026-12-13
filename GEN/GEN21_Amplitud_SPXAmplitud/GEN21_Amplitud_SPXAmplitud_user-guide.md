@@ -41,6 +41,8 @@ Cada ajuste lleva su explicación al pasar el ratón (tooltip). Los ajustes est�
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | Línea azul | Azul | S5FI: % de valores sobre su media de 50 sesiones |
@@ -77,3 +79,4 @@ Diario y superiores. En intradía los datos de amplitud no existen y el panel sa
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Creación. Describe la versión 0.1.1.0 del script |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar: título igual al del código, alertas con la condición de cada una, grupos de ajustes |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.1.3.0: marcas con opacidad suave (convención del lote) |

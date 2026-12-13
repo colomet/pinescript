@@ -6,7 +6,7 @@
 indicator("[JLC51 Regime] ADX/DI: 14 {40/30/20}", shorttitle="JLC51 ADX", overlay=false)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: ADX con +DI y -DI en un panel propio, con dos señales de inicio de tendencia (la «mejor señal» de Cava y
 //   la regla de Elder que Cava recoge) y un fondo que marca cuándo la tendencia es fuerte.
 // Cómo se lee: el ADX mide la fuerza de la tendencia, no su dirección; la dirección la da cuál de los DI está más
@@ -114,9 +114,9 @@ h20 = hline(ADX_LOW_LEVEL, "Lectura baja (20)", color = color.gray, linestyle = 
 hBase = hline(0, "Base (0)", color = color.new(color.gray, 100), display = display.none)
 fill(h20, hBase, color = color.new(color.gray, 92))
 
-plotshape(condCompra, title = "Mejor señal de compra (VIII.6.2)", style = shape.triangleup, location = location.bottom, color = color.new(color.green, 0), size = size.small)
-plotshape(condVenta, title = "Mejor señal de venta (VIII.6.2)", style = shape.triangledown, location = location.top, color = color.new(color.red, 0), size = size.small)
+plotshape(condCompra, title = "Mejor señal de compra (VIII.6.2)", style = shape.triangleup, location = location.bottom, color = color.new(#2E7D32, 40), size = size.small)
+plotshape(condVenta, title = "Mejor señal de venta (VIII.6.2)", style = shape.triangledown, location = location.top, color = color.new(#C62828, 40), size = size.small)
 
-plotshape(elderSignal, title = "Giro ADX (regla de Elder, 4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(color.orange, 0), size = size.tiny)
+plotshape(elderSignal, title = "Giro ADX (regla de Elder, 4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(color.orange, 60), size = size.tiny)
 
 bgcolor(bgMagnifico ? color.new(color.green, 88) : bgFuerte ? color.new(color.gray, 94) : na, title = "Zona de fuerza del ADX")

@@ -7,7 +7,7 @@ indicator("[GEN21 Breadth] SPX vs S5FI/S5TH: divergence {50d/200d}", shorttitle 
  precision = 1)
 
 // ————— About
-// Versión: 0.1.2.0 (Explicit Versioning W.X.Y.Z) · 2026-11-25.
+// Versión: 0.1.3.0 (Explicit Versioning W.X.Y.Z) · 2026-12-13.
 // Qué es: panel de amplitud del S&P 500. Dibuja el % de valores sobre su media de 50 sesiones (S5FI) y de 200
 // (S5TH) y marca cuando el índice hace máximos (o mínimos) de la ventana mientras la amplitud no lo
 // acompaña: divergencia.
@@ -110,9 +110,9 @@ lowLine = hline(levelLowInput, "Nivel bajo", color = color.gray, linestyle = hli
 fill(highLine, lowLine, color = color.new(color.gray, 95))
 
 plotshape(showDivInput and newBearishDiv, "Divergencia bajista", style = shape.circle, location = location.top,
- color = color.red, size = size.tiny)
+ color = color.new(#C62828, 60), size = size.tiny)
 plotshape(showDivInput and newBullishDiv, "Divergencia alcista", style = shape.circle, location = location.bottom,
- color = color.green, size = size.tiny)
+ color = color.new(#2E7D32, 60), size = size.tiny)
 
 
 // ————— Alerts

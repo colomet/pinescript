@@ -35,6 +35,152 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== JLC12 0.5.0.0 - 2026-12-13 ==
+
+ * ADDITIONS
+ * Marca el regreso del ratio a la banda tras el extremo (triángulo) y añade sus dos alertas: es la señal significativa de Cava (p. 64); el lado de la confianza queda como [Elaboración]
+ * Cuatro colores editables, con opacidad, para avisos y señales
+ * Los avisos (círculos) cambian de color según la lectura por opinión contraria: verde en el extremo de miedo, rojo en el de confianza (antes al revés)
+
+= Archivos revisados =
+-----------------------
+JLC12_Sentimiento_PutCall.pine
+JLC12_Sentimiento_PutCall_user-guide.md
+JLC12_Sentimiento_PutCall_technical-guide.md
+
+== GEN63 0.2.0.0 - 2026-12-13 ==
+
+ * ADDITIONS
+ * Nuevo script: bandas de Bollinger sobre el precio con marcas de salida y regreso a la banda y cuatro alertas
+ * Color y opacidad editables por marca y forma opcional de contorno
+
+= Archivos revisados =
+-----------------------
+GEN63_Diagnostico_BandasBollinger.pine
+GEN63_Diagnostico_BandasBollinger_user-guide.md
+GEN63_Diagnostico_BandasBollinger_technical-guide.md
+
+== GEN21 0.1.3.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+GEN21_Amplitud_SPXAmplitud.pine
+GEN21_Amplitud_SPXAmplitud_user-guide.md
+GEN21_Amplitud_SPXAmplitud_technical-guide.md
+
+== JLC11 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+JLC11_Sentimiento_VIX.pine
+JLC11_Sentimiento_VIX_user-guide.md
+
+== JLC31 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+JLC31_Comparativa_MurphySMAMACD.pine
+JLC31_Comparativa_MurphySMAMACD_user-guide.md
+
+== JLC32 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+ * Los círculos de divergencia pasan a rojo (precio arriba sin volumen) y verde (precio abajo)
+
+= Archivos revisados =
+-----------------------
+JLC32_Comparativa_OBVLiderazgo.pine
+JLC32_Comparativa_OBVLiderazgo_user-guide.md
+JLC32_Comparativa_OBVLiderazgo_technical-guide.md
+
+== JLC51 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+JLC51_Regimen_ADXDI.pine
+JLC51_Regimen_ADXDI_user-guide.md
+
+== JLC61 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+ * Máximo y mínimo aislado pasan de triángulos a rombos grises, para que un triángulo sea siempre una señal
+
+= Archivos revisados =
+-----------------------
+JLC61_Diagnostico_PrecioEMA20.pine
+JLC61_Diagnostico_PrecioEMA20_user-guide.md
+JLC61_Diagnostico_PrecioEMA20_technical-guide.md
+
+== JLC63 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+JLC63_Diagnostico_CCI.pine
+JLC63_Diagnostico_CCI_user-guide.md
+
+== JLC71 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+ * Los pivotes de soporte y resistencia pasan de triángulos a rombos grises
+
+= Archivos revisados =
+-----------------------
+JLC71_Gestion_Stops.pine
+JLC71_Gestion_Stops_user-guide.md
+JLC71_Gestion_Stops_technical-guide.md
+
+== JLC81 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+ * Máximo y mínimo aislado pasan de triángulos a rombos grises
+
+= Archivos revisados =
+-----------------------
+JLC81_Pack_Precio.pine
+JLC81_Pack_Precio_user-guide.md
+JLC81_Pack_Precio_technical-guide.md
+
+== JLC82 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+
+= Archivos revisados =
+-----------------------
+JLC82_Pack_Momento.pine
+JLC82_Pack_Momento_user-guide.md
+
+== JLC91 0.4.0.0 - 2026-12-13 ==
+
+ * ENHANCEMENTS
+ * Pasa las marcas a opacidad suave: señales al 60 %, avisos y cancelaciones al 40 %, con los colores de la paleta (convención visual común del lote)
+ * Máximo y mínimo aislado pasan de triángulos a rombos grises
+
+= Archivos revisados =
+-----------------------
+JLC91_Backtest_Sistemas.pine
+JLC91_Backtest_Sistemas_user-guide.md
+JLC91_Backtest_Sistemas_technical-guide.md
+
 == GEN41 1.14.0.0 - 2026-12-07 ==
 
  * ADDITIONS

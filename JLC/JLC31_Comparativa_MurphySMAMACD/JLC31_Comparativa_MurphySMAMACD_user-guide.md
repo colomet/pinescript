@@ -42,6 +42,8 @@ Con «Forzar temporalidad semanal» activado, que es el valor por defecto, el ma
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | SMA 10s | Línea azul, sobre el gráfico principal | Media simple del cierre a 10 semanas |
@@ -85,3 +87,4 @@ Semanal, que es el marco del criterio: medias de 10 y 40 semanas y MACD semanal.
 | 0.2.0.0 | 2026-11-21 | Guía de uso para el código 0.2.0.0 |
 | 0.3.0.0 | 2026-11-21 | Rehecha con la plantilla estándar. Describe el código 0.2.0.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
+| 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |

@@ -36,14 +36,16 @@ El script usa el marco del gráfico; no fuerza ninguno.
 
 ## Colores y marcas
 
+Las marcas se dibujan semitransparentes, con la misma convención en todo el lote: señales (triángulos) al 60 % de opacidad; avisos (círculos) y cancelaciones (aspas) al 40 %; rombos grises = máximo o mínimo aislado (nunca son señal).
+
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | OBV | Línea marrón, grosor 2 | Volumen acumulado: suma el volumen si el cierre sube y lo resta si baja |
 | OBV suavizado | Línea naranja ámbar, grosor 1 | Media simple del OBV |
 | OBV lidera al alza [Propuesta] | Triángulo verde hacia arriba, abajo del panel | El OBV marca el máximo de la ventana y el precio no |
 | OBV lidera a la baja [Propuesta] | Triángulo rojo hacia abajo, arriba del panel | El OBV marca el mínimo de la ventana y el precio no |
-| Divergencia: precio arriba sin volumen [Propuesta] | Círculo naranja, arriba del panel | El precio marca el máximo de la ventana, el OBV no y está por debajo de donde estaba una ventana antes |
-| Divergencia: precio abajo sin volumen [Propuesta] | Círculo azul, abajo del panel | El precio marca el mínimo de la ventana, el OBV no y está por encima de donde estaba una ventana antes |
+| Divergencia: precio arriba sin volumen [Propuesta] | Círculo rojo, arriba del panel | El precio marca el máximo de la ventana, el OBV no y está por debajo de donde estaba una ventana antes |
+| Divergencia: precio abajo sin volumen [Propuesta] | Círculo verde, abajo del panel | El precio marca el mínimo de la ventana, el OBV no y está por encima de donde estaba una ventana antes |
 | Etiqueta «Sin volumen utilizable» | Etiqueta roja, en la última barra | El símbolo no aporta volumen (ratio, spread, algún índice): el OBV no se puede interpretar |
 
 Cada marca aparece solo en la primera barra en que se cumple la condición; no se repite mientras dura.
@@ -75,3 +77,4 @@ Diario o semanal, el marco con el que decidas. Cava señala que no suele trabaja
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script, título (sin «(Murphy)») y nombres de alerta con su prefijo exacto |
+| 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |

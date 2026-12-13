@@ -7,7 +7,7 @@ indicator("[JLC11 Sentiment] VIX vs SMA10 + bands", shorttitle = "JLC11 VIX",
  overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: compara el VIX con su media simple de 10 sesiones y dibuja bandas porcentuales alrededor de ella.
 //   Mide miedo o complacencia respecto a lo normal reciente, no respecto a un nivel absoluto.
 // Cómo se lee: línea oscura = VIX; gris = su SMA10. Banda +12 %: señal de compra al cierre (triángulo verde).
@@ -82,9 +82,9 @@ plot(bandaBaja, "-5% (sesgo bajista a 5 sesiones)", color = color.new(color.red,
 plot(vix3m, "VIX3M [Aportado]", color = color.new(#8E24AA, 40), linewidth = 1)
 
 plotshape(senalCompra, "Señal de compra del sistema (+12%)", shape.triangleup, location.bottom,
- color.new(color.green, 0), size = size.small)
+ color.new(#2E7D32, 40), size = size.small)
 plotshape(cancelaSistema, "Cancelación del sistema (5 sesiones)", shape.xcross, location.bottom,
- color.new(color.gray, 20), size = size.tiny)
+ color.new(color.gray, 60), size = size.tiny)
 
 bgcolor(backwardation ? color.new(color.orange, 88) : na, title = "Backwardation VIX > VIX3M [Aportado]")
 

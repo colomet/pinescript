@@ -7,12 +7,17 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
  overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 07/12/2026
+// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
 // Qué es: ratio put/call de la CBOE (Bolsa de Opciones de Chicago): volumen de opciones de venta dividido entre
 //   el de opciones de compra, con bandas de Bollinger de 20 sesiones y desviación 2. Se lee por opinión contraria.
 // Cómo se lee: ratio alto = miedo y suelo probable; ratio bajo = confianza y techo probable.
-//   Círculo rojo arriba: el ratio cierra sobre la banda superior de Bollinger (extremo de miedo).
-//   Círculo verde abajo: el ratio cierra bajo la banda inferior (extremo de complacencia).
+//   Círculo arriba (verde suave): el ratio cierra sobre la banda superior de Bollinger (extremo de miedo, aviso).
+//   Círculo abajo (rojo suave): el ratio cierra bajo la banda inferior (extremo de complacencia, aviso).
+//   Triángulo verde hacia arriba (abajo): el ratio vuelve a entrar bajo la banda superior tras el extremo de miedo;
+//   es la señal de la fuente, posible suelo. Triángulo rojo hacia abajo (arriba): vuelve a entrar sobre la banda
+//   inferior tras el extremo de complacencia; posible techo. Color por lectura: verde = posible compra, rojo = posible
+//   venta; el triángulo va abajo si es de compra y arriba si es de venta, como en el resto del lote. Cava pide además
+//   confirmar con el precio y poner stop (p. 64).
 //   Líneas discontinuas: niveles 1,13 (suelo probable) y 0,52 (techo probable) del ratio global.
 // Datos y marco: ratio por input (USI:PCC, el ratio global, por defecto); no usa el símbolo del gráfico. Diario.
 // Fuente: José Luis Cava, El arte de especular, cap. II.2.4 «Ratio put/call global e índices» y II.2.4.1
@@ -25,7 +30,7 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
 //   [Aportado] suavizado SMA del ratio: Cava cita medias de 5 y 10 días (pp. 63 y 65); el script no usa los
 //   niveles que da para la de 5 días.
 //   [Elaboración] cierre bajo la banda inferior como extremo de complacencia: Cava describe esa zona (pp. 64-65)
-//   sin regla de cierre.
+//   sin regla de cierre. Su regreso al interior (giro al alza del ratio, p. 65) se marca igual.
 // Aviso: herramienta de análisis; no es una recomendación de inversión.
 
 // ————— Constants
@@ -57,6 +62,16 @@ int suavizadoInput = input.int(PCC_SUAVIZADO_LENGTH, "Suavizado de lectura (SMA)
  maxval = 200, group = GRUPO_VISUAL,
  tooltip = "Cava cita medias de 10 o 5 días del ratio, pero no da una regla con ellas. " +
  "Solo ayuda visual: la regla de extremo son las bandas de Bollinger.")
+color colorAvisoMiedoInput = input.color(color.new(#2E7D32, 60), "Aviso: extremo de miedo", group = GRUPO_VISUAL,
+ tooltip = "Color y opacidad del círculo de arriba. Verde: por opinión contraria, posible compra.")
+color colorAvisoComplInput = input.color(color.new(#C62828, 60), "Aviso: extremo de complacencia",
+ group = GRUPO_VISUAL,
+ tooltip = "Color y opacidad del círculo de abajo. Rojo: posible venta.")
+color colorSenalMiedoInput = input.color(color.new(#2E7D32, 40), "Señal: regreso tras el miedo", group = GRUPO_VISUAL,
+ tooltip = "Color y opacidad del triángulo verde, abajo (señal, p. 64).")
+color colorSenalComplInput = input.color(color.new(#C62828, 40), "Señal: regreso tras la complacencia",
+ group = GRUPO_VISUAL,
+ tooltip = "Color y opacidad del triángulo rojo, arriba [Elaboración] (p. 65).")
 string fichaInput = input.text_area(
  "Cava, El arte de especular, II.2.4.1 (pp. 62-65). Solo diario. Suavizado [Aportado].",
  "Ficha", active = false)
@@ -81,6 +96,11 @@ bool extremoComplacencia = not na(pcc) and pcc < bbLower
 bool entraMiedo        = extremoMiedo and not extremoMiedo[1]
 bool entraComplacencia = extremoComplacencia and not extremoComplacencia[1]
 
+// Regla de la fuente (p. 64): el ratio supera la banda y al día siguiente se coloca por debajo.
+bool regresoMiedo = not na(pcc) and not extremoMiedo and extremoMiedo[1]
+// [Elaboración] simétrico por abajo: el ratio vuelve a entrar sobre la banda inferior (p. 65).
+bool regresoComplacencia = not na(pcc) and not extremoComplacencia and extremoComplacencia[1]
+
 // ————— Visuals
 plot(pcc, "Put/Call", color = color.new(#2E7D32, 0), linewidth = 2)
 plot(pccSuave, "Suavizado [Aportado]", color = color.new(#2E7D32, 60), linewidth = 1)
@@ -95,10 +115,14 @@ hline(mostrarNivelesInput ? PCC_NIVEL_SUELO : na, "Suelo (1,13)", color = color.
 hline(mostrarNivelesInput ? PCC_NIVEL_TECHO : na, "Techo (0,52)", color = color.gray,
  linestyle = hline.style_dashed)
 
-plotshape(entraMiedo, title = "Extremo de miedo (sobre Bollinger superior)", style = shape.circle,
- location = location.top, color = color.new(color.red, 0), size = size.tiny)
-plotshape(entraComplacencia, title = "Extremo de complacencia [Elaboración]", style = shape.circle,
- location = location.bottom, color = color.new(color.green, 0), size = size.tiny)
+plotshape(entraMiedo, title = "Aviso: extremo de miedo (sobre Bollinger superior)", style = shape.circle,
+ location = location.top, color = colorAvisoMiedoInput, size = size.tiny)
+plotshape(entraComplacencia, title = "Aviso: extremo de complacencia [Elaboración]", style = shape.circle,
+ location = location.bottom, color = colorAvisoComplInput, size = size.tiny)
+plotshape(regresoMiedo, title = "Señal: regreso tras el miedo", style = shape.triangleup,
+ location = location.bottom, color = colorSenalMiedoInput, size = size.tiny)
+plotshape(regresoComplacencia, title = "Señal: regreso tras la complacencia [Elaboración]",
+ style = shape.triangledown, location = location.top, color = colorSenalComplInput, size = size.tiny)
 
 // ————— Alerts
 alertcondition(entraMiedo, "JLC12 Put/Call · extremo de miedo",
@@ -107,3 +131,9 @@ alertcondition(entraMiedo, "JLC12 Put/Call · extremo de miedo",
 alertcondition(entraComplacencia, "JLC12 Put/Call · extremo de complacencia",
  "El ratio put/call ha cerrado por debajo de su banda inferior de Bollinger (20/2): extremo de " +
  "complacencia. [Elaboración]: Cava describe esa zona, no la regla de cierre. Techo probable a corto plazo.")
+alertcondition(regresoMiedo, "JLC12 Put/Call · regreso tras el miedo",
+ "El ratio put/call ha vuelto a entrar bajo su banda superior de Bollinger: máximo de miedo según Cava " +
+ "(II.2.4.1, p. 64). Señal significativa: mirar el precio y, si se abre posición, con stop.")
+alertcondition(regresoComplacencia, "JLC12 Put/Call · regreso tras la complacencia",
+ "El ratio put/call ha vuelto a entrar sobre su banda inferior de Bollinger. [Elaboración]: Cava describe " +
+ "el giro al alza en la parte inferior (p. 65). Mirar el precio y, si se abre posición, con stop.")
