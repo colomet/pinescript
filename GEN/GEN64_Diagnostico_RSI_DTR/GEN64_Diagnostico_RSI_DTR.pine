@@ -6,56 +6,297 @@
 indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.1.0.2 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
-// Qué es: RSI del cierre en un panel propio, de 0 a 100, con una línea horizontal en el nivel clave (40 por
-//   defecto). Sale de partir en dos el script «RSI y MACD Completo» de David Trullás: aquí queda solo el RSI, sin
-//   mezclarlo con el MACD, que tiene otra escala.
-// Cómo se lee: línea verde = RSI; línea gris discontinua = nivel clave (40 por defecto). El script solo dibuja:
-//   no hay señales ni alertas, y cruzar el nivel clave no es una orden.
-// Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos.
-// Fuente: David Trullás, script «RSI y MACD Completo». RSI 14 y nivel 40: parámetros del autor, sin fuente que los
-//   fije. Cálculo con ta.rsi de TradingView.
-// Créditos: de David Trullás, script «RSI y MACD Completo» (no declara licencia), solo vienen los parámetros (RSI 14 y
-//   nivel 40). El código es propio; el cálculo es ta.rsi de TradingView, como en el original. Añadidos: estructura
-//   del lote, tooltips, ficha en ajustes y color de la línea ajustable.
+// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 17/12/2026
+// Qué es: RSI de 0 a 100 en un panel propio, con tres añadidos opcionales y apagados por defecto:
+//   niveles de sobrecompra y sobreventa (70 y 30) con la línea media (50), una media de suavizado del RSI
+//   (con bandas de Bollinger si se elige) y avisos de divergencia entre el precio y el RSI. Parte del RSI de David Trullás («RSI y MACD Completo»), con su
+//   periodo 14 y su nivel clave 40.
+// Cómo se lee: línea verde = RSI; línea gris discontinua = nivel clave (40). Opcionales, apagados por defecto:
+//   líneas punteadas = 70, 30 y 50; línea azul = media de suavizado del RSI (y banda azul = bandas de Bollinger
+//   del RSI); círculo verde = divergencia alcista y círculo rojo = divergencia bajista, dibujados sobre el RSI
+//   en el pivote
+//   donde empezó la divergencia. El círculo aparece unas velas después (las que pide confirmar el pivote); el aviso de
+//   alerta salta en la vela de confirmación, no en la del pivote. Es un aviso, no una orden: la divergencia es
+//   condición necesaria pero no suficiente para el giro. Avisos y suavizado se activan o se ajustan en los ajustes.
+// Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos. VWMA necesita volumen: sin
+//   volumen se dibuja la SMA y un aviso en el panel.
+// Fuente: José Luis Cava, El arte de especular, cap. VI «Especulando con el RSI», pp. 166-167 y 174 (paráfrasis):
+//   se trabaja con 7, 9 o 14 periodos y con 70 y 30 como niveles habituales; las divergencias entre el RSI y el
+//   precio son la señal más fiable que da el RSI, y más aún en zona extrema; el 50 marca la tendencia en el RSI
+//   mensual. Divergencias en general: cap. III, apartado III.2, pp. 90-92.
+// Créditos: parámetros de David Trullás, «RSI y MACD Completo» (periodo 14, nivel clave 40). Las opciones de
+//   suavizado, bandas y divergencias siguen la idea del RSI integrado de TradingView (parámetros por defecto
+//   y tipos de media). Código propio, escrito desde cero; el cálculo es ta.rsi y las medias son ta.* de TradingView.
 // Marcas: sin marca = regla de la fuente.
-//   [Aportado] RSI 14 y nivel clave 40: de Trullás, sin fuente que los fije.
+//   [Aportado] RSI 14 y nivel clave 40 (Trullás); suavizado de 14 velas, tipo SMA y bandas con 2,0 desviaciones,
+//   y pivotes de 5 velas a cada lado con 5 a 60 velas entre pivotes (RSI integrado de TradingView).
+//   [Elaboración] colores de las zonas extremas y filtro opcional «solo en zona extrema» para las divergencias
+//   (Cava lo pide como condición de mayor fiabilidad, no como regla).
 // Aviso: herramienta de análisis; no es una recomendación de inversión.
 
 
 // ————— Constants
-const int    RSI_LEN_DEFAULT   = 14   // [Aportado] periodo del RSI
-const float  RSI_LEVEL_DEFAULT = 40.0 // [Aportado] nivel clave del RSI
-const color  COLOR_RSI         = color.green // Línea del RSI
-const string GRP_RSI           = "RSI"       // Ajustes que cambian el cálculo o el nivel
-const string GRP_LOOK          = "Aspecto"   // Ajustes que solo cambian el dibujo
-const string GRP_INFO          = "Info"      // Bloque informativo
+const int    RSI_LEN_DEFAULT    = 14    // [Aportado] periodo del RSI
+const float  RSI_LEVEL_DEFAULT  = 40.0  // [Aportado] nivel clave del RSI
+const float  UPPER_DEFAULT      = 70.0  // Sobrecompra con 14 periodos (EA VI.2, p. 166)
+const float  LOWER_DEFAULT      = 30.0  // Sobreventa con 14 periodos (EA VI.2, p. 166)
+const float  MID_LEVEL          = 50.0  // Eje del RSI (EA VI.6, p. 174)
+const int    SMOOTH_LEN_DEFAULT = 14    // [Aportado] velas de la media de suavizado
+const float  BB_MULT_DEFAULT    = 2.0   // [Aportado] desviaciones de las bandas sobre el RSI
+const int    PIVOT_LEFT_DEFAULT  = 5    // [Aportado] velas a la izquierda del pivote
+const int    PIVOT_RIGHT_DEFAULT = 5    // [Aportado] velas a la derecha: son las que retrasan la confirmación
+const int    DIST_MIN_DEFAULT   = 5     // [Aportado] velas mínimas entre dos pivotes
+const int    DIST_MAX_DEFAULT   = 60    // [Aportado] velas máximas entre dos pivotes
+
+const string MA_NONE = "Ninguno"
+const string MA_SMA  = "SMA"
+const string MA_BB   = "SMA + Bandas de Bollinger"
+const string MA_EMA  = "EMA"
+const string MA_RMA  = "SMMA (RMA)"
+const string MA_WMA  = "WMA"
+const string MA_VWMA = "VWMA"
+
+const color  COLOR_RSI    = color.green             // Línea del RSI
+const color  COLOR_SMOOTH = #1E88E5                 // Media de suavizado y bandas
+const color  COLOR_ZONE   = #FFA000                 // Zonas extremas: aviso sin dirección, naranja
+const color  COLOR_BULL   = color.new(#2E7D32, 60)  // Divergencia alcista (círculo, opacidad suave)
+const color  COLOR_BEAR   = color.new(#C62828, 60)  // Divergencia bajista (círculo, opacidad suave)
+
+const string GRP_RSI    = "RSI"          // Ajustes que cambian el cálculo o el nivel clave
+const string GRP_LEVELS = "Niveles"      // Niveles de referencia que solo se dibujan
+const string GRP_SMOOTH = "Suavizado"    // Media del RSI y bandas
+const string GRP_DIV    = "Divergencias" // Avisos de divergencia
+const string GRP_LOOK   = "Aspecto"      // Ajustes que solo cambian el dibujo
+const string GRP_INFO   = "Info"         // Bloque informativo
 
 
 // ————— Inputs
 int rsiLenInput = input.int(RSI_LEN_DEFAULT, "Periodo RSI (velas)", minval = 1, maxval = 500, group = GRP_RSI,
      tooltip = "Velas del RSI. Con 14: 14 sesiones en diario (casi 3 semanas), 14 semanas en semanal " +
-     "(unos 3 meses). Menos velas, más nervioso; más velas, más suave.")
+     "(unos 3 meses). Menos velas, más nervioso; más velas, más suave. Cava cita 7, 9 y 14 (EA VI.2, p. 166).")
+
+float rsiSourceInput = input.source(close, "Fuente RSI", group = GRP_RSI,
+     tooltip = "Precio con el que se calcula el RSI. Por defecto, el cierre. Las divergencias comparan el RSI con " +
+     "los mínimos y máximos de la vela, sea cual sea esta fuente.")
 
 float rsiLevelInput = input.float(RSI_LEVEL_DEFAULT, "Nivel clave RSI", minval = 0.0, maxval = 100.0,
      group = GRP_RSI,
      tooltip = "Línea horizontal de referencia del RSI. Por defecto 40, el nivel del autor. Solo se dibuja: " +
      "el script no da señal al cruzarla.")
 
+bool showLevelsInput = input.bool(false, "Dibujar sobrecompra y sobreventa", group = GRP_LEVELS,
+     tooltip = "Dibuja las líneas de sobrecompra y sobreventa. Con 14 velas Cava usa 70 y 30; en tendencia " +
+     "alcista clara algunos usan 80 y 40 (EA VI.2, p. 166). Solo se dibujan: no dan señal. También fijan las " +
+     "zonas del relleno y el filtro de zona extrema de las divergencias.")
+
+float upperLevelInput = input.float(UPPER_DEFAULT, "Nivel de sobrecompra", minval = 0.0, maxval = 100.0,
+     group = GRP_LEVELS,
+     tooltip = "Por defecto 70. Con otro periodo del RSI conviene revisarlo: 7 o 9 velas llegan antes a los extremos.")
+
+float lowerLevelInput = input.float(LOWER_DEFAULT, "Nivel de sobreventa", minval = 0.0, maxval = 100.0,
+     group = GRP_LEVELS,
+     tooltip = "Por defecto 30. Debe quedar por debajo del de sobrecompra.")
+
+bool showMidInput = input.bool(false, "Dibujar línea media (50)", group = GRP_LEVELS,
+     tooltip = "Línea en el 50. Cava la usa en el RSI mensual como marca de tendencia: por encima, alcista; " +
+     "por debajo, bajista (EA VI.6, p. 174). Solo se dibuja.")
+
+string maTypeInput = input.string(MA_NONE, "Tipo de media", options = [MA_NONE, MA_SMA, MA_BB, MA_EMA, MA_RMA,
+     MA_WMA, MA_VWMA], group = GRP_SMOOTH,
+     tooltip = "Media del RSI para ver su tendencia con menos ruido. SMA + Bandas de Bollinger añade bandas " +
+     "alrededor de la SMA. VWMA pondera por volumen: en símbolos sin volumen (índices, VIX) se dibuja la SMA y sale " +
+     "un aviso en el panel. Cava no usa el RSI suavizado [Aportado]. Por defecto «Ninguno»: solo el RSI, como Trullás.")
+
+int smoothLenInput = input.int(SMOOTH_LEN_DEFAULT, "Longitud de la media (velas)", minval = 1, maxval = 500,
+     group = GRP_SMOOTH,
+     tooltip = "Velas de la media. 14 velas: casi 3 semanas en diario, unos 3 meses en semanal. Más velas, " +
+     "más lenta y menos cruces con el RSI.")
+
+float bbMultInput = input.float(BB_MULT_DEFAULT, "Desviaciones de las bandas", minval = 0.001, maxval = 50.0,
+     step = 0.5, group = GRP_SMOOTH,
+     tooltip = "Solo con «SMA + Bandas de Bollinger»: distancia de las bandas a la media, en desviaciones " +
+     "típicas del RSI. Más desviaciones, bandas más anchas.")
+
+bool calcDivInput = input.bool(false, "Avisar de divergencias", group = GRP_DIV,
+     tooltip = "Activa el cálculo y los círculos de divergencia regular: alcista (precio hace un mínimo más bajo y " +
+     "el RSI uno más alto) y bajista (precio máximo más alto y RSI más bajo). Las alertas solo saltan con esto " +
+     "activado. Cava: las divergencias son la señal más fiable del RSI (EA VI.4, p. 166), pero son condición " +
+     "necesaria y no suficiente; no son una orden (EA III.2, p. 91).")
+
+int pivotLeftInput = input.int(PIVOT_LEFT_DEFAULT, "Velas a la izquierda del pivote", minval = 1, maxval = 50,
+     group = GRP_DIV,
+     tooltip = "Velas anteriores que debe superar un mínimo o un máximo del RSI para contar como pivote. " +
+     "[Aportado]. Más velas, menos pivotes y más fiables.")
+
+int pivotRightInput = input.int(PIVOT_RIGHT_DEFAULT, "Velas a la derecha del pivote", minval = 1, maxval = 50,
+     group = GRP_DIV,
+     tooltip = "Velas posteriores que confirman el pivote. El aviso llega con ese retraso: con 5, cinco velas " +
+     "después (5 sesiones en diario) y el círculo se dibuja esas velas atrás. [Aportado]. Menos velas, aviso " +
+     "más rápido pero con más falsos pivotes.")
+
+int distMinInput = input.int(DIST_MIN_DEFAULT, "Velas mínimas entre pivotes", minval = 1, maxval = 500,
+     group = GRP_DIV,
+     tooltip = "Distancia mínima entre el pivote nuevo y el anterior. [Aportado]. Evita comparar pivotes " +
+     "pegados.")
+
+int distMaxInput = input.int(DIST_MAX_DEFAULT, "Velas máximas entre pivotes", minval = 1, maxval = 500,
+     group = GRP_DIV,
+     tooltip = "Distancia máxima entre el pivote nuevo y el anterior. [Aportado]. 60 velas: unos 3 meses en " +
+     "diario. Pivotes muy separados dejan de ser una divergencia útil.")
+
+bool extremeOnlyInput = input.bool(false, "Solo en zona extrema", group = GRP_DIV,
+     tooltip = "Exige que el primer pivote esté en sobreventa (alcista) o en sobrecompra (bajista), según los " +
+     "niveles de «Niveles». Cava dice que la divergencia es más fiable en zona extrema (EA VI.4, p. 167) " +
+     "[Elaboración]. Con esto activado salen menos avisos.")
+
 color rsiColorInput = input.color(COLOR_RSI, "Color línea RSI", group = GRP_LOOK)
 
+color smoothColorInput = input.color(COLOR_SMOOTH, "Color media y bandas", group = GRP_LOOK,
+     tooltip = "Color de la media de suavizado y de las bandas de Bollinger del RSI.")
+
+bool fillBandInput = input.bool(false, "Rellenar entre sobrecompra y sobreventa", group = GRP_LOOK,
+     tooltip = "Sombrea la zona intermedia del RSI. Solo adorno.")
+
+bool fillZonesInput = input.bool(false, "Rellenar zonas extremas con degradado", group = GRP_LOOK,
+     tooltip = "Colorea el RSI cuando entra en sobrecompra o en sobreventa, más fuerte cuanto más se aleja. Solo " +
+     "adorno: en tendencia fuerte el RSI se queda en la zona.")
+
+color zoneColorInput = input.color(COLOR_ZONE, "Color zonas extremas", group = GRP_LOOK,
+     tooltip = "Naranja por defecto: aviso sin dirección. Una zona extrema no es señal de compra ni de venta.")
+
+color bullColorInput = input.color(COLOR_BULL, "Color divergencia alcista", group = GRP_LOOK,
+     tooltip = "Color y opacidad del círculo. Para verlo más marcado, sube la opacidad en el selector.")
+
+color bearColorInput = input.color(COLOR_BEAR, "Color divergencia bajista", group = GRP_LOOK,
+     tooltip = "Color y opacidad del círculo. Para verlo más marcado, sube la opacidad en el selector.")
+
 // Ficha de solo lectura («active = false»).
-string infoInput = input.text_area("RSI del cierre en un panel propio, de 0 a 100, con un nivel clave dibujado. " +
-     "Parte del script RSI y MACD de Trullás. Sin señales ni alertas.", "Resumen", group = GRP_INFO,
-     active = false)
+string infoInput = input.text_area("RSI de 0 a 100 en un panel propio, con nivel clave, sobrecompra y sobreventa, " +
+     "media de suavizado (con bandas si se elige) y avisos de divergencia, todo apagado por defecto. Cava, El arte de " +
+     "especular, VI.2, VI.4 y VI.6 (pp. 166-167 y 174). Parámetros [Aportado] por Trullás y por el RSI integrado de " +
+     "TradingView. La divergencia se confirma unas velas tarde. No es una recomendación de inversión.",
+     "Resumen", group = GRP_INFO, active = false)
 
 
 // ————— Calculations
-// RSI estándar de TradingView, como en el original.
-float rsiValue = ta.rsi(close, rsiLenInput)
+// RSI estándar de TradingView. Los ta.* van siempre fuera de condiciones.
+float rsiValue = ta.rsi(rsiSourceInput, rsiLenInput)
+
+// Suavizado: todas las medias se calculan y después se elige una.
+float smaRsi  = ta.sma(rsiValue, smoothLenInput)
+float emaRsi  = ta.ema(rsiValue, smoothLenInput)
+float rmaRsi  = ta.rma(rsiValue, smoothLenInput)
+float wmaRsi  = ta.wma(rsiValue, smoothLenInput)
+float vwmaRsi = ta.vwma(rsiValue, smoothLenInput)
+float devRsi  = ta.stdev(rsiValue, smoothLenInput)
+
+// Sin volumen la VWMA no existe (vale na): se usa la SMA y se avisa.
+bool vwmaNoVolume = maTypeInput == MA_VWMA and not na(smaRsi) and na(vwmaRsi)
+
+float smoothValue = switch maTypeInput
+    MA_SMA  => smaRsi
+    MA_BB   => smaRsi
+    MA_EMA  => emaRsi
+    MA_RMA  => rmaRsi
+    MA_WMA  => wmaRsi
+    MA_VWMA => vwmaNoVolume ? smaRsi : vwmaRsi
+    => float(na)
+
+bool isBB = maTypeInput == MA_BB
+float bbUpper = isBB ? smoothValue + devRsi * bbMultInput : na
+float bbLower = isBB ? smoothValue - devRsi * bbMultInput : na
+
+// Divergencias regulares. El pivote del RSI se confirma pivotRightInput velas después; el precio se mira en
+// la vela del pivote (low o high de esa vela).
+float pivotLowRsi  = ta.pivotlow(rsiValue, pivotLeftInput, pivotRightInput)
+float pivotHighRsi = ta.pivothigh(rsiValue, pivotLeftInput, pivotRightInput)
+float lowAtPivot   = low[pivotRightInput]
+float highAtPivot  = high[pivotRightInput]
+
+var float prevLowRsi    = na
+var float prevLowPrice  = na
+var int   prevLowBar    = na
+var float prevHighRsi   = na
+var float prevHighPrice = na
+var int   prevHighBar   = na
+
+bool bullDiv = false
+bool bearDiv = false
+
+if not na(pivotLowRsi)
+    int pivotBar = bar_index - pivotRightInput
+    if calcDivInput and not na(prevLowBar)
+        int dist = pivotBar - prevLowBar
+        bool zoneOk = not extremeOnlyInput or prevLowRsi < lowerLevelInput
+        // RSI con mínimo más alto y precio con mínimo más bajo
+        bullDiv := pivotLowRsi > prevLowRsi and lowAtPivot < prevLowPrice and dist >= distMinInput and
+             dist <= distMaxInput and zoneOk
+    prevLowRsi   := pivotLowRsi
+    prevLowPrice := lowAtPivot
+    prevLowBar   := pivotBar
+
+if not na(pivotHighRsi)
+    int pivotBar = bar_index - pivotRightInput
+    if calcDivInput and not na(prevHighBar)
+        int dist = pivotBar - prevHighBar
+        bool zoneOk = not extremeOnlyInput or prevHighRsi > upperLevelInput
+        // RSI con máximo más bajo y precio con máximo más alto
+        bearDiv := pivotHighRsi < prevHighRsi and highAtPivot > prevHighPrice and dist >= distMinInput and
+             dist <= distMaxInput and zoneOk
+    prevHighRsi   := pivotHighRsi
+    prevHighPrice := highAtPivot
+    prevHighBar   := pivotBar
 
 
 // ————— Visuals
 // Cada plot aparece en Settings > Style.
-plot(rsiValue, "RSI", color = rsiColorInput, linewidth = 2)
+rsiPlot = plot(rsiValue, "RSI", color = rsiColorInput, linewidth = 2)
 hline(rsiLevelInput, "Nivel clave RSI", color = color.gray, linestyle = hline.style_dashed)
+
+upperLine = hline(upperLevelInput, "Sobrecompra", color = showLevelsInput ? color.gray : color(na),
+     linestyle = hline.style_dotted)
+lowerLine = hline(lowerLevelInput, "Sobreventa", color = showLevelsInput ? color.gray : color(na),
+     linestyle = hline.style_dotted)
+hline(MID_LEVEL, "Línea media", color = showMidInput ? color.new(color.gray, 50) : color(na),
+     linestyle = hline.style_dotted)
+fill(upperLine, lowerLine, color = fillBandInput ? color.new(color.gray, 90) : color(na),
+     title = "Relleno entre sobrecompra y sobreventa")
+
+// Degradado de las zonas extremas: base invisible en el 50, relleno entre el RSI y la base solo fuera de los niveles.
+midPlot = plot(MID_LEVEL, "Base del degradado", color = color(na), editable = false, display = display.none)
+fill(rsiPlot, midPlot, 100.0, upperLevelInput,
+     top_color = fillZonesInput ? color.new(zoneColorInput, 20) : color(na),
+     bottom_color = fillZonesInput ? color.new(zoneColorInput, 100) : color(na),
+     title = "Degradado de sobrecompra")
+fill(rsiPlot, midPlot, lowerLevelInput, 0.0,
+     top_color = fillZonesInput ? color.new(zoneColorInput, 100) : color(na),
+     bottom_color = fillZonesInput ? color.new(zoneColorInput, 20) : color(na),
+     title = "Degradado de sobreventa")
+
+// Media de suavizado y bandas.
+plot(smoothValue, "Media del RSI", color = smoothColorInput)
+bbUpperPlot = plot(bbUpper, "Banda de Bollinger superior", color = color.new(smoothColorInput, 30))
+bbLowerPlot = plot(bbLower, "Banda de Bollinger inferior", color = color.new(smoothColorInput, 30))
+fill(bbUpperPlot, bbLowerPlot, color = isBB ? color.new(smoothColorInput, 88) : color(na),
+     title = "Relleno de las bandas de Bollinger")
+
+// Divergencias: círculo sobre el RSI en el pivote, que está pivotRightInput velas atrás (offset negativo).
+plotshape(bullDiv ? pivotLowRsi : na, "Divergencia alcista", style = shape.circle, location = location.absolute,
+     color = bullColorInput, size = size.tiny, offset = -pivotRightInput)
+plotshape(bearDiv ? pivotHighRsi : na, "Divergencia bajista", style = shape.circle, location = location.absolute,
+     color = bearColorInput, size = size.tiny, offset = -pivotRightInput)
+
+// Aviso de VWMA sin volumen.
+var table noticeTable = table.new(position.bottom_right, 1, 1)
+if barstate.islast
+    table.cell(noticeTable, 0, 0, vwmaNoVolume ? "VWMA sin volumen: se dibuja la SMA" : "",
+         text_color = color.gray, text_size = size.small)
+
+
+// ————— Alerts
+alertcondition(bullDiv, "GEN64 RSI · divergencia alcista",
+     "Divergencia alcista del RSI confirmada: el pivote está unas velas atrás (ver «Velas a la derecha del pivote»). " +
+     "Es un aviso, no una orden de compra.")
+alertcondition(bearDiv, "GEN64 RSI · divergencia bajista",
+     "Divergencia bajista del RSI confirmada: el pivote está unas velas atrás (ver «Velas a la derecha del pivote»). " +
+     "Es un aviso, no una orden de venta.")

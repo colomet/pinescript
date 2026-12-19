@@ -4,72 +4,80 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 
 | Campo | Valor |
 |---|---|
-| Procedencia | GEN. Parte MACD del script «RSI y MACD Completo» de David Trullás; según la cabecera, el código es propio y de Trullás solo vienen los parámetros; el cálculo es el integrado de TradingView, igual que en el original (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. MACD 12-26-9 es `[Aportado]`, de Trullás. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.1.0.2 (ver control de cambios) |
+| Procedencia | GEN. Parte MACD del script «RSI y MACD Completo» de David Trullás; MACD 12-26-9 y colores por defecto son `[Aportado]` de Trullás, y coinciden con los habituales de Cava. Código propio, escrito desde cero. Las citas de Cava son de *El arte de especular* (EA) |
+| Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---
 
 ## Qué es
 
-El MACD del cierre en un panel propio debajo del precio, con línea, señal, histograma y línea cero, a su escala real. La categoría Trend («¿hay tendencia y hacia dónde?») la asignó Claude por delegación de Antonio `[Interpretación]`: en Cava el MACD mensual y semanal define la tendencia (EA I.5.3, p. 37). No emite señales ni alertas. Es la mitad MACD de `[GEN81 Pack] RSI and MACD`; allí se multiplicaba por un factor de 30 para verlo junto al RSI, y al partir el script ese factor deja de hacer falta.
+El MACD de la fuente elegida (cierre por defecto) en un panel propio, con línea, señal, histograma de cuatro colores y línea cero, a su escala real. Periodos, fuente y tipo de media (EMA o SMA) son ajustables. Añade, apagados por defecto, marcas de cruce de las dos líneas, marcas de cruce del cero y avisos de divergencia, con seis alertas. La categoría Trend la asignó Claude por delegación de Antonio `[Interpretación]`.
 
 ## Qué dice la fuente
 
-Según la cabecera del script, el MACD 12-26-9 es de Trullás y ninguna fuente lo fija aquí `[Aportado]`. Coincide con Cava; eso no hace de este script una regla suya.
-
-- **MACD (EA IV.1, p. 101):** la línea rápida es la diferencia entre dos medias exponenciales del cierre, generalmente de 12 y 26 períodos; la lenta, una media exponencial de 9 períodos de la rápida; el histograma, la diferencia entre las dos. [Verificado: texto del libro, 13/12/2026]
-- **Cero y cruces (EA IV.2.1, p. 102; IV.2.2, p. 103; IV.2.2.2, p. 105):** el cero es el equilibrio; que la rápida lo supere es señal de inicio de tendencia alcista, y que lo pierda, de bajista, muy significativo en semanal o mensual. El cruce de la rápida sobre la lenta es señal de compra, y a la baja, de venta; Cava no recomienda operar solo por los cruces, sino dentro de la tendencia dominante. La señal es más fiable cuanto más cerca de cero se produce el cruce. [Verificado: texto del libro, 13/12/2026]
-- **Divergencias (EA III.2.1-III.2.2, pp. 90-92; IV.2.3, p. 109):** hay divergencia cuando el indicador no confirma el movimiento del precio; es condición necesaria y no suficiente para el cambio de tendencia. El script no las marca. [Verificado: III.2.1-III.2.2, pp. 90-92, e IV.2.3, p. 109, texto del libro, 13/12/2026]
-- **MACD y RSI en un mismo panel (EA IV.4.1, pp. 132-134):** Cava los solapa sin modificar sus escalas y advierte de que, al ser distinta la del MACD, hace falta cuidado (p. 134). Este script y `[GEN64 Diagnostic] RSI` los separan en dos paneles. [Verificado: IV.4.1, pp. 132 y 134, texto del libro, 13/12/2026]
+- **MACD (EA IV.1, p. 101):** la línea rápida es la diferencia entre dos medias exponenciales del cierre, generalmente de 12 y 26 periodos; la lenta, una media exponencial de 9 de la rápida; el histograma, su diferencia; «según las preferencias de cada persona» pueden usarse otros periodos. [Verificado: texto del libro del proyecto, 17/12/2026]
+- **Cero (EA IV.2.1, p. 102):** el cero es el equilibrio; que la línea rápida lo supere es señal de inicio de tendencia alcista y que lo pierda, de bajista; muy significativo en gráficos semanales o mensuales. [Verificado: texto del libro, 17/12/2026]
+- **Cruces (EA IV.2.2, p. 103):** que la rápida supere a la lenta desencadena señal de compra y que la corte a la baja, de venta; Cava no recomienda operar solo por los cruces: hay que situarlos en la tendencia dominante y su fortaleza. Con tendencia fuerte al alza (MACD > 0), el cruce a la baja suele marcar un lateral; con tendencia a la baja (MACD < 0), el cruce al alza. El cruce vale más en mensual que en semanal y más en diario que en horario (IV.2.2.1, p. 104). [Verificado: texto del libro, 17/12/2026]
+- **Distancia al cero (EA IV.2.2.2, p. 105):** la señal es más fiable cuanto más cerca de cero se produce el cruce; con el MACD bajo cero, los cruces a la baja son más fiables y los cruces al alza anticipan rebotes o laterales. [Verificado: texto del libro, 17/12/2026]
+- **Divergencias (EA III.2, pp. 90-92):** hay divergencia cuando el indicador no confirma el movimiento del precio; es condición necesaria y no suficiente, y no desencadena por sí sola una orden. [Verificado en la ampliación de GEN64; no recontrastado para MACD]
+- **Pendiente de recontrastar:** las citas EA IV.2.3 p. 109 (divergencias del MACD) y IV.4.1 pp. 132-134 (MACD y RSI en un panel) de la guía anterior. [Por confirmar]
 
 **Cifras del script y su origen**
 
 | Cifra | Valor | Origen |
 |---|---|---|
-| MACD | Medias exponenciales de 12 y 26 velas del cierre; señal de 9 | `[Aportado]`: de Trullás. Son los habituales de Cava (EA IV.1, p. 101) |
-| Cero del MACD | 0 | Equilibrio del MACD (EA IV.2.1, p. 102) |
-| Decimales de la leyenda | 4 | Del script: solo cambia cómo se muestra el valor, no el cálculo |
+| MACD | Medias de 12 y 26 velas del cierre; señal de 9 | Cava, EA IV.1, p. 101 (también de Trullás) |
+| Tipo de media | EMA por defecto, SMA opcional | EMA: Cava; SMA: opción del MACD integrado de TradingView `[Aportado]` |
+| Colores del histograma y de las líneas | #26A69A, #B2DFDB, #FFCDD2, #EF5350; azul #0094FF y naranja #FF6A00 | `[Aportado]`: script de Trullás |
+| Pivotes de divergencia | 5 velas a cada lado; 5 a 60 entre pivotes | `[Aportado]`: valores del RSI integrado de TradingView, como GEN64 |
+| Filtro «solo cruces a favor del cero» | Compra con MACD > 0, venta con MACD < 0 | `[Elaboración]`: Cava pide situar el cruce en la tendencia, no da esta regla |
 
 ## Qué se ve en el gráfico
 
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
-| Línea azul (Línea MACD) | Media exponencial de 12 menos media exponencial de 26 del cierre | Sobre cero, la media rápida está sobre la lenta; bajo cero, al revés |
-| Línea roja (Línea de señal) | Media exponencial de 9 de la línea MACD | Su cruce con la azul es el cruce clásico del MACD (EA IV.2.2, p. 103) |
-| Columnas (Histograma MACD) | Línea MACD menos señal; verde azulado sobre cero y granate bajo cero | Cambia de signo en el cruce de las dos líneas (EA IV.1, p. 101) |
-| Línea gris continua (Línea cero) | El cero del MACD | Equilibrio (EA IV.2.1, p. 102) |
+| Línea azul | Media rápida menos lenta | Sobre cero, la rápida está sobre la lenta (EA IV.2.1, p. 102) |
+| Línea naranja | Media de la línea MACD | Su cruce con la azul es el cruce clásico (EA IV.2.2, p. 103) |
+| Columnas | MACD menos señal, en cuatro colores | Verde oscuro: positivo y creciendo; verde claro: positivo y cayendo; rosa: negativo y subiendo; rojo: negativo y cayendo. Que se acorte la columna avisa de pérdida de ímpetu antes del cruce `[Elaboración]` |
+| Línea gris | El cero | Equilibrio |
+| ▲ verde abajo / ▼ rojo arriba (opcional) | Cruce al alza / a la baja | Señal de compra / venta según Cava, dentro de la tendencia dominante |
+| ● mediano en la línea cero (opcional) | Cero superado (verde) o perdido (rojo) | Inicio de tendencia alcista o bajista (EA IV.2.1, p. 102) |
+| ● pequeño sobre el MACD (opcional) | Divergencia alcista (verde) o bajista (rojo) | Aviso de pérdida de ímpetu; aparece unas velas después del pivote |
 
-Los colores son los que trae por defecto; se cambian en el grupo «Aspecto».
+Lenguaje visual común: ▲ verde abajo = posible compra; ▼ rojo arriba = posible venta; ● = aviso con dirección, verde o rojo por lectura; opacidad suave. Diferencia entre los dos círculos: el del cero es mediano y va sobre la línea cero; el de divergencia es pequeño y va sobre el MACD `[Propuesta]`.
 
 ## Cómo funciona, paso a paso
 
-1. Calcula el MACD del cierre con 12, 26 y 9: línea, señal e histograma (el MACD estándar de Pine, `ta.macd`).
-2. Dibuja el histograma en columnas, la línea MACD, la línea de señal y la línea cero, sin multiplicar por ningún factor.
-3. No compara las líneas entre sí y no emite señales ni alertas.
+1. Calcula la media rápida y la lenta de la fuente (EMA o SMA) y su diferencia: la línea MACD. Con 12-26 y EMA es idéntica a `ta.macd`.
+2. Calcula la señal (EMA o SMA de la línea MACD) y el histograma.
+3. Detecta cruces con `ta.crossover` y `ta.crossunder`, de las dos líneas y del cero.
+4. Con las divergencias activadas, busca pivotes de la línea MACD (`ta.pivotlow` y `ta.pivothigh`, confirmados tras las velas de la derecha) y los compara con el pivote anterior dentro de la distancia permitida: divergencia alcista si el MACD hace un mínimo más alto y el precio uno más bajo; bajista al revés.
+5. Dibuja y define las alertas. Las de cruce y cero no dependen de las marcas; las de divergencia, de «Avisar de divergencias».
 
-**Sin zoom, el valor es el real.** Como el MACD crece con el precio del activo, su cifra no sirve para comparar entre activos de precio distinto; los cruces, el signo y las divergencias sí son comparables `[Elaboración]`.
+**Retraso de la divergencia:** el círculo se dibuja en el pivote, pero se conoce tras las velas de la derecha del pivote; la alerta salta entonces.
 
 ## Cómo leerlo en situaciones concretas
 
 | Lectura | Significa | Qué no significa |
 |---|---|---|
-| La línea azul cruza la roja | El cruce clásico del MACD: la rápida supera a la lenta (compra) o la pierde (venta) (EA IV.2.2, p. 103). Más fiable cuanto más cerca del cero | Una entrada: Cava no recomienda operar solo por los cruces, y el script no marca el cruce |
-| Las columnas cambian de color | El histograma cambió de signo: la azul acaba de cruzar la roja | Un aviso aparte: es el mismo cruce |
-| La línea azul cruza la gris continua (el cero) | La rápida supera o pierde el equilibrio: señal de inicio de tendencia alcista o bajista (EA IV.2.1, p. 102) | Una señal del script: no la marca |
-| Precio y MACD no se acompañan en dos máximos o dos mínimos seguidos | Divergencia: el movimiento pierde fuerza (EA IV.2.3, p. 109) | Un cambio de tendencia: es condición necesaria y no suficiente. El script no la marca |
+| ▲ con el MACD sobre cero | Cruce al alza a favor de la tendencia (EA IV.2.2, p. 103) | Una orden: Cava no opera solo por cruces |
+| ▲ con el MACD bajo cero | Según Cava, rebote o lateral dentro de una tendencia bajista | Inicio de tendencia alcista |
+| Cruce muy lejos del cero | Señal menos fiable (EA IV.2.2.2, p. 105) | — |
+| Círculo en el cero | El MACD supera o pierde el equilibrio (EA IV.2.1, p. 102) | Una orden; pesa más en semanal y mensual |
+| Divergencia | Pérdida de ímpetu del movimiento | Cambio de tendencia: es condición necesaria y no suficiente (EA III.2) |
 
 ## Cuándo usarlo y cuándo no
 
-- **Sí:** para ver el MACD del activo y marco a su escala real, con el cero, y mirar a ojo cruces y divergencias.
-- **No:** para decidir una entrada con un solo cruce; para comparar la cifra del MACD entre activos; para recibir alertas.
-- **Mal uso frecuente** `[Elaboración]`: tomar los parámetros 12-26-9 por reglas exclusivas de Cava, cuando aquí son de Trullás aunque coincidan con los habituales de Cava.
+- **Sí:** ver el MACD a su escala real, con el cero y los cruces marcados o avisados, en semanal o mensual sobre todo.
+- **No:** decidir una entrada con un solo cruce; comparar la cifra del MACD entre activos.
+- **Mal uso frecuente** `[Elaboración]`: activar todas las marcas en diario y leerlas como señales: salen muchas y Cava pide situarlas en la tendencia.
 
 ## Qué NO dice
 
-- No da entradas ni salidas, y no define alertas.
-- No marca los cruces del MACD ni las divergencias.
+- No da órdenes de entrada o salida.
 - No calcula el MACD en otro marco (el semanal o el mensual de Cava): es el del gráfico.
-- No mide la volatilidad.
+- No incluye el RSI: está en `[GEN64 Diagnostic] RSI`.
+- El tamaño y la forma de las marcas no se ajustan: límite de `plotshape`.
 
 ---
 
@@ -81,8 +89,5 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 
 | Versión | Fecha | Cambios |
 |---|---|---|
-| 0.1.0.0 | 2026-12-13 | Creación. Sale de partir la guía técnica de GEN81 (0.3.0.0). Citas contrastadas con el libro el 13/12/2026: EA IV.1 (p. 101), IV.2.1 (p. 102), IV.2.2 (p. 103), IV.2.2.2 (p. 105), IV.2.3 (p. 109) y IV.4.1 (pp. 132-134). No contrastadas: EA III.2, pp. 90-92, y la página de EA 1.5.3 |
-| 0.1.0.1 | 2026-12-13 | Contrasta con el libro las dos citas que quedaban: EA I.5.3 (p. 37, definición de tendencia con el MACD mensual y semanal) y EA III.2.1-III.2.2 (pp. 90-92, divergencia como condición necesaria y no suficiente). Quita las dos marcas de «sin contrastar» |
-| 0.1.0.2 | 2026-12-13 | Alineada con el script 0.1.0.1: la cabecera dice que el código es propio y de Trullás solo vienen los parámetros; ajusta la fila Procedencia y la versión del script de la tabla inicial |
-| 0.1.0.3 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); ajusta la fila Procedencia |
-| 0.1.0.4 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.1.0.0 | 2026-12-13 | Creación. Contrastada con el libro solo la cita EA IV.1, p. 101 |
+| 0.2.0.0 | 2026-12-17 | Reescrita para la ampliación: cruces, cero, divergencias, alertas y ajustes. Citas EA IV.1, IV.2.1, IV.2.2, IV.2.2.1 y IV.2.2.2 (pp. 101-105) contrastadas con el libro |

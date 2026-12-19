@@ -6,15 +6,21 @@
 indicator("[GEN42 Trend] Control SMAs: 6/70/200", shorttitle = "GEN42 Control SMAs", overlay = true, precision = 2)
 
 // ————— About
-// Datos del script: versión, qué es, fuente, créditos y marcas. Sin enlaces ni referencias privadas.
-// Versión: 0.1.1.0 (Explicit Versioning W.X.Y.Z) · 2026-11-25
+// Datos del script: versión, qué es, cómo se lee, datos y marco, fuente, créditos y marcas. Sin enlaces ni referencias privadas.
+// Versión: 0.2.0.0 (Explicit Versioning W.X.Y.Z) · 2026-12-18
 // Qué es: tres medias móviles simples (SMA) del precio en un solo script: rápida, media y lenta.
 //   Se dibujan sobre las velas. No emite señales ni alertas.
+// Cómo se lee: la posición del precio frente a cada línea. El script no compara ni avisa.
+// Datos y marco: por defecto las tres medias cuentan velas del marco del gráfico y se recalculan al cambiar de marco.
+//   Con «Semanal fijo» las tres se calculan siempre sobre velas semanales del mismo símbolo, con request.security,
+//   y se dibujan en cualquier marco igual o menor que el semanal. Con «En curso» (por defecto) la media de la semana
+//   abierta cambia hasta que la semana cierra; con «Cerrada» solo cuenta la última semana ya cerrada y no repinta.
+//   En marcos mayores que el semanal, «Semanal fijo» no aplica: no dibuja y avisa en el gráfico.
 // Fuente: media aritmética de las últimas N velas. Indicador estándar. Los periodos 6, 70 y 200
-//   son los del autor y no hay fuente que los fije.
+//   son los del autor y no hay fuente que los fije. El modo semanal fijo es una opción propia [Propuesta].
 // Créditos: agrupación y periodos por defecto de David Trullas, citados por cortesía.
 //   El cálculo es el estándar de Pine (ta.sma); el código es propio.
-// Marcas: [Aportado] periodos 6, 70 y 200, de Trullas.
+// Marcas: [Aportado] periodos 6, 70 y 200, de Trullas. [Propuesta] modo semanal fijo y su tratamiento de la semana abierta.
 // Aviso: herramienta de análisis; no es recomendación de inversión.
 
 
@@ -28,6 +34,13 @@ const int    MAX_BARS      = 1000                     // Límite de los periodos
 const color  COLOR_FAST    = #2962FF                  // Azul: media rápida
 const color  COLOR_MID     = #FF9800                  // Naranja: media intermedia
 const color  COLOR_SLOW    = #F23645                  // Rojo: media lenta
+const color  COLOR_WARN    = #FF9800                  // Naranja: aviso sin dirección (lenguaje visual común)
+const string TF_WEEKLY     = "W"                      // Marco del modo semanal fijo
+const string MODE_CHART    = "Del gráfico"            // Opción: velas del marco del gráfico (por defecto)
+const string MODE_WEEKLY   = "Semanal fijo"           // Opción: velas semanales en cualquier marco
+const string WEEK_LIVE     = "En curso"               // Opción: semana abierta incluida (puede cambiar)
+const string WEEK_CLOSED   = "Cerrada"                // Opción: solo la última semana cerrada (no repinta)
+const string WARN_TEXT     = "GEN42: «Semanal fijo» no aplica en marcos mayores que el semanal"  // Aviso en el gráfico
 const string GRP_CALC      = "Cálculo"                // Ajustes que cambian el valor
 const string GRP_LOOK      = "Aspecto"                // Ajustes que solo cambian el dibujo
 const string GRP_INFO      = "Info"                   // Bloque informativo
@@ -39,17 +52,32 @@ const string LOOK_SLOW     = "slow"                   // Clave «inline»: color
 // ————— Inputs
 // Todo lo que el usuario puede ajustar, junto. Aparece en Settings > Inputs. Sufijo «Input».
 
+string modeInput = input.string(MODE_CHART, "Marco de cálculo", options = [MODE_CHART, MODE_WEEKLY], group = GRP_CALC,
+     tooltip = "«Del gráfico» (por defecto): las medias cuentan velas del marco en que se carga el script, y son otras " +
+     "medias al cambiar de marco. «Semanal fijo»: las tres se calculan siempre sobre velas semanales (6, 70 y 200 " +
+     "semanas con los periodos por defecto) y se dibujan en cualquier marco igual o menor que el semanal. Para " +
+     "compararlas con las del marco, añade el script dos veces, una con cada opción.")
+
+string weekInput = input.string(WEEK_LIVE, "Semana (solo «Semanal fijo»)", options = [WEEK_LIVE, WEEK_CLOSED], group = GRP_CALC,
+     tooltip = "Solo cuenta con «Semanal fijo» y un marco menor que el semanal. «En curso»: incluye la semana abierta, " +
+     "así que las líneas se mueven durante la semana y pueden diferir entre el histórico y el tiempo real. " +
+     "«Cerrada»: usa la última semana ya cerrada; no repinta, pero va una semana por detrás. En un gráfico semanal, " +
+     "«En curso» equivale a «Del gráfico».")
+
 float sourceInput = input.source(close, "Fuente", group = GRP_CALC,
      tooltip = "Precio con el que se calculan las tres medias. Por defecto, el cierre.")
 
 int fastInput = input.int(FAST_DEFAULT, "Media rápida (velas)", minval = 1, maxval = MAX_BARS, group = GRP_CALC,
-     tooltip = "Velas de la media rápida. Con 6: 6 sesiones en diario (algo más de 1 semana), 6 semanas en semanal.")
+     tooltip = "Velas de la media rápida. «Del gráfico»: con 6, 6 sesiones en diario (algo más de 1 semana) y 6 semanas " +
+     "en semanal. «Semanal fijo»: 6 semanas en cualquier marco.")
 
 int midInput = input.int(MID_DEFAULT, "Media intermedia (velas)", minval = 1, maxval = MAX_BARS, group = GRP_CALC,
-     tooltip = "Velas de la media intermedia. Con 70: 14 semanas en diario, algo más de 1 año en semanal.")
+     tooltip = "Velas de la media intermedia. «Del gráfico»: con 70, 14 semanas en diario y algo más de 1 año en semanal. " +
+     "«Semanal fijo»: 70 semanas en cualquier marco.")
 
 int slowInput = input.int(SLOW_DEFAULT, "Media lenta (velas)", minval = 1, maxval = MAX_BARS, group = GRP_CALC,
-     tooltip = "Velas de la media lenta. Con 200: 40 semanas en diario, unos 3,8 años en semanal.")
+     tooltip = "Velas de la media lenta. «Del gráfico»: con 200, 40 semanas en diario y unos 3,8 años en semanal. " +
+     "«Semanal fijo»: 200 semanas en cualquier marco.")
 
 // Filas «inline»: título solo en el primer ajuste; el segundo, con título vacío (si no, se descuadra).
 color fastColorInput = input.color(COLOR_FAST, "Rápida: color / grosor", group = GRP_LOOK, inline = LOOK_FAST)
@@ -65,14 +93,31 @@ int   slowWidthInput = input.int(WIDTH_DEFAULT, "", minval = 1, maxval = 4, grou
      tooltip = "Grosor de la línea, de 1 a 4 píxeles. Solo dibujo.")
 
 // Ficha de solo lectura («active = false»).
-string infoInput = input.text_area("Tres medias móviles simples (6, 70 y 200 velas) sobre el precio. Sin señales ni alertas.",
+string infoInput = input.text_area("Tres medias móviles simples (6, 70 y 200 velas) sobre el precio, del marco del gráfico o fijas en semanal. Sin señales ni alertas.",
      "Resumen", group = GRP_INFO, active = false)
 
 
 // ————— Calculations
-float smaFast = ta.sma(sourceInput, fastInput)        // Suma de N valores dividida entre N
-float smaMid  = ta.sma(sourceInput, midInput)
-float smaSlow = ta.sma(sourceInput, slowInput)
+// Marco del gráfico: velas del gráfico. Semanal fijo: las mismas medias sobre velas semanales del mismo símbolo.
+bool weeklyMode = modeInput == MODE_WEEKLY
+bool closedWeek = weekInput == WEEK_CLOSED
+bool frameTooHigh = timeframe.in_seconds(timeframe.period) > timeframe.in_seconds(TF_WEEKLY)
+
+float chartFast = ta.sma(sourceInput, fastInput)      // Suma de N valores dividida entre N
+float chartMid  = ta.sma(sourceInput, midInput)
+float chartSlow = ta.sma(sourceInput, slowInput)
+
+// Semana en curso: llamada sin desplazamiento (como GEN72). Semana cerrada: valor de la barra semanal anterior con
+// lookahead activado, que no repinta entre histórico y tiempo real.
+[liveFast, liveMid, liveSlow] = request.security(syminfo.tickerid, TF_WEEKLY,
+     [ta.sma(sourceInput, fastInput), ta.sma(sourceInput, midInput), ta.sma(sourceInput, slowInput)])
+[shutFast, shutMid, shutSlow] = request.security(syminfo.tickerid, TF_WEEKLY,
+     [ta.sma(sourceInput, fastInput)[1], ta.sma(sourceInput, midInput)[1], ta.sma(sourceInput, slowInput)[1]],
+     lookahead = barmerge.lookahead_on)
+
+float smaFast = weeklyMode ? (frameTooHigh ? na : closedWeek ? shutFast : liveFast) : chartFast
+float smaMid  = weeklyMode ? (frameTooHigh ? na : closedWeek ? shutMid : liveMid) : chartMid
+float smaSlow = weeklyMode ? (frameTooHigh ? na : closedWeek ? shutSlow : liveSlow) : chartSlow
 
 
 // ————— Visuals
@@ -80,3 +125,8 @@ float smaSlow = ta.sma(sourceInput, slowInput)
 plot(smaFast, "SMA rápida", color = fastColorInput, linewidth = fastWidthInput)
 plot(smaMid, "SMA intermedia", color = midColorInput, linewidth = midWidthInput)
 plot(smaSlow, "SMA lenta", color = slowColorInput, linewidth = slowWidthInput)
+
+// Aviso único en la última vela: «Semanal fijo» sin sentido en un marco mayor que el semanal.
+if barstate.islast and weeklyMode and frameTooHigh
+    label.new(bar_index, high, WARN_TEXT, style = label.style_label_down, color = color.new(COLOR_WARN, 60),
+         textcolor = color.white, size = size.small)

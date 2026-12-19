@@ -5,13 +5,13 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Agrupación y períodos de David Trullás, citados por cortesía; el código es propio. Los períodos 6, 70 y 200 son `[Aportado]`. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.1.1.0 (ver control de cambios) |
+| Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---
 
 ## Qué es
 
-Tres medias móviles simples del precio elegido en el ajuste «Fuente» (por defecto, el cierre), dibujadas sobre las velas: rápida (6), intermedia (70) y lenta (200). Es una agrupación: reúne en un solo indicador tres medias estándar para no cargar tres. Por su título es de la categoría Rector, la de la tendencia. No emite señales ni alertas.
+Tres medias móviles simples del precio elegido en el ajuste «Fuente» (por defecto, el cierre), dibujadas sobre las velas: rápida (6), intermedia (70) y lenta (200). Es una agrupación: reúne en un solo indicador tres medias estándar para no cargar tres. Por su título es de la categoría Rector, la de la tendencia. No emite señales ni alertas. Opcionalmente (ajuste «Marco de cálculo») las calcula siempre sobre velas semanales, en cualquier marco igual o menor que el semanal.
 
 ## Qué dice la fuente
 
@@ -31,6 +31,8 @@ El cálculo es la media aritmética de las últimas N velas, el estándar de Pin
 | Cálculo | Media aritmética simple de N velas | Estándar de Pine |
 | Precio | El cierre por defecto, elegible en «Fuente» | Del script |
 | Límite de los períodos | De 1 a 1000 velas | Del script |
+| Marco de cálculo | «Del gráfico» (por defecto) o «Semanal fijo» | `[Propuesta]`: opción propia, no de la fuente |
+| Semana abierta | «En curso» (por defecto) o «Cerrada» | `[Propuesta]`: «En curso» como GEN72; «Cerrada» es el patrón sin repintado |
 
 ## Qué se ve en el gráfico
 
@@ -49,6 +51,15 @@ El cálculo es la media aritmética de las últimas N velas, el estándar de Pin
 
 Cada media aparece cuando hay N velas cargadas: antes de eso no tiene valor.
 
+**Modo «Semanal fijo»** `[Propuesta]`
+
+1. Pide al mismo símbolo, con `request.security` en marco `W`, las tres `ta.sma` sobre la fuente elegida.
+2. «En curso»: llamada sin desplazamiento ni `lookahead`, la de GEN72. «Cerrada»: la `ta.sma` de la barra semanal anterior (`[1]`) con `lookahead = barmerge.lookahead_on`; es el patrón que no repinta.
+3. Si el marco del gráfico es mayor que el semanal, no dibuja y pone un aviso naranja en la última vela.
+4. El modo por defecto no cambia: las medias del marco.
+
+Comportamiento observado con el conector (AAPL, diario, 18/12/2026): «Cerrada» da el mismo valor a las velas de una semana y cambia al empezar la siguiente; «En curso» da el valor de la semana al llegar el viernes. Con la semana abierta en tiempo real, «En curso» se mueve y puede no coincidir con el histórico `[Por confirmar]`. En un gráfico semanal, «En curso» debería dar los mismos valores que el modo del gráfico, porque pide la misma serie `[Interpretación]`; no se ha ejecutado esa comparación.
+
 ## Cómo leerlo en situaciones concretas
 
 | Lectura | Significa | Qué no significa |
@@ -58,6 +69,9 @@ Cada media aparece cuando hay N velas cargadas: antes de eso no tiene valor.
 | El precio frente a la línea roja | La referencia de la tendencia estructural, de largo plazo, según el autor `[Aportado]` | Una señal: el script no compara el precio con la media ni avisa |
 | Una línea no aparece | Hay menos velas cargadas que el período de esa media | Un fallo del script: la media de N velas no tiene valor hasta reunir N velas |
 | Se cambia el ajuste «Fuente» | Las tres líneas se recalculan con ese precio | Un cambio de períodos |
+| «Semanal fijo» en diario | Las líneas son de 6, 70 y 200 semanas y avanzan a escalones | Un fallo: son valores semanales |
+| «Semanal fijo» y «En curso» en marco menor que el semanal | La línea de la semana abierta se mueve hasta que cierra | Un valor definitivo hasta el cierre `[Interpretación]` |
+| Aviso naranja en la última vela | «Semanal fijo» elegido en un marco mayor que el semanal | Un error: ese modo no aplica ahí |
 
 ## Cuándo usarlo y cuándo no
 
@@ -80,7 +94,7 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 
 ## Tipo de media
 
-Las tres medias son `ta.sma` de TradingView: suma de las últimas N velas dividida entre N. Pesos iguales; retraso medio de (N−1)/2 velas. Comparación con las demás medias del lote: ver la guía operativa, apartado «Tipo de media y comparación con otros scripts».
+Las tres medias son `ta.sma` de TradingView: suma de las últimas N velas dividida entre N. Pesos iguales; retraso medio de (N−1)/2 velas. En «Semanal fijo» las velas son siempre semanales: el retraso medio es de (N−1)/2 semanas en cualquier marco. Comparación con las demás medias del lote: ver la guía operativa, apartado «Tipo de media y comparación con otros scripts».
 
 ## Control de cambios
 
@@ -93,3 +107,4 @@ Las tres medias son `ta.sma` de TradingView: suma de las últimas N velas dividi
 | 0.4.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.0.0. Cifras y descripción de las líneas contrastadas con el código original de Trullás |
 | 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Título sin «Rector» ni autor: script 0.1.1.0. |
 | 0.5.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.6.0.0 | 2026-12-18 | Modo «Semanal fijo» y ajuste «Semana»: cifras, cómo funciona, lecturas. Script 0.2.0.0. |

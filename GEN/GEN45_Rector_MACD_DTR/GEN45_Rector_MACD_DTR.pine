@@ -6,62 +6,266 @@
 indicator("[GEN45 Trend] MACD", shorttitle = "GEN45 MACD", overlay = false, precision = 4)
 
 // ————— About
-// Versión: 0.1.0.2 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
-// Qué es: MACD del cierre en un panel propio, con línea, señal e histograma y la línea cero. Sale de partir en dos
-//   el script «RSI y MACD Completo» de David Trullás: aquí queda solo el MACD, a su escala real, sin el factor de
-//   zoom que lo igualaba al RSI.
-// Cómo se lee: línea azul = MACD (media exponencial de 12 menos la de 26); línea roja = señal (media exponencial
-//   de 9 del MACD); columnas = histograma (MACD menos señal), verde azulado sobre cero y granate bajo cero;
-//   línea gris continua = cero. Colores por defecto, ajustables. El script solo dibuja: no hay señales ni alertas.
-// Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos.
-// Fuente: David Trullás, script «RSI y MACD Completo». MACD 12-26-9: parámetros del autor, sin fuente que los
-//   fije aquí; coinciden con los habituales de José Luis Cava, El arte de especular, cap. IV «Especulando con
-//   el MACD», apdo. IV.1, p. 101. Cálculo con ta.macd de TradingView.
-// Créditos: de David Trullás, script «RSI y MACD Completo» (no declara licencia), solo vienen los parámetros (MACD
-//   12-26-9). El código es propio; el cálculo es ta.macd de TradingView, como en el original. Añadidos: estructura
-//   del lote, tooltips, ficha en ajustes, valores reales (sin zoom), cuatro decimales y línea cero gris y ajustable.
+// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 17/12/2026
+// Qué es: MACD de la fuente elegida en un panel propio, con línea, señal, histograma de cuatro colores y la línea
+//   cero. Periodos, fuente y tipo de media (EMA o SMA) ajustables, con 12-26-9 sobre el cierre y EMA por defecto. Tres
+//   añadidos opcionales y apagados por defecto: marcas de cruce de las dos líneas, marcas de cruce del cero y avisos
+//   de divergencia entre el precio y el MACD. Parte del MACD de David Trullás («RSI y MACD Completo»).
+// Cómo se lee: línea azul = MACD (media rápida menos media lenta); línea naranja = señal (media del MACD); columnas =
+//   histograma (MACD menos señal): verde oscuro = positivo y creciendo, verde claro = positivo y cayendo, rosa =
+//   negativo y subiendo, rojo = negativo y cayendo; línea gris = cero. Opcionales, apagados por defecto: ▲ verde
+//   abajo = el MACD cruza al alza la señal; ▼ rojo arriba = la cruza a la baja; círculo verde o rojo sobre la línea
+//   cero = el MACD supera o pierde el cero; círculo pequeño verde o rojo sobre el MACD = divergencia alcista o bajista,
+//   dibujado en el pivote donde empezó (aparece unas velas después, las que pide confirmar el pivote). Los cruces no
+//   son órdenes: Cava pide situarlos en la tendencia dominante. La divergencia es condición necesaria y no suficiente.
+// Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos. Los cruces y el cero pesan
+//   más en semanal y mensual que en diario (Cava).
+// Fuente: José Luis Cava, El arte de especular, cap. IV «Especulando con el MACD» (paráfrasis): IV.1, p. 101, MACD de
+//   12 y 26 periodos con señal de 9, otros periodos según preferencia; IV.2.1, p. 102, el MACD que supera el cero
+//   anuncia tendencia alcista y que lo pierde, bajista, más significativo en semanal y mensual; IV.2.2, p. 103,
+//   cruce al alza = compra y a la baja = venta, sin operar solo por cruces y dentro de la tendencia dominante;
+//   IV.2.2.2, p. 105, más fiable cuanto más cerca de cero el cruce. Divergencias: cap. III, apdo. III.2, pp. 90-92.
+// Créditos: parámetros de David Trullás, «RSI y MACD Completo» (MACD 12-26-9 y colores del histograma). Las
+//   opciones de tipo de media y fuente siguen el MACD integrado de TradingView. Código propio, escrito desde cero;
+//   las medias y los pivotes son ta.* de TradingView.
 // Marcas: sin marca = regla de la fuente.
-//   [Aportado] MACD 12-26-9: de Trullás, sin fuente que los fije en este script.
+//   [Aportado] colores por defecto del histograma y de las líneas (Trullás); pivotes de 5 velas a cada lado con 5 a
+//   60 velas entre pivotes (RSI integrado de TradingView, como GEN64).
+//   [Elaboración] filtro opcional «solo cruces a favor del cero» (Cava pide situar el cruce en la tendencia, no da
+//   esta regla literal); divergencias sobre la línea MACD (Cava las aplica a todos los indicadores de momento).
 // Aviso: herramienta de análisis; no es una recomendación de inversión.
 
 
 // ————— Constants
-const int    MACD_FAST_LEN   = 12   // [Aportado] media rápida del MACD
-const int    MACD_SLOW_LEN   = 26   // [Aportado] media lenta del MACD
-const int    MACD_SIGNAL_LEN = 9    // [Aportado] media de la señal del MACD
-const color  COLOR_MACD      = color.blue   // Línea del MACD
-const color  COLOR_SIGNAL    = color.red    // Línea de señal
-const color  COLOR_HIST_POS  = color.teal   // Histograma sobre cero
-const color  COLOR_HIST_NEG  = color.maroon // Histograma bajo cero
-const color  COLOR_ZERO      = color.gray   // Línea cero; el negro del original no se ve en tema oscuro
-const string GRP_LOOK        = "Aspecto"    // Ajustes que solo cambian el dibujo
-const string GRP_INFO        = "Info"       // Bloque informativo
+const int    FAST_LEN_DEFAULT   = 12    // Media rápida (EA IV.1, p. 101)
+const int    SLOW_LEN_DEFAULT   = 26    // Media lenta (EA IV.1, p. 101)
+const int    SIGNAL_LEN_DEFAULT = 9     // Media de la señal (EA IV.1, p. 101)
+const int    PIVOT_LEFT_DEFAULT  = 5    // [Aportado] velas a la izquierda del pivote
+const int    PIVOT_RIGHT_DEFAULT = 5    // [Aportado] velas a la derecha: son las que retrasan la confirmación
+const int    DIST_MIN_DEFAULT   = 5     // [Aportado] velas mínimas entre dos pivotes
+const int    DIST_MAX_DEFAULT   = 60    // [Aportado] velas máximas entre dos pivotes
+
+const string MA_EMA = "EMA"
+const string MA_SMA = "SMA"
+
+const color  COLOR_MACD       = #0094FF             // [Aportado] línea del MACD
+const color  COLOR_SIGNAL     = #FF6A00             // [Aportado] línea de señal
+const color  COLOR_HIST_UP_POS = #26A69A            // [Aportado] histograma positivo y creciendo
+const color  COLOR_HIST_DN_POS = #B2DFDB            // [Aportado] histograma positivo y cayendo
+const color  COLOR_HIST_UP_NEG = #FFCDD2            // [Aportado] histograma negativo y subiendo
+const color  COLOR_HIST_DN_NEG = #EF5350            // [Aportado] histograma negativo y cayendo
+const color  COLOR_ZERO       = color.gray          // Línea cero
+const color  COLOR_BUY        = color.new(#2E7D32, 40)  // Cruce al alza (triángulo, opacidad suave)
+const color  COLOR_SELL       = color.new(#C62828, 40)  // Cruce a la baja (triángulo, opacidad suave)
+const color  COLOR_BULL       = color.new(#2E7D32, 60)  // Cero superado y divergencia alcista (círculo)
+const color  COLOR_BEAR       = color.new(#C62828, 60)  // Cero perdido y divergencia bajista (círculo)
+
+const string GRP_MACD   = "MACD"           // Ajustes que cambian el cálculo
+const string GRP_MARKS  = "Cruces y cero"  // Marcas de cruce y de cero
+const string GRP_DIV    = "Divergencias"   // Avisos de divergencia
+const string GRP_LOOK   = "Aspecto"        // Ajustes que solo cambian el dibujo
+const string GRP_INFO   = "Info"           // Bloque informativo
 
 
 // ————— Inputs
-// El MACD no tiene ajustes de cálculo: 12, 26 y 9 van fijos, como en el original.
+float srcInput = input.source(close, "Fuente", group = GRP_MACD,
+     tooltip = "Precio con el que se calcula el MACD. Por defecto, el cierre (EA IV.1, p. 101). Las divergencias " +
+     "comparan el MACD con los mínimos y máximos de la vela, sea cual sea esta fuente.")
+
+int fastLenInput = input.int(FAST_LEN_DEFAULT, "Media rápida (velas)", minval = 1, maxval = 500, group = GRP_MACD,
+     tooltip = "Velas de la media rápida. Con 12: unas 2,5 semanas en diario, 12 semanas en semanal. Cava trabaja con " +
+     "12 y 26, y admite otros periodos «según las preferencias de cada persona» (EA IV.1, p. 101). Debe ser menor que " +
+     "la lenta: si no, el MACD sale con el signo cambiado.")
+
+int slowLenInput = input.int(SLOW_LEN_DEFAULT, "Media lenta (velas)", minval = 1, maxval = 500, group = GRP_MACD,
+     tooltip = "Velas de la media lenta. Con 26: unas 5 semanas en diario, 26 semanas en semanal. Menos velas, " +
+     "MACD más nervioso; más velas, más lento.")
+
+int signalLenInput = input.int(SIGNAL_LEN_DEFAULT, "Señal (velas)", minval = 1, maxval = 50, group = GRP_MACD,
+     tooltip = "Velas de la media de la línea MACD, que da la línea de señal. Por defecto 9 (EA IV.1, p. 101). " +
+     "Menos velas, más cruces con el MACD.")
+
+string oscMaInput = input.string(MA_EMA, "Tipo de media del MACD", options = [MA_EMA, MA_SMA], group = GRP_MACD,
+     tooltip = "Media con la que se calculan la rápida y la lenta. Cava usa medias exponenciales (EA IV.1, p. 101); " +
+     "con SMA el MACD reacciona más despacio.")
+
+string sigMaInput = input.string(MA_EMA, "Tipo de media de la señal", options = [MA_EMA, MA_SMA], group = GRP_MACD,
+     tooltip = "Media con la que se calcula la señal. Cava usa una media exponencial de 9 (EA IV.1, p. 101).")
+
+bool showCrossInput = input.bool(false, "Marcar cruces MACD / señal", group = GRP_MARKS,
+     tooltip = "Dibuja ▲ verde abajo cuando el MACD cruza al alza la señal y ▼ rojo arriba cuando la cruza a la baja. " +
+     "Cava los llama señal de compra y de venta, pero no recomienda operar solo por ellos: hay que situarlos en la " +
+     "tendencia dominante y su fortaleza (EA IV.2.2, p. 103). Más fiables cuanto más cerca de cero, y más en " +
+     "semanal y mensual que en diario (pp. 103-105). La alerta salta siempre, con esto marcado o no.")
+
+bool withZeroInput = input.bool(false, "Solo cruces a favor del cero", group = GRP_MARKS,
+     tooltip = "Solo marca el cruce al alza con el MACD sobre cero y el cruce a la baja con el MACD bajo cero, es " +
+     "decir, los que van en el sentido de la tendencia. Los otros, según Cava, anticipan rebotes o laterales dentro de " +
+     "la tendencia (EA IV.2.2, p. 103) [Elaboración]. Con esto activado salen menos marcas. Afecta también a las alertas de cruce.")
+
+bool showZeroInput = input.bool(false, "Marcar cruce del cero", group = GRP_MARKS,
+     tooltip = "Dibuja un círculo verde en la línea cero cuando el MACD la supera (inicio de tendencia alcista) y " +
+     "uno rojo cuando la pierde (inicio de tendencia bajista). Cava lo considera muy significativo en semanal y " +
+     "mensual (EA IV.2.1, p. 102). La alerta salta siempre, con esto marcado o no.")
+
+bool calcDivInput = input.bool(false, "Avisar de divergencias", group = GRP_DIV,
+     tooltip = "Activa el cálculo y los círculos de divergencia regular: alcista (precio hace un mínimo más bajo y " +
+     "el MACD uno más alto) y bajista (precio máximo más alto y MACD más bajo). Las alertas de divergencia solo saltan " +
+     "con esto activado. Cava: la divergencia avisa de pérdida de ímpetu, pero es condición necesaria y no suficiente; " +
+     "no es una orden (EA III.2, pp. 90-92).")
+
+bool showDivMarksInput = input.bool(true, "Dibujar los círculos de divergencia", group = GRP_DIV,
+     tooltip = "Muestra u oculta los círculos. Solo tiene efecto con «Avisar de divergencias» activado. Desmárcalo " +
+     "para recibir la alerta sin ver los círculos.")
+
+int pivotLeftInput = input.int(PIVOT_LEFT_DEFAULT, "Velas a la izquierda del pivote", minval = 1, maxval = 50,
+     group = GRP_DIV,
+     tooltip = "Velas anteriores que debe superar un mínimo o un máximo del MACD para contar como pivote. " +
+     "[Aportado]. Más velas, menos pivotes y más fiables.")
+
+int pivotRightInput = input.int(PIVOT_RIGHT_DEFAULT, "Velas a la derecha del pivote", minval = 1, maxval = 50,
+     group = GRP_DIV,
+     tooltip = "Velas posteriores que confirman el pivote. El aviso llega con ese retraso: con 5, cinco velas " +
+     "después (5 sesiones en diario) y el círculo se dibuja esas velas atrás. [Aportado]. Menos velas, aviso " +
+     "más rápido pero con más falsos pivotes.")
+
+int distMinInput = input.int(DIST_MIN_DEFAULT, "Velas mínimas entre pivotes", minval = 1, maxval = 500,
+     group = GRP_DIV,
+     tooltip = "Distancia mínima entre el pivote nuevo y el anterior. [Aportado]. Evita comparar pivotes pegados.")
+
+int distMaxInput = input.int(DIST_MAX_DEFAULT, "Velas máximas entre pivotes", minval = 1, maxval = 500,
+     group = GRP_DIV,
+     tooltip = "Distancia máxima entre el pivote nuevo y el anterior. [Aportado]. 60 velas: unos 3 meses en " +
+     "diario. Pivotes muy separados dejan de ser una divergencia útil.")
+
 color macdColorInput = input.color(COLOR_MACD, "Color línea MACD", group = GRP_LOOK)
 color signalColorInput = input.color(COLOR_SIGNAL, "Color línea de señal", group = GRP_LOOK)
-color histPosColorInput = input.color(COLOR_HIST_POS, "Color histograma sobre cero", group = GRP_LOOK)
-color histNegColorInput = input.color(COLOR_HIST_NEG, "Color histograma bajo cero", group = GRP_LOOK)
+color histUpPosColorInput = input.color(COLOR_HIST_UP_POS, "Histograma positivo y creciendo", group = GRP_LOOK)
+color histDnPosColorInput = input.color(COLOR_HIST_DN_POS, "Histograma positivo y cayendo", group = GRP_LOOK)
+color histUpNegColorInput = input.color(COLOR_HIST_UP_NEG, "Histograma negativo y subiendo", group = GRP_LOOK)
+color histDnNegColorInput = input.color(COLOR_HIST_DN_NEG, "Histograma negativo y cayendo", group = GRP_LOOK)
 color zeroColorInput = input.color(COLOR_ZERO, "Color línea cero", group = GRP_LOOK,
      tooltip = "Línea cero del MACD. Gris por defecto para que se vea en tema claro y oscuro.")
+color buyColorInput = input.color(COLOR_BUY, "Color cruce al alza", group = GRP_LOOK,
+     tooltip = "Color y opacidad del triángulo de cruce al alza. Para verlo más marcado, sube la opacidad en el selector.")
+color sellColorInput = input.color(COLOR_SELL, "Color cruce a la baja", group = GRP_LOOK,
+     tooltip = "Color y opacidad del triángulo de cruce a la baja.")
+color bullColorInput = input.color(COLOR_BULL, "Color cero superado y divergencia alcista", group = GRP_LOOK,
+     tooltip = "Color y opacidad de los círculos verdes: cruce del cero al alza y divergencia alcista.")
+color bearColorInput = input.color(COLOR_BEAR, "Color cero perdido y divergencia bajista", group = GRP_LOOK,
+     tooltip = "Color y opacidad de los círculos rojos: cruce del cero a la baja y divergencia bajista.")
 
 // Ficha de solo lectura («active = false»).
-string infoInput = input.text_area("MACD 12-26-9 del cierre en un panel propio, a su escala real: línea, señal, " +
-     "histograma y cero. Parte del script RSI y MACD de Trullás. Sin señales ni alertas.", "Resumen",
-     group = GRP_INFO, active = false)
+string infoInput = input.text_area("MACD del cierre en un panel propio: línea, señal, histograma de cuatro colores y " +
+     "cero. Periodos, fuente y tipo de media ajustables (12-26-9 con EMA por defecto). Opcionales y apagados: " +
+     "marcas de cruce y de cero y avisos de divergencia. Cava, El arte de especular, IV.1, IV.2.1, IV.2.2 y III.2 " +
+     "(pp. 90-92 y 101-105). Los cruces no son órdenes; la divergencia se confirma unas velas tarde. No es una " +
+     "recomendación de inversión.", "Resumen", group = GRP_INFO, active = false)
 
 
 // ————— Calculations
-// MACD estándar de TradingView, como en el original, pero sin el factor de zoom.
-[macdLine, signalLine, histLine] = ta.macd(close, MACD_FAST_LEN, MACD_SLOW_LEN, MACD_SIGNAL_LEN)
+// MACD propio para poder elegir EMA o SMA en cada paso. Los ta.* van siempre fuera de condiciones.
+float fastEma = ta.ema(srcInput, fastLenInput)
+float fastSma = ta.sma(srcInput, fastLenInput)
+float slowEma = ta.ema(srcInput, slowLenInput)
+float slowSma = ta.sma(srcInput, slowLenInput)
+float macdLine = (oscMaInput == MA_EMA ? fastEma : fastSma) - (oscMaInput == MA_EMA ? slowEma : slowSma)
+float sigEma = ta.ema(macdLine, signalLenInput)
+float sigSma = ta.sma(macdLine, signalLenInput)
+float signalLine = sigMaInput == MA_EMA ? sigEma : sigSma
+float histLine = macdLine - signalLine
+
+// Cruces de las dos líneas y del cero.
+bool crossUpRaw = ta.crossover(macdLine, signalLine)
+bool crossDnRaw = ta.crossunder(macdLine, signalLine)
+bool crossUp = crossUpRaw and (not withZeroInput or macdLine > 0)
+bool crossDn = crossDnRaw and (not withZeroInput or macdLine < 0)
+bool zeroUp = ta.crossover(macdLine, 0.0)
+bool zeroDn = ta.crossunder(macdLine, 0.0)
+
+// Color del histograma por signo y por si crece o cae respecto a la vela anterior.
+bool histGrowing = histLine > nz(histLine[1])
+color histColor = histLine >= 0 ? (histGrowing ? histUpPosColorInput : histDnPosColorInput) :
+     (histGrowing ? histUpNegColorInput : histDnNegColorInput)
+
+// Divergencias regulares sobre la línea MACD. El pivote se confirma pivotRightInput velas después; el precio se
+// mira en la vela del pivote (low o high de esa vela).
+float pivotLowMacd  = ta.pivotlow(macdLine, pivotLeftInput, pivotRightInput)
+float pivotHighMacd = ta.pivothigh(macdLine, pivotLeftInput, pivotRightInput)
+float lowAtPivot    = low[pivotRightInput]
+float highAtPivot   = high[pivotRightInput]
+
+var float prevLowMacd   = na
+var float prevLowPrice  = na
+var int   prevLowBar    = na
+var float prevHighMacd  = na
+var float prevHighPrice = na
+var int   prevHighBar   = na
+
+bool bullDiv = false
+bool bearDiv = false
+
+if not na(pivotLowMacd)
+    int pivotBar = bar_index - pivotRightInput
+    if calcDivInput and not na(prevLowBar)
+        int dist = pivotBar - prevLowBar
+        // MACD con mínimo más alto y precio con mínimo más bajo
+        bullDiv := pivotLowMacd > prevLowMacd and lowAtPivot < prevLowPrice and dist >= distMinInput and
+             dist <= distMaxInput
+    prevLowMacd  := pivotLowMacd
+    prevLowPrice := lowAtPivot
+    prevLowBar   := pivotBar
+
+if not na(pivotHighMacd)
+    int pivotBar = bar_index - pivotRightInput
+    if calcDivInput and not na(prevHighBar)
+        int dist = pivotBar - prevHighBar
+        // MACD con máximo más bajo y precio con máximo más alto
+        bearDiv := pivotHighMacd < prevHighMacd and highAtPivot > prevHighPrice and dist >= distMinInput and
+             dist <= distMaxInput
+    prevHighMacd  := pivotHighMacd
+    prevHighPrice := highAtPivot
+    prevHighBar   := pivotBar
 
 
 // ————— Visuals
 // Cada plot aparece en Settings > Style.
-plot(histLine, "Histograma MACD", color = histLine >= 0 ? histPosColorInput : histNegColorInput,
-     style = plot.style_columns)
+plot(histLine, "Histograma MACD", color = histColor, style = plot.style_columns)
 plot(macdLine, "Línea MACD", color = macdColorInput, linewidth = 2)
 plot(signalLine, "Línea de señal", color = signalColorInput, linewidth = 1)
 hline(0, "Línea cero", color = zeroColorInput, linestyle = hline.style_solid)
+
+// Cruces de las dos líneas: ▲ abajo y ▼ arriba, según el lenguaje visual común.
+plotshape(showCrossInput and crossUp, "Cruce al alza", style = shape.triangleup, location = location.bottom,
+     color = buyColorInput, size = size.small)
+plotshape(showCrossInput and crossDn, "Cruce a la baja", style = shape.triangledown, location = location.top,
+     color = sellColorInput, size = size.small)
+
+// Cruce del cero: círculo sobre la línea cero.
+plotshape(showZeroInput and zeroUp ? 0.0 : na, "Cero superado", style = shape.circle, location = location.absolute,
+     color = bullColorInput, size = size.small)
+plotshape(showZeroInput and zeroDn ? 0.0 : na, "Cero perdido", style = shape.circle, location = location.absolute,
+     color = bearColorInput, size = size.small)
+
+// Divergencias: círculo pequeño sobre el MACD en el pivote, que está pivotRightInput velas atrás (offset negativo).
+plotshape(showDivMarksInput and bullDiv ? pivotLowMacd : na, "Divergencia alcista", style = shape.circle, location = location.absolute,
+     color = bullColorInput, size = size.tiny, offset = -pivotRightInput)
+plotshape(showDivMarksInput and bearDiv ? pivotHighMacd : na, "Divergencia bajista", style = shape.circle, location = location.absolute,
+     color = bearColorInput, size = size.tiny, offset = -pivotRightInput)
+
+
+// ————— Alerts
+alertcondition(crossUp, "GEN45 MACD · cruce al alza",
+     "El MACD cruza al alza la línea de señal. Es un aviso, no una orden de compra: situarlo en la tendencia dominante.")
+alertcondition(crossDn, "GEN45 MACD · cruce a la baja",
+     "El MACD cruza a la baja la línea de señal. Es un aviso, no una orden de venta: situarlo en la tendencia dominante.")
+alertcondition(zeroUp, "GEN45 MACD · cero superado",
+     "El MACD supera el nivel cero. Cava lo toma como inicio de tendencia alcista; es un aviso, no una orden.")
+alertcondition(zeroDn, "GEN45 MACD · cero perdido",
+     "El MACD pierde el nivel cero. Cava lo toma como inicio de tendencia bajista; es un aviso, no una orden.")
+alertcondition(bullDiv, "GEN45 MACD · divergencia alcista",
+     "Divergencia alcista del MACD confirmada: el pivote está unas velas atrás (ver «Velas a la derecha del pivote»). " +
+     "Es un aviso, no una orden de compra.")
+alertcondition(bearDiv, "GEN45 MACD · divergencia bajista",
+     "Divergencia bajista del MACD confirmada: el pivote está unas velas atrás (ver «Velas a la derecha del pivote»). " +
+     "Es un aviso, no una orden de venta.")

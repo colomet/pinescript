@@ -35,6 +35,58 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN45 0.2.0.0 - 2026-12-17 ==
+
+ * ADDITIONS
+ * Añade la fuente, la media rápida, la lenta y la señal como ajustes (12-26-9 sobre el cierre por defecto) y el tipo de media (EMA o SMA) del MACD y de la señal
+ * Añade un histograma de cuatro colores (positivo o negativo, creciendo o cayendo) y colores ajustables para líneas, histograma y marcas
+ * Añade marcas opcionales, apagadas por defecto, de cruce MACD / señal (▲▼), de cruce del cero y de divergencias regulares, con filtro «solo cruces a favor del cero» y seis alertas en castellano
+
+ * UPDATE
+ * El aspecto por defecto cambia: líneas azul y naranja e histograma de cuatro colores, los de Trullás; las marcas y las divergencias vienen apagadas
+ * La cabecera, la ficha y las guías dejan de decir «sin señales ni alertas»; citas de Cava IV.1 a IV.2.2.2 (pp. 101-105) contrastadas
+
+= Archivos revisados =
+-----------------------
+GEN45_Rector_MACD_DTR.pine
+GEN45_Rector_MACD_DTR_user-guide.md
+GEN45_Rector_MACD_DTR_technical-guide.md
+
+== GEN42 0.2.0.0 - 2026-12-18 ==
+
+ * ADDITIONS
+ * Añade el ajuste «Marco de cálculo»: «Del gráfico» (por defecto) o «Semanal fijo», que calcula las tres medias sobre velas semanales y las dibuja en cualquier marco igual o menor que el semanal
+ * Añade el ajuste «Semana»: «En curso» (por defecto) o «Cerrada», que usa la última semana cerrada y no repinta
+ * Añade un aviso en la última vela si «Semanal fijo» se usa en un marco mayor que el semanal
+ * Añade a la guía de uso el apartado «Modo Semanal fijo» y a la guía técnica su funcionamiento
+
+ * UPDATE
+ * El modo por defecto no cambia: las tres medias siguen contando velas del marco del gráfico
+
+= Archivos revisados =
+-----------------------
+GEN42_Rector_MediasControl_DTR.pine
+GEN42_Rector_MediasControl_DTR_user-guide.md
+GEN42_Rector_MediasControl_DTR_technical-guide.md
+
+== GEN64 0.2.0.0 - 2026-12-17 ==
+
+ * ADDITIONS
+ * Añade líneas de sobrecompra y sobreventa (70 y 30) y línea media (50), con relleno opcional de la zona intermedia y degradado opcional en las zonas extremas
+ * Añade una media de suavizado del RSI (Ninguno, SMA, SMA + Bandas de Bollinger, EMA, SMMA, WMA o VWMA; SMA de 14 velas por defecto); la VWMA sin volumen dibuja la SMA y avisa en el panel
+ * Añade avisos de divergencia regular alcista y bajista (círculos sobre el RSI, apagados por defecto) con filtro opcional de zona extrema y sus dos alertas en castellano
+ * Añade la fuente del RSI como ajuste y los grupos «Niveles», «Suavizado» y «Divergencias»
+
+ * UPDATE
+ * El aspecto por defecto no cambia: el suavizado, los niveles, los rellenos y las divergencias vienen apagados
+ * La cabecera, la ficha y las guías dejan de decir «sin señales ni alertas» y explican el retraso de las divergencias y por qué el script no se publica en TradingView
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
 == GEN64 0.1.0.2 - 2026-12-13 ==
 
  * UPDATE
