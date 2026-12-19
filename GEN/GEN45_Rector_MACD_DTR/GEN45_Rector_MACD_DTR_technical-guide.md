@@ -19,8 +19,8 @@ El MACD de la fuente elegida (cierre por defecto) en un panel propio, con línea
 - **Cero (EA IV.2.1, p. 102):** el cero es el equilibrio; que la línea rápida lo supere es señal de inicio de tendencia alcista y que lo pierda, de bajista; muy significativo en gráficos semanales o mensuales. [Verificado: texto del libro, 17/12/2026]
 - **Cruces (EA IV.2.2, p. 103):** que la rápida supere a la lenta desencadena señal de compra y que la corte a la baja, de venta; Cava no recomienda operar solo por los cruces: hay que situarlos en la tendencia dominante y su fortaleza. Con tendencia fuerte al alza (MACD > 0), el cruce a la baja suele marcar un lateral; con tendencia a la baja (MACD < 0), el cruce al alza. El cruce vale más en mensual que en semanal y más en diario que en horario (IV.2.2.1, p. 104). [Verificado: texto del libro, 17/12/2026]
 - **Distancia al cero (EA IV.2.2.2, p. 105):** la señal es más fiable cuanto más cerca de cero se produce el cruce; con el MACD bajo cero, los cruces a la baja son más fiables y los cruces al alza anticipan rebotes o laterales. [Verificado: texto del libro, 17/12/2026]
-- **Divergencias (EA III.2, pp. 90-92):** hay divergencia cuando el indicador no confirma el movimiento del precio; es condición necesaria y no suficiente, y no desencadena por sí sola una orden. [Verificado en la ampliación de GEN64; no recontrastado para MACD]
-- **Pendiente de recontrastar:** las citas EA IV.2.3 p. 109 (divergencias del MACD) y IV.4.1 pp. 132-134 (MACD y RSI en un panel) de la guía anterior. [Por confirmar]
+- **Divergencias (EA III.2, pp. 90-92; IV.2.3, p. 109):** hay divergencia cuando el indicador no confirma el movimiento del precio; es condición necesaria y no suficiente, y no desencadena por sí sola una orden. Para el MACD, Cava considera más fiables las señales de cruce si van precedidas de una divergencia, y pide confirmar el giro con otra cosa: cruce de medias, perforación de la línea «2-4» de Elliott o ruptura de un soporte o resistencia significativos. [Verificado: texto del libro, 19/12/2026]
+- **MACD y RSI (EA IV.4.1, pp. 132-134):** Cava los solapa sin modificar sus escalas y advierte de que, al ser distinta la del MACD, hace falta cuidado y paciencia. Este script y `[GEN64 Diagnostic] RSI` los separan en dos paneles. [Verificado: texto del libro, 19/12/2026]
 
 **Cifras del script y su origen**
 
@@ -64,7 +64,7 @@ Lenguaje visual común: ▲ verde abajo = posible compra; ▼ rojo arriba = posi
 | ▲ con el MACD bajo cero | Según Cava, rebote o lateral dentro de una tendencia bajista | Inicio de tendencia alcista |
 | Cruce muy lejos del cero | Señal menos fiable (EA IV.2.2.2, p. 105) | — |
 | Círculo en el cero | El MACD supera o pierde el equilibrio (EA IV.2.1, p. 102) | Una orden; pesa más en semanal y mensual |
-| Divergencia | Pérdida de ímpetu del movimiento | Cambio de tendencia: es condición necesaria y no suficiente (EA III.2) |
+| Divergencia | Pérdida de ímpetu del movimiento; Cava la quiere antes de un cruce para fiarse más de él (EA IV.2.3, p. 109) | Cambio de tendencia: es condición necesaria y no suficiente (EA III.2) |
 
 ## Cuándo usarlo y cuándo no
 
@@ -90,4 +90,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación. Contrastada con el libro solo la cita EA IV.1, p. 101 |
-| 0.2.0.0 | 2026-12-17 | Reescrita para la ampliación: cruces, cero, divergencias, alertas y ajustes. Citas EA IV.1, IV.2.1, IV.2.2, IV.2.2.1 y IV.2.2.2 (pp. 101-105) contrastadas con el libro |
+| 0.2.0.0 | 2026-12-17 | Reescrita para la ampliación: cruces, cero, divergencias, alertas y ajustes. Citas EA IV.1, IV.2.1, IV.2.2, IV.2.2.1, IV.2.2.2, IV.2.3 y IV.4.1 (pp. 101-109 y 132-134) contrastadas con el libro |

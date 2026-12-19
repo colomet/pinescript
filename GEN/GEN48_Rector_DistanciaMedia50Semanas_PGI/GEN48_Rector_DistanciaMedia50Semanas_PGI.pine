@@ -1,0 +1,100 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN48 Trend] Price distance to 50-week SMA", shorttitle = "GEN48 Dist SMA 50W", precision = 2)
+
+// ————— About
+// Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Qué es: mide cuánto se aleja el cierre de la media simple de 50 semanas, en porcentaje sobre la media o en
+//   precio. La media se calcula siempre sobre velas semanales, sea cual sea el marco del gráfico.
+// Cómo se lee: línea en un panel aparte con una línea cero discontinua. Por encima de cero, el cierre está sobre la
+//   media de 50 semanas; por debajo, bajo ella. Cuanto más lejos del cero, más alejado está el precio.
+// Datos y marco: gráfico actual; la media usa velas semanales del mismo símbolo. Se dibuja en marcos iguales o
+//   menores que el semanal; en uno mayor no aplica y avisa.
+// Fuente: Pablo Gil, canal Pablo Gil Trader (vídeo sobre análisis técnico desde cero):
+//   diferencia entre la media de 50 semanas y el precio (paráfrasis).
+// Créditos: código propio, sin partes de terceros; de la fuente solo viene la idea y el periodo.
+// Marcas: sin marca = regla de la fuente.
+//   [Propuesta] porcentaje sobre la media como unidad por defecto, signo «precio menos media» y tipo de media simple:
+//   la fuente no los fija.
+//   [Por confirmar] el periodo de 50 semanas no se ha contrastado con el vídeo.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const int WEEKS_DEFAULT = 50 // Periodo de la fuente [Por confirmar]
+const int WEEKS_MIN = 1 // Mínimo de semanas
+const int WEEKS_MAX = 500 // Máximo de semanas
+const string WEEK_OPEN = "En curso" // Incluye la semana abierta
+const string WEEK_CLOSED = "Cerrada" // Usa la última semana ya cerrada
+const string UNIT_PERCENT = "Porcentaje" // Diferencia sobre la media, en %
+const string UNIT_PRICE = "Precio" // Diferencia en unidades de precio
+const string GRUPO_CALCULO = "Cálculo" // Ajustes que cambian el valor
+const string GRUPO_ASPECTO = "Aspecto" // Ajustes que solo cambian el dibujo
+const string GRUPO_INFO = "Info" // Resumen de solo lectura
+const string LINE_LOOK = "look" // Clave «inline»: color y grosor en la misma fila
+
+
+// ————— Inputs
+int weeksInput = input.int(WEEKS_DEFAULT, "Media (semanas)", minval = WEEKS_MIN, maxval = WEEKS_MAX,
+     group = GRUPO_CALCULO,
+     tooltip = "Semanas de la media simple. 50 semanas: algo menos de 1 año. " +
+     "Hacen falta tantas semanas de histórico cargadas como el valor elegido; con menos, no se dibuja.")
+
+string unitInput = input.string(UNIT_PERCENT, "Unidad", options = [UNIT_PERCENT, UNIT_PRICE], group = GRUPO_CALCULO,
+     tooltip = "«Porcentaje»: diferencia dividida por la media, comparable entre activos y épocas. " +
+     "«Precio»: diferencia en unidades de precio del activo.")
+
+string weekInput = input.string(WEEK_OPEN, "Semana", options = [WEEK_OPEN, WEEK_CLOSED], group = GRUPO_CALCULO,
+     tooltip = "«En curso»: la media incluye la semana abierta y puede cambiar hasta que cierre. " +
+     "«Cerrada»: usa la última semana ya cerrada; no cambia durante la semana y va una semana por detrás. " +
+     "Solo afecta a gráficos de marco menor que el semanal.")
+
+color colorInput = input.color(#2962FF, "Color / grosor", group = GRUPO_ASPECTO, inline = LINE_LOOK)
+int widthInput = input.int(2, "", minval = 1, maxval = 4, group = GRUPO_ASPECTO, inline = LINE_LOOK,
+     tooltip = "Color y grosor de la línea (de 1 a 4 píxeles). Solo cambian el dibujo.")
+
+string fichaInput = input.text_area("Cierre menos SMA de 50 semanas, en % o en precio. Fuente: Pablo Gil. " +
+     "[Propuesta] unidad, signo y tipo de media. [Por confirmar] el 50.", "Ficha", group = GRUPO_INFO, active = false)
+
+
+// ————— Function declarations
+//@function Media simple del cierre, desplazada d velas dentro de la serie en la que se llama.
+//@param len Número de velas.
+//@param d Velas de desplazamiento (0 = sin desplazar; 1 = valor de la vela anterior).
+//@returns Valor de la media en la vela indicada.
+shiftedSma(int len, int d) =>
+    float v = ta.sma(close, len)
+    v[d]
+
+
+// ————— Calculations
+// Media semanal en curso: incluye la semana abierta (puede cambiar hasta el cierre de la semana)
+float weeklyOpen = request.security(syminfo.tickerid, "W", shiftedSma(weeksInput, 0),
+     lookahead = barmerge.lookahead_off)
+// Media semanal cerrada: valor de la semana anterior con lookahead activado; no mira al futuro
+float weeklyClosed = request.security(syminfo.tickerid, "W", shiftedSma(weeksInput, 1),
+     lookahead = barmerge.lookahead_on)
+float weeklyMa = weekInput == WEEK_CLOSED ? weeklyClosed : weeklyOpen
+
+// Marco del gráfico mayor que el semanal: la media semanal no se puede dibujar
+bool frameOk = timeframe.in_seconds() <= timeframe.in_seconds("W")
+
+// Diferencia precio menos media; el cociente lleva guarda de división por cero
+float diffPrice = close - weeklyMa
+float diffPercent = weeklyMa != 0 ? diffPrice / weeklyMa * 100 : na
+float diffValue = frameOk ? (unitInput == UNIT_PERCENT ? diffPercent : diffPrice) : na
+
+
+// ————— Visuals
+hline(0, "Cero", color = color.gray, linestyle = hline.style_dashed)
+plot(diffValue, "Diferencia", color = colorInput, linewidth = widthInput)
+
+// Aviso naranja en la última vela si el marco es mayor que el semanal
+var label frameLabel = na
+if barstate.islast and not frameOk
+    label.delete(frameLabel)
+    frameLabel := label.new(bar_index, 0, "GEN48: no aplica en marcos mayores que el semanal",
+         style = label.style_label_left, color = color.orange, textcolor = color.black)

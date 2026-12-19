@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN43 Trend] EMA 50 + smoothing` |
 | Nombre corto | `GEN43 EMA 50` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.1.2.1, estable (archivo `GEN43_Rector_EMA50.pine`) |
 | Probada en TradingView | Sí (Antonio, 22/11/2026) |
 | Validada en conector | No (límite de cuota diaria) |

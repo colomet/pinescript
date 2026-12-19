@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC41 Trend] Traffic light: monthly MACD + weekly MACD + weekly stochastic {60/40}` |
 | Nombre corto | `JLC41 Trend light` |
+| Tipo de cálculo | Tendencia + Oscilador |
 | Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---

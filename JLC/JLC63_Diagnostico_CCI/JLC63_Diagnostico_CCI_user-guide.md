@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC63 Diagnostic] CCI: 14 {threshold +/-50 in / 0 out}` |
 | Nombre corto | `JLC63 CCI` |
+| Tipo de cálculo | Oscilador |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

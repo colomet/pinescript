@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC91 Backtest] Systems: EMA55 + MACD / EMA20 + ADX` |
 | Nombre corto | `JLC91 Systems` |
+| Tipo de cálculo | Tendencia + Oscilador |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

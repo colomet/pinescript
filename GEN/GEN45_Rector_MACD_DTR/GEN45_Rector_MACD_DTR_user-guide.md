@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN45 Trend] MACD` |
 | Nombre corto | `GEN45 MACD` |
+| Tipo de cálculo | Tendencia + Oscilador |
 | Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---

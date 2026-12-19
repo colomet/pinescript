@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC42 Trend] Dashboard: MACD + stochastic + CCI + ADX/DI + EMA, monthly/weekly/daily` |
 | Nombre corto | `JLC42 Dashboard` |
+| Tipo de cálculo | Tendencia + Oscilador |
 | Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---

@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN41 Trend] Long-term linear regression channel {1 sigma / 90-95-99 % dispersion}` |
 | Nombre corto | `GEN41 LinReg channel` |
+| Tipo de cálculo | Tendencia + Volatilidad |
 | Script | Versión 1.14.0.0 (ver control de cambios) |
 
 ---

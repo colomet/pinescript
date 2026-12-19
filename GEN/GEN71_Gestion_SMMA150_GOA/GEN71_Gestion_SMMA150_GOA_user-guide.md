@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN71 Management] SMMA 150 exit line` |
 | Nombre corto | `GEN71 SMMA 150` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.1.2.0 (ver control de cambios) |
 
 ---

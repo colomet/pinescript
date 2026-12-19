@@ -1,0 +1,57 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN46 Trend] Weighted moving average: 14", shorttitle = "GEN46 WMA 14", overlay = true, precision = 2)
+
+// ————— About
+// Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Qué es: dibuja sobre el precio la media móvil ponderada (WMA) de 14 velas. Pesa más las velas recientes que las
+//   antiguas, así que reacciona antes que una media simple del mismo periodo.
+// Cómo se lee: una sola línea sobre el precio. Precio por encima de la línea: el precio está sobre su media
+//   reciente; por debajo, bajo ella. La pendiente de la línea indica hacia dónde va esa media.
+// Datos y marco: gráfico actual; cualquier marco. La fuente la usa en intradía.
+// Fuente: Pablo Gil, canal Pablo Gil Trader (vídeo sobre análisis técnico desde cero):
+//   media móvil ponderada de 14 periodos sobre el precio, de uso intradía (paráfrasis).
+// Créditos: código propio, sin partes de terceros; de la fuente solo viene el parámetro.
+// Marcas: sin marca = regla de la fuente.
+//   [Por confirmar] el periodo 14 y el uso intradía no se han contrastado con el vídeo.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const int LENGTH_DEFAULT = 14 // Periodo de la fuente [Por confirmar]
+const int LENGTH_MIN = 1 // Mínimo de velas
+const int LENGTH_MAX = 1000 // Máximo de velas
+const string GRUPO_CALCULO = "Cálculo" // Ajustes que cambian el valor
+const string GRUPO_ASPECTO = "Aspecto" // Ajustes que solo cambian el dibujo
+const string GRUPO_INFO = "Info" // Resumen de solo lectura
+const string LINE_LOOK = "look" // Clave «inline»: color y grosor en la misma fila
+
+
+// ————— Inputs
+float sourceInput = input.source(close, "Fuente", group = GRUPO_CALCULO,
+     tooltip = "Precio con el que se calcula la media. Por defecto: cierre.")
+
+int lengthInput = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = LENGTH_MIN, maxval = LENGTH_MAX,
+     group = GRUPO_CALCULO,
+     tooltip = "Velas de la media ponderada. Menos velas: sigue más de cerca al precio y da más cruces falsos. " +
+     "14 velas: 70 minutos en gráfico de 5 minutos, 14 horas en gráfico de 1 hora, unas 3 semanas en diario.")
+
+color colorInput = input.color(#2962FF, "Color / grosor", group = GRUPO_ASPECTO, inline = LINE_LOOK)
+int widthInput = input.int(2, "", minval = 1, maxval = 4, group = GRUPO_ASPECTO, inline = LINE_LOOK,
+     tooltip = "Color y grosor de la línea (de 1 a 4 píxeles). Solo cambian el dibujo.")
+
+string fichaInput = input.text_area("Media móvil ponderada (WMA) de 14 velas sobre el precio. Fuente: Pablo Gil. " +
+     "Sin marca = regla de la fuente. [Por confirmar] el 14 y el uso intradía.", "Ficha", group = GRUPO_INFO,
+     active = false)
+
+
+// ————— Calculations
+// Media ponderada: pesos lineales, la vela más reciente pesa más (ta.wma). Parámetro de la fuente
+float wma = ta.wma(sourceInput, lengthInput)
+
+
+// ————— Visuals
+plot(wma, "WMA", color = colorInput, linewidth = widthInput)

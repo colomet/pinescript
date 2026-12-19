@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN21 Breadth] SPX vs S5FI/S5TH: divergence {50d/200d}` |
 | Nombre corto | `GEN21 Breadth` |
+| Tipo de cálculo | Oscilador |
 | Script | Versión 0.1.3.0 |
 
 ---

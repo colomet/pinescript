@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC62 Diagnostic] Stochastic: 14 {80/60/40/20}` |
 | Nombre corto | `JLC62 Stochastic` |
+| Tipo de cálculo | Oscilador |
 | Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---

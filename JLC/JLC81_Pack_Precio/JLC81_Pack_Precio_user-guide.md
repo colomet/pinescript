@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC81 Pack] Price: moving averages + displaced averages + pivots` |
 | Nombre corto | `JLC81 Price` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC32 Comparative] OBV leadership` |
 | Nombre corto | `JLC32 OBV` |
+| Tipo de cálculo | — |
 | Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---

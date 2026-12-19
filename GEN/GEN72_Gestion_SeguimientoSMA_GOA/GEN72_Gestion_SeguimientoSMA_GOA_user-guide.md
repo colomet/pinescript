@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN72 Management] Follow-up SMAs 20/50/150` |
 | Nombre corto | `GEN72 Follow-up SMAs` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.1.2.1, estable |
 | Probada en TradingView | Sí (Antonio, 22/11/2026: «funciona»; símbolo y marco sin anotar) |
 | Validada en conector | No (no intentada) |

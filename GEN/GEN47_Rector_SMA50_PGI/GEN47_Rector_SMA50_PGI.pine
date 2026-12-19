@@ -1,0 +1,57 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN47 Trend] Simple moving average: 50", shorttitle = "GEN47 SMA 50", overlay = true, precision = 2)
+
+// ————— About
+// Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Qué es: dibuja sobre el precio la media móvil simple (SMA) de 50 velas. Todas las velas pesan igual, así que es
+//   una media más lenta y más estable que una ponderada del mismo periodo.
+// Cómo se lee: una sola línea sobre el precio. Precio por encima de la línea: el precio está sobre su media
+//   de 50 velas; por debajo, bajo ella. La pendiente de la línea indica hacia dónde va esa media.
+// Datos y marco: gráfico actual; cualquier marco. Con velas semanales son 50 semanas.
+// Fuente: Pablo Gil, canal Pablo Gil Trader (vídeo sobre análisis técnico desde cero):
+//   media móvil simple de 50 periodos sobre el precio (paráfrasis).
+// Créditos: código propio, sin partes de terceros; de la fuente solo viene el parámetro.
+// Marcas: sin marca = regla de la fuente.
+//   [Por confirmar] el periodo 50 y su uso no se han contrastado con el vídeo.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const int LENGTH_DEFAULT = 50 // Periodo de la fuente [Por confirmar]
+const int LENGTH_MIN = 1 // Mínimo de velas
+const int LENGTH_MAX = 1000 // Máximo de velas
+const string GRUPO_CALCULO = "Cálculo" // Ajustes que cambian el valor
+const string GRUPO_ASPECTO = "Aspecto" // Ajustes que solo cambian el dibujo
+const string GRUPO_INFO = "Info" // Resumen de solo lectura
+const string LINE_LOOK = "look" // Clave «inline»: color y grosor en la misma fila
+
+
+// ————— Inputs
+float sourceInput = input.source(close, "Fuente", group = GRUPO_CALCULO,
+     tooltip = "Precio con el que se calcula la media. Por defecto: cierre.")
+
+int lengthInput = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = LENGTH_MIN, maxval = LENGTH_MAX,
+     group = GRUPO_CALCULO,
+     tooltip = "Velas de la media simple. Menos velas: sigue más de cerca al precio y da más cruces falsos. " +
+     "50 velas: unas 10 semanas en diario, 50 semanas en semanal, 50 horas en gráfico de 1 hora.")
+
+color colorInput = input.color(#2962FF, "Color / grosor", group = GRUPO_ASPECTO, inline = LINE_LOOK)
+int widthInput = input.int(2, "", minval = 1, maxval = 4, group = GRUPO_ASPECTO, inline = LINE_LOOK,
+     tooltip = "Color y grosor de la línea (de 1 a 4 píxeles). Solo cambian el dibujo.")
+
+string fichaInput = input.text_area("Media móvil simple (SMA) de 50 velas sobre el precio. Fuente: Pablo Gil. " +
+     "Sin marca = regla de la fuente. [Por confirmar] el 50 y su uso.", "Ficha", group = GRUPO_INFO,
+     active = false)
+
+
+// ————— Calculations
+// Media simple: todas las velas de la ventana pesan igual (ta.sma). Parámetro de la fuente
+float sma = ta.sma(sourceInput, lengthInput)
+
+
+// ————— Visuals
+plot(sma, "SMA", color = colorInput, linewidth = widthInput)

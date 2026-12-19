@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC11 Sentiment] VIX vs SMA10 + bands` |
 | Nombre corto | `JLC11 VIX` |
+| Tipo de cálculo | — |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

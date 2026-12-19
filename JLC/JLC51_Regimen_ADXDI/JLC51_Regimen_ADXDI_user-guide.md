@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC51 Regime] ADX/DI: 14 {40/30/20}` |
 | Nombre corto | `JLC51 ADX` |
+| Tipo de cálculo | Oscilador + Tendencia |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

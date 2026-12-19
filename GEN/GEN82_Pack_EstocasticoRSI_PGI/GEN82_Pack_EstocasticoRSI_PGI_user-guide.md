@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN82 Pack] Stochastic and RSI` |
 | Nombre corto | `GEN82 Stoch+RSI` |
+| Tipo de cálculo | Oscilador |
 | Script | Versión 0.1.1.0 (ver control de cambios) |
 
 ---

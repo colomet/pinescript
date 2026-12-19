@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN42 Trend] Control SMAs: 6/70/200` |
 | Nombre corto | `GEN42 Control SMAs` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---

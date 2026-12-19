@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN63 Diagnostic] Bollinger bands` |
 | Nombre corto | `GEN63 Bollinger` |
+| Tipo de cálculo | Volatilidad |
 | Script | Versión 0.2.0.0 del script; esta guía describe esa versión |
 
 ---

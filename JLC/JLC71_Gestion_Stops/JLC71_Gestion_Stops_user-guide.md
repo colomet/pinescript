@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC71 Management] Stops: support / EMA20 / MACD invalidation` |
 | Nombre corto | `JLC71 Stops` |
+| Tipo de cálculo | Tendencia + Volatilidad |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

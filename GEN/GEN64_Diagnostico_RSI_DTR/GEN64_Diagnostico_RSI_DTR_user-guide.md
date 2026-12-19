@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN64 Diagnostic] RSI` |
 | Nombre corto | `GEN64 RSI` |
+| Tipo de cálculo | Oscilador |
 | Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---

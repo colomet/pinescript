@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC31 Comparative] SMA 10w/40w + weekly MACD` |
 | Nombre corto | `JLC31 SMA+MACD` |
+| Tipo de cálculo | Tendencia + Oscilador |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC12 Sentiment] Put/Call ratio + Bollinger bands` |
 | Nombre corto | `JLC12 PutCall` |
+| Tipo de cálculo | Volatilidad |
 | Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---

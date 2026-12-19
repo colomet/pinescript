@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC61 Diagnostic] Price: EMA20 + isolated max/min` |
 | Nombre corto | `JLC61 Price EMA20` |
+| Tipo de cálculo | Tendencia |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---

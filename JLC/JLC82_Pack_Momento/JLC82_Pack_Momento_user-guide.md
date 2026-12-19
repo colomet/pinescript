@@ -6,6 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI` |
 | Nombre corto | `JLC82 Momentum` |
+| Tipo de cálculo | Oscilador + Tendencia |
 | Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
