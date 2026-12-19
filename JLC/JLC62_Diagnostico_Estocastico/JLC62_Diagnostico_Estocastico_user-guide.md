@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC62 Diagnostic] Stochastic: 14 {80/60/40/20}` |
 | Nombre corto | `JLC62 Stochastic` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -40,11 +40,11 @@ El script usa el marco del gráfico; no fuerza ninguno.
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | %K | Línea azul, grosor 2 | Línea rápida: la más sensible, sin suavizar |
-| %D | Línea naranja, grosor 1 | Versión allanada de %K: la más lenta |
-| Nivel 80 | Línea gris continua | Sobrecompra |
-| Nivel 60 | Línea gris discontinua | Con %K semanal por encima, apoya la tendencia alcista |
-| Nivel 40 | Línea gris discontinua | Con %K semanal por debajo, apoya la tendencia bajista |
-| Nivel 20 | Línea gris continua | Sobreventa |
+| %D | Línea naranja discontinua, grosor 1 | Versión allanada de %K: la más lenta |
+| Nivel 80 | Línea gris discontinua | Sobrecompra |
+| Nivel 60 | Línea gris punteada | Con %K semanal por encima, apoya la tendencia alcista |
+| Nivel 40 | Línea gris punteada | Con %K semanal por debajo, apoya la tendencia bajista |
+| Nivel 20 | Línea gris discontinua | Sobreventa |
 | Banda gris muy tenue, de 20 a 80 | Relleno | Zona entre sobreventa y sobrecompra |
 
 El script no dibuja marcas de señal.
@@ -65,3 +65,4 @@ El del gráfico, diario o semanal según lo que evalúes. Los niveles 60 y 40 so
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores, ausencia de alertas y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.3.0.0 | 2026-12-19 | Alineada con el código 0.4.0.0: el estilo de los niveles pasa a la norma de trazo (80 y 20 discontinuas, 60 y 40 punteadas); %D pasa a discontinua, como la dibuja Cava |

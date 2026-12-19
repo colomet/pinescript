@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN82 Pack] Stochastic and RSI` |
 | Nombre corto | `GEN82 Stoch+RSI` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.1.1.0 (ver control de cambios) |
+| Script | Versión 0.2.0.0 (ver control de cambios) |
 
 ---
 
@@ -28,7 +28,7 @@ Cuatro grupos: «Estocástico», «RSI», «Aspecto» e «Info». Los ajustes de
 | %D suavizado (velas) | 5 | Media simple de %K que da la línea %D; de 1 a 200 | `[Aportado]`: 5 es el valor atribuido a Gil. Cava usa 3 (EA V.1.1, p. 143) |
 | Periodo RSI (velas) | 14 | Velas con las que se calcula el RSI; de 1 a 500. Menos velas, más nervioso; más velas, más suave | 14 es uno de los tres que cita Cava: 7, 9 o 14 (EA VI.2, p. 166) |
 | Fuente RSI | close | Serie sobre la que se calcula el RSI | Casi nunca: lo habitual es el cierre |
-| Color línea %K / %D / RSI | azul / naranja / morado | Color de cada línea | A gusto: solo cambia el dibujo |
+| Color línea %K / %D / RSI | azul / naranja / cian | Color de cada línea | A gusto: solo cambia el dibujo |
 
 El grupo «Info» trae un resumen de solo lectura. Los niveles horizontales (80, 20, 70, 30 y 50) van fijos: no son ajustes.
 
@@ -48,12 +48,12 @@ Son velas, no días. Con 5 sesiones por semana:
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | %K | Línea azul, grosor 1 | El estocástico rápido, suavizado con la media del ajuste: dónde cierra el precio dentro del rango de las últimas velas, de 0 a 100 |
-| %D | Línea naranja, grosor 1 | La media de %K: la línea lenta |
-| RSI | Línea morada, grosor 1 | El RSI de la fuente elegida (el cierre por defecto), de 0 a 100 |
+| %D | Línea naranja discontinua, grosor 1 | La media de %K: la línea lenta |
+| RSI | Línea cian, grosor 1 | El RSI de la fuente elegida (el cierre por defecto), de 0 a 100 |
 | Nivel 80 | Línea roja discontinua | Nivel alto del estocástico |
 | Nivel 20 | Línea verde discontinua | Nivel bajo del estocástico |
-| Nivel 70 | Línea morada punteada | Nivel alto del RSI |
-| Nivel 30 | Línea morada punteada | Nivel bajo del RSI |
+| Nivel 70 | Línea cian discontinua | Nivel alto del RSI |
+| Nivel 30 | Línea cian discontinua | Nivel bajo del RSI |
 | Nivel 50 | Línea gris continua | Centro del panel |
 
 No dibuja triángulos, círculos ni otras marcas sobre el gráfico.
@@ -74,3 +74,4 @@ El del gráfico: el script no fuerza ninguno y no pide símbolos externos.
 |---|---|---|
 | 0.2.0.0 | 2026-11-22 | Versión anterior, en el formato antiguo (la versión iba en el cuerpo del documento y no había control de cambios). Describía el script 0.1.1.0 |
 | 0.3.0.0 | 2026-12-13 | Pasa al formato de las plantillas 0.4.0.0: secciones de cómo se añade, ajustes con «cuándo tocarlo», equivalencia en tiempo, colores y marcas, alertas y marcos. Quita las referencias internas (hoja G4, tareas pendientes) y la lectura de señales, que pasa a la guía técnica. Añade los límites de los ajustes, las atribuciones `[Aportado]` y la comparación con Cava (EA V.1.1, p. 141 y p. 143; VI.2, p. 166). Describe el script 0.1.1.0 |
+| 0.4.0.0 | 2026-12-19 | Alineada con el script 0.2.0.0: los niveles 70 y 30 del RSI pasan a discontinuos (norma de trazo); %D pasa a discontinua y el RSI de morado a cian (el morado se confundía con el azul de %K con daltonismo) |

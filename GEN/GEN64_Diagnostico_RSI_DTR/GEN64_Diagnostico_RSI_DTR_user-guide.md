@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN64 Diagnostic] RSI` |
 | Nombre corto | `GEN64 RSI` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
 
@@ -15,7 +15,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 
 1. Abre el gráfico del activo, en el marco con el que operes.
 2. En Indicadores, busca el título o el nombre corto y añádelo.
-3. Se dibuja en un panel propio debajo del precio, con el aspecto del script de Trullás: el RSI (verde, 14 velas) y su nivel clave (40, gris discontinuo). Todo lo demás (niveles de 70 y 30, media de suavizado, bandas, rellenos y divergencias) viene apagado y se activa en los ajustes.
+3. Se dibuja en un panel propio debajo del precio, con el aspecto del script de Trullás: el RSI (verde, 14 velas) y su nivel clave (40, gris punteado). Todo lo demás (niveles de 70 y 30, media de suavizado, bandas, rellenos y divergencias) viene apagado y se activa en los ajustes.
 
 ## Ajustes
 
@@ -33,7 +33,7 @@ Seis grupos: «RSI», «Niveles», «Suavizado», «Divergencias», «Aspecto» 
 
 | Ajuste | Por defecto | Qué hace | Cuándo tocarlo |
 |---|---|---|---|
-| Dibujar sobrecompra y sobreventa | No | Muestra las líneas punteadas de los dos niveles | Actívalo para ver las zonas. Aunque estén ocultas, los niveles fijan los degradados y el filtro de divergencias |
+| Dibujar sobrecompra y sobreventa | No | Muestra las líneas discontinuas de los dos niveles | Actívalo para ver las zonas. Aunque estén ocultas, los niveles fijan los degradados y el filtro de divergencias |
 | Nivel de sobrecompra | 70 | Valor de la línea de arriba | Con 14 velas Cava usa 70. En tendencia alcista clara algunos usan 80 para arriba y 40 para abajo |
 | Nivel de sobreventa | 30 | Valor de la línea de abajo | Debe quedar por debajo del de sobrecompra |
 | Dibujar línea media (50) | No | Línea en el 50 | Para el RSI mensual: por encima del 50, tendencia alcista; por debajo, bajista (Cava) |
@@ -68,7 +68,7 @@ Seis grupos: «RSI», «Niveles», «Suavizado», «Divergencias», «Aspecto» 
 | Color zonas extremas | Naranja | Naranja = aviso sin dirección: una zona extrema no es compra ni venta |
 | Color divergencia alcista / bajista | Verde / rojo suaves | Color y opacidad de los círculos. Sube la opacidad en el selector si quieres verlos más marcados |
 
-El grupo «Info» trae un resumen de solo lectura. El color y el estilo de las líneas de nivel (gris, discontinua la clave y punteadas las demás) van fijos: no son un ajuste.
+El grupo «Info» trae un resumen de solo lectura. El color y el estilo de las líneas de nivel (gris; punteada la clave, discontinuas la sobrecompra y la sobreventa, continua la media) van fijos: no son un ajuste.
 
 ## Equivalencia en tiempo
 
@@ -86,9 +86,10 @@ Son velas, no días. Con 5 sesiones por semana:
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | RSI | Línea verde, grosor 2 | El RSI, de 0 a 100 |
-| Nivel clave RSI | Línea gris discontinua | El valor del ajuste (40 por defecto) |
-| Sobrecompra, sobreventa y 50 | Líneas grises punteadas | Referencias fijas; no dan señal |
-| Media del RSI | Línea azul | La media elegida (solo si eliges una) |
+| Nivel clave RSI | Línea gris punteada | El valor del ajuste (40 por defecto) |
+| Sobrecompra y sobreventa | Líneas grises discontinuas | Referencias fijas; no dan señal |
+| Línea media (50) | Línea gris continua | Referencia fija; no da señal |
+| Media del RSI | Línea azul discontinua | La media elegida (solo si eliges una) |
 | Bandas de Bollinger del RSI | Líneas y banda azules | Solo con «SMA + Bandas de Bollinger» |
 | ● verde, sobre el RSI | Círculo suave | Divergencia alcista: aviso, no orden de compra |
 | ● rojo, sobre el RSI | Círculo suave | Divergencia bajista: aviso, no orden de venta |
@@ -128,3 +129,4 @@ El RSI integrado ya trae el suavizado, las bandas de Bollinger y las divergencia
 | 0.1.0.1 | 2026-12-13 | Alineada con el script 0.1.0.1: solo cambia la versión de la tabla inicial; los ajustes y el dibujo no cambian |
 | 0.1.0.2 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); solo cambia la versión de la tabla inicial |
 | 0.2.0.0 | 2026-12-17 | Reescrita para el script 0.2.0.0: añade los grupos «Niveles», «Suavizado» y «Divergencias», los rellenos, las dos alertas y la fuente del RSI; todo lo nuevo apagado por defecto (aspecto igual al de la 0.1.x) |
+| 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: el estilo de las líneas de nivel pasa a la norma de trazo (clave punteada, sobrecompra y sobreventa discontinuas, media continua); la media del RSI pasa a discontinua |

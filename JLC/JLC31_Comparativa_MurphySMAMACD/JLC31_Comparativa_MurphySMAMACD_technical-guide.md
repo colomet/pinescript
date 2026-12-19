@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (criterio de Murphy recogido por Cava en *Sistemas de especulación en bolsa*, apartado IX.2; en adelante SEB. El MACD se cita de *El arte de especular*; en adelante EA). Publicación: posible, revisar antes de publicar (N87 y N106): usa un indicador integrado y lo propio es la regla de Cava |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -41,7 +41,7 @@ Dibuja las medias simples de 10 y 40 semanas del símbolo del gráfico y su MACD
 | Fondo verde | Cierre por encima de las dos medias | Zona que el script marca como recomendada: la fuerza relativa va a favor en las dos escalas `[Elaboración]` |
 | Fondo gris | Cierre por encima de la media de 40 semanas y no de la de 10 | La tendencia larga se conserva y la corta se ha enfriado `[Elaboración]` |
 | Sin fondo | Cierre por debajo de la media de 40 semanas | Fuera del criterio |
-| MACD (verde) y Señal (roja) | MACD semanal y su línea de señal, en el panel propio | Sus cruces, filtrados por las medias, dan los triángulos |
+| MACD (cian) y Señal (magenta, discontinua) | MACD semanal y su línea de señal, en el panel propio | Sus cruces, filtrados por las medias, dan los triángulos |
 | Cero (gris) | Nivel de equilibrio del MACD | Referencia: el script no lo usa en ninguna condición |
 | Triángulo verde, abajo | El MACD cruza al alza su señal con la media corta sobre la larga | Cruce a favor de la dirección de las medias `[Propuesta]` |
 | Triángulo rojo, arriba | El MACD cruza a la baja su señal con la media corta bajo la larga | Cruce a favor de la dirección de las medias `[Propuesta]` |
@@ -97,3 +97,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.2.0.0. Citas contrastadas con SEB (pp. 188 y 198) y EA (pp. 101-106) |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.4.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.5.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: MACD en cian y señal en magenta discontinua: verde y rojo quedan para las señales y las dos líneas se distinguen con daltonismo y en blanco y negro |

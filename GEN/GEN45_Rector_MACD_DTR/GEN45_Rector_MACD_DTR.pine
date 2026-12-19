@@ -6,12 +6,12 @@
 indicator("[GEN45 Trend] MACD", shorttitle = "GEN45 MACD", overlay = false, precision = 4)
 
 // ————— About
-// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 17/12/2026
+// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: MACD de la fuente elegida en un panel propio, con línea, señal, histograma de cuatro colores y la línea
 //   cero. Periodos, fuente y tipo de media (EMA o SMA) ajustables, con 12-26-9 sobre el cierre y EMA por defecto. Tres
 //   añadidos opcionales y apagados por defecto: marcas de cruce de las dos líneas, marcas de cruce del cero y avisos
 //   de divergencia entre el precio y el MACD. Parte del MACD de David Trullás («RSI y MACD Completo»).
-// Cómo se lee: línea azul = MACD (media rápida menos media lenta); línea naranja = señal (media del MACD); columnas =
+// Cómo se lee: línea azul = MACD (media rápida menos media lenta); línea naranja discontinua = señal; columnas =
 //   histograma (MACD menos señal): verde oscuro = positivo y creciendo, verde claro = positivo y cayendo, rosa =
 //   negativo y subiendo, rojo = negativo y cayendo; línea gris = cero. Opcionales, apagados por defecto: ▲ verde
 //   abajo = el MACD cruza al alza la señal; ▼ rojo arriba = la cruza a la baja; círculo verde o rojo sobre la línea
@@ -232,7 +232,7 @@ if not na(pivotHighMacd)
 // Cada plot aparece en Settings > Style.
 plot(histLine, "Histograma MACD", color = histColor, style = plot.style_columns)
 plot(macdLine, "Línea MACD", color = macdColorInput, linewidth = 2)
-plot(signalLine, "Línea de señal", color = signalColorInput, linewidth = 1)
+plot(signalLine, "Línea de señal", color = signalColorInput, linewidth = 1, linestyle = plot.linestyle_dashed)
 hline(0, "Línea cero", color = zeroColorInput, linestyle = hline.style_solid)
 
 // Cruces de las dos líneas: ▲ abajo y ▼ arriba, según el lenguaje visual común.

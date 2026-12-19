@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC12 Sentiment] Put/Call ratio + Bollinger bands` |
 | Nombre corto | `JLC12 PutCall` |
 | Tipo de cálculo | Volatilidad |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.6.0.0 (ver control de cambios) |
 
 ---
 
@@ -43,8 +43,8 @@ La fuente mide en diario. En semanal el script calcula lo mismo con velas semana
 
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
-| Put/Call | Línea verde, grosor 2 | Cierre del ratio |
-| Suavizado `[Aportado]` | Línea verde clara, grosor 1 | Media simple del ratio |
+| Put/Call | Línea azul, grosor 2 | Cierre del ratio |
+| Suavizado `[Aportado]` | Línea azul clara discontinua, grosor 1 | Media simple del ratio |
 | Bollinger superior e inferior | Líneas grises con relleno gris claro | Bandas de 20 sesiones y desviación 2 |
 | Bollinger base | Línea gris tenue | Media simple de 20 sesiones |
 | Suelo (1,13) y techo (0,52) | Líneas grises discontinuas | Niveles de giro del ratio global que da la fuente |
@@ -85,3 +85,4 @@ Diario, que es el marco de la fuente. En otros marcos el script pide el ratio en
 | 0.5.0.0 | 2026-12-07 | Alineada con el código 0.4.0.0: la media de las bandas es simple |
 | 0.6.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: regreso tras el miedo y tras la complacencia (triángulos, con alertas); avisos en círculo; color por lectura (verde = posible compra, rojo = posible venta); cuatro colores editables con opacidad |
 | 0.6.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.4.0.0 y la guía describe el código 0.5.0.0 |
+| 0.7.0.0 | 2026-12-19 | Alineada con el script 0.6.0.0: la línea del Put/Call pasa de verde a azul (el verde y el rojo quedan para las señales) y el suavizado a discontinua |

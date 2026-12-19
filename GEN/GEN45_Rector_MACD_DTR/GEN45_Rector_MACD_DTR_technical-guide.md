@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Parte MACD del script «RSI y MACD Completo» de David Trullás; MACD 12-26-9 y colores por defecto son `[Aportado]` de Trullás, y coinciden con los habituales de Cava. Código propio, escrito desde cero. Las citas de Cava son de *El arte de especular* (EA) |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
 
@@ -37,7 +37,7 @@ El MACD de la fuente elegida (cierre por defecto) en un panel propio, con línea
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | Línea azul | Media rápida menos lenta | Sobre cero, la rápida está sobre la lenta (EA IV.2.1, p. 102) |
-| Línea naranja | Media de la línea MACD | Su cruce con la azul es el cruce clásico (EA IV.2.2, p. 103) |
+| Línea naranja discontinua | Media de la línea MACD | Su cruce con la azul es el cruce clásico (EA IV.2.2, p. 103) |
 | Columnas | MACD menos señal, en cuatro colores | Verde oscuro: positivo y creciendo; verde claro: positivo y cayendo; rosa: negativo y subiendo; rojo: negativo y cayendo. Que se acorte la columna avisa de pérdida de ímpetu antes del cruce `[Elaboración]` |
 | Línea gris | El cero | Equilibrio |
 | ▲ verde abajo / ▼ rojo arriba (opcional) | Cruce al alza / a la baja | Señal de compra / venta según Cava, dentro de la tendencia dominante |
@@ -91,3 +91,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación. Contrastada con el libro solo la cita EA IV.1, p. 101 |
 | 0.2.0.0 | 2026-12-17 | Reescrita para la ampliación: cruces, cero, divergencias, alertas y ajustes. Citas EA IV.1, IV.2.1, IV.2.2, IV.2.2.1, IV.2.2.2, IV.2.3 y IV.4.1 (pp. 101-109 y 132-134) contrastadas con el libro |
+| 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: la línea de señal pasa a discontinua (serie derivada del MACD) |

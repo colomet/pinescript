@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Indicador integrado «Moving Average Exponential» de TradingView, con la longitud por defecto cambiada a 50. No es autoría propia ni de Cava. El periodo 50 es `[Aportado]`, de Alex Ruiz. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.1.2.1, estable (archivo `GEN43_Rector_EMA50.pine`) |
+| Script | Versión 0.2.0.0, estable (archivo `GEN43_Rector_EMA50.pine`) |
 | Probada en TradingView | Sí (Antonio, 22/11/2026) |
 | Validada en conector | No (límite de cuota diaria) |
 
@@ -36,7 +36,7 @@ La media móvil exponencial (EMA) de 50 velas del precio, dibujada sobre el prec
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | Línea azul «EMA» | La EMA de 50 velas del precio elegido (el cierre de serie) | Referencia de soporte o resistencia dinámica de fondo, más lenta que una EMA de 20 y más rápida que una SMA de 200 `[Elaboración]` |
-| Línea amarilla «Media sobre la EMA» (opcional) | Una media del tipo elegido, calculada sobre la propia EMA | Suaviza la lectura de la EMA. No se desplaza con el Desplazamiento |
+| Línea amarilla discontinua «Media sobre la EMA» (opcional) | Una media del tipo elegido, calculada sobre la propia EMA | Suaviza la lectura de la EMA. No se desplaza con el Desplazamiento |
 | Líneas verdes «Banda superior» y «Banda inferior» y relleno «Relleno de bandas» (opcionales) | La media de suavizado, que es una SMA, más y menos la desviación típica de la EMA por el multiplicador. Solo con «SMA + Bandas de Bollinger» | Se separan cuando la EMA ha variado mucho en las últimas velas del suavizado. No miden la dispersión del precio |
 
 ## Cómo funciona, paso a paso
@@ -87,3 +87,4 @@ La media base es `ta.ema`: cada vela nueva pesa 2/(N+1). El suavizado opcional a
 | 0.4.0.0 | 2026-11-22 | Script declarado estable y probado en TradingView por Antonio; campos «Probada» y «Validada en conector»; pasa a la carpeta del repo en Drive |
 | 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Script 0.1.2.0. |
 | 0.5.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.6.0.0 | 2026-12-19 | Alineada con el script 0.2.0.0: la media sobre la EMA pasa a discontinua (serie derivada de la EMA) |

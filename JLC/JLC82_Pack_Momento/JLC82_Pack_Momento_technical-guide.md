@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (estocástico, ADX con los DI y CCI según Cava, capítulos I, III, V, VII y VIII de *El arte de especular*; en adelante EA). El reescalado visual del CCI está rotulado `[Aportado]` en el código. Publicación: posible, revisar antes de publicar (N87 y N106): usa un indicador integrado y lo propio es la regla de Cava |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -82,8 +82,8 @@ Según su cabecera, aplica sin reinterpretarlas las reglas de `JLC62 Stochastic`
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | Línea azul gruesa (%K) | Posición del cierre en el rango de 14 barras | Sobre 80, sobrecompra; bajo 20, sobreventa (EA V.1.2, p. 143) |
-| Línea naranja fina (%D) | Versión allanada de %K, por razón de sumas de 3 barras | Es la más significativa según la fuente (EA V.1.1, p. 142) |
-| Línea verde gruesa (ADX) | Fuerza de la tendencia | Sobre 30, tendencia fortalecida; bajo 20, leve o lateral (EA VIII.6.5, p. 215; VIII.6.1, p. 208) |
+| Línea naranja fina discontinua (%D) | Versión allanada de %K, por razón de sumas de 3 barras | Es la más significativa según la fuente (EA V.1.1, p. 142) |
+| Línea cian gruesa (ADX) | Fuerza de la tendencia | Sobre 30, tendencia fortalecida; bajo 20, leve o lateral (EA VIII.6.5, p. 215; VIII.6.1, p. 208) |
 | Líneas azul y roja semitransparentes (+DI y -DI) | Fuerza de los movimientos al alza y a la baja | La que queda por encima indica qué fuerzas controlan el precio (EA VIII.6.3, p. 212) |
 | Triángulo verde hacia arriba, abajo del panel | Mejor señal de compra del ADX | Posible inicio de una tendencia alcista (EA VIII.6.2, pp. 209-210) |
 | Triángulo rojo hacia abajo, arriba del panel | Mejor señal de venta del ADX | Posible inicio de una tendencia bajista (EA VIII.6.3, p. 212). La marca se rotula «VIII.6.2», pero la venta está en el apartado VIII.6.3 |
@@ -168,3 +168,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.2.0. Citas contrastadas con EA (pp. 37, 80, 141-158, 185-194, 203-220) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.4.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: %D pasa a discontinua (como la dibuja Cava) y el ADX de verde a cian |

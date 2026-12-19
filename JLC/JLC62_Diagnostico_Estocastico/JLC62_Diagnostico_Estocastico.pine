@@ -6,10 +6,10 @@
 indicator("[JLC62 Diagnostic] Stochastic: 14 {80/60/40/20}", shorttitle="JLC62 Stochastic", overlay=false)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: estocástico de Lane con las dos líneas (%K rápida sin suavizar y %D) y los cuatro niveles de Cava: 80 y 20
 //   de sobrecompra y sobreventa, 60 y 40 de filtro de tendencia. Solo traza; no emite señales ni alertas.
-// Cómo se lee: %K (azul) es la línea rápida; %D (naranja) es su versión allanada. Sobre 80 = sobrecompra, bajo 20 =
+// Cómo se lee: %K (azul) es la rápida; %D (naranja discontinua), su versión allanada. Sobre 80 = sobrecompra, bajo 20 =
 //   sobreventa; en tendencia fuerte puede quedarse ahí mucho tiempo sin anunciar un giro, así que conviene mirar el
 //   ADX. Sobre 60 en semanal apoya tendencia alcista y bajo 40, bajista, leyendo siempre %K (la línea rápida).
 // Datos y marco: símbolo y marco del gráfico. Los niveles 60/40 son filtro de tendencia solo en semanal; en diario
@@ -63,11 +63,11 @@ dLine := denSum > 0 ? 100 * numSum / denSum : nz(dLine[1], 50.0)
 // ————— Visuals
 // Las dos líneas, los cuatro niveles y la banda entre 80 y 20.
 plot(rawK, "%K", color = color.new(#2962FF, 0), linewidth = 2)
-plot(dLine, "%D", color = color.new(#FF6D00, 0), linewidth = 1)
+plot(dLine, "%D", color = color.new(#FF6D00, 0), linewidth = 1, linestyle = plot.linestyle_dashed)
 
-h80 = hline(STOCH_OVERBOUGHT_LEVEL, "Sobrecompra (80)", color = color.gray, linestyle = hline.style_solid)
-h60 = hline(STOCH_TREND_UP_LEVEL, "Tendencia alcista (60)", color = color.gray, linestyle = hline.style_dashed)
-h40 = hline(STOCH_TREND_DOWN_LEVEL, "Tendencia bajista (40)", color = color.gray, linestyle = hline.style_dashed)
-h20 = hline(STOCH_OVERSOLD_LEVEL, "Sobreventa (20)", color = color.gray, linestyle = hline.style_solid)
+h80 = hline(STOCH_OVERBOUGHT_LEVEL, "Sobrecompra (80)", color = color.gray, linestyle = hline.style_dashed)
+h60 = hline(STOCH_TREND_UP_LEVEL, "Tendencia alcista (60)", color = color.gray, linestyle = hline.style_dotted)
+h40 = hline(STOCH_TREND_DOWN_LEVEL, "Tendencia bajista (40)", color = color.gray, linestyle = hline.style_dotted)
+h20 = hline(STOCH_OVERSOLD_LEVEL, "Sobreventa (20)", color = color.gray, linestyle = hline.style_dashed)
 
 fill(h80, h20, color = color.new(color.gray, 92))

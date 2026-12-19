@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (estocástico de Lane según Cava, capítulo V de *El arte de especular*; en adelante EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.4.0.0 (ver control de cambios) |
 
 ---
 
@@ -41,10 +41,10 @@ Dibuja en un panel el estocástico tal como lo describe Cava: la línea %K sin s
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | %K (azul, grosor 2) | Línea rápida, sin suavizar | La más sensible: reacciona a cada barra |
-| %D (naranja, grosor 1) | Línea lenta: razón de sumas de 3 periodos | La que la fuente considera más significativa (EA V.1.1, p. 142) |
-| Nivel 80 (continua) | Sobrecompra | Cerca o por encima, el cierre está en la parte alta del rango |
-| Nivel 20 (continua) | Sobreventa | Cerca o por debajo, el cierre está en la parte baja del rango |
-| Niveles 60 y 40 (discontinuas) | Filtro de tendencia con %K semanal | Sobre 60 apoya tendencia alcista; bajo 40, bajista |
+| %D (naranja discontinua, grosor 1) | Línea lenta: razón de sumas de 3 periodos | La que la fuente considera más significativa (EA V.1.1, p. 142) |
+| Nivel 80 (discontinua) | Sobrecompra | Cerca o por encima, el cierre está en la parte alta del rango |
+| Nivel 20 (discontinua) | Sobreventa | Cerca o por debajo, el cierre está en la parte baja del rango |
+| Niveles 60 y 40 (punteadas) | Filtro de tendencia con %K semanal | Sobre 60 apoya tendencia alcista; bajo 40, bajista |
 | Banda gris tenue, de 20 a 80 | Relleno | Zona entre sobreventa y sobrecompra |
 
 ## Cómo funciona, paso a paso
@@ -101,3 +101,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.1.0. Citas contrastadas con EA (pp. 37, 141-159) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
+| 0.4.0.0 | 2026-12-19 | Alineada con el código 0.4.0.0: niveles 80 y 20 discontinuos, 60 y 40 punteados (norma de trazo); %D pasa a discontinua, como la dibuja Cava |

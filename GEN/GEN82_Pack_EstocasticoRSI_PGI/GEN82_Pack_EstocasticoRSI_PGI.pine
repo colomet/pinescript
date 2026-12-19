@@ -6,12 +6,12 @@
 indicator("[GEN82 Pack] Stochastic and RSI", shorttitle = "GEN82 Stoch+RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.1.1.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: pack de dos indicadores en un solo panel: estocástico con %K suavizado y %D (categoría Diagnostic) y
 // RSI (categoría Diagnostic). Van juntos por decisión de uso: ver ciclo e impulso a la vez, con sus niveles,
 // sin ocupar dos paneles.
-// Cómo se lee: línea azul = %K; línea naranja = %D; línea morada = RSI. Líneas horizontales: 80 y 20
-// (estocástico, discontinuas), 70 y 30 (RSI, punteadas) y 50 (centro, continua). Colores por defecto, ajustables.
+// Cómo se lee: línea azul = %K; línea naranja discontinua = %D; línea cian = RSI. Líneas horizontales: 80 y 20
+// (estocástico, discontinuas), 70 y 30 (RSI, discontinuas) y 50 (centro, continua). Colores por defecto, ajustables.
 // No hay señales ni alertas: los niveles solo se dibujan.
 // Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos.
 // Fuente: Pablo Gil, script «Estocástico + RSI Unificados». Estocástico 18-9-5 y RSI 14 sobre cierre: parámetros
@@ -37,7 +37,7 @@ const float RSI_LOW = 30.0 // Nivel bajo del RSI
 const float MID_LEVEL = 50.0 // Centro del panel
 const color COLOR_K = #1E88E5 // Línea %K
 const color COLOR_D = #FF6D00 // Línea %D
-const color COLOR_RSI = #7B1FA2 // Línea del RSI
+const color COLOR_RSI = #0097A7 // Línea del RSI
 const string GRP_STOCH = "Estocástico" // Ajustes del estocástico
 const string GRP_RSI = "RSI" // Ajustes del RSI
 const string GRP_LOOK = "Aspecto" // Ajustes que solo cambian el dibujo
@@ -88,11 +88,11 @@ float rsiValue = ta.rsi(rsiSourceInput, rsiLenInput)
 // Niveles de lectura rápida. Cada plot aparece en Settings > Style. Títulos sin cifras fijas: los parámetros
 // son ajustables.
 hline(STOCH_HIGH, "Estocástico alto", color = color.new(color.red, 50), linestyle = hline.style_dashed)
-hline(RSI_HIGH, "RSI alto", color = color.new(color.purple, 60), linestyle = hline.style_dotted)
+hline(RSI_HIGH, "RSI alto", color = color.new(#0097A7, 60), linestyle = hline.style_dashed)
 hline(MID_LEVEL, "Centro", color = color.new(color.gray, 50), linestyle = hline.style_solid)
-hline(RSI_LOW, "RSI bajo", color = color.new(color.purple, 60), linestyle = hline.style_dotted)
+hline(RSI_LOW, "RSI bajo", color = color.new(#0097A7, 60), linestyle = hline.style_dashed)
 hline(STOCH_LOW, "Estocástico bajo", color = color.new(color.green, 50), linestyle = hline.style_dashed)
 
 plot(stochK, "Estocástico %K", color = kColorInput, linewidth = 1)
-plot(stochD, "Estocástico %D", color = dColorInput, linewidth = 1)
+plot(stochD, "Estocástico %D", color = dColorInput, linewidth = 1, linestyle = plot.linestyle_dashed)
 plot(rsiValue, "RSI", color = rsiColorInput, linewidth = 1)

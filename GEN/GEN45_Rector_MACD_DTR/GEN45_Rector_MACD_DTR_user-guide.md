@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN45 Trend] MACD` |
 | Nombre corto | `GEN45 MACD` |
 | Tipo de cálculo | Tendencia + Oscilador |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
 
@@ -52,7 +52,7 @@ Los periodos son velas, no días: con 12 y 26, en diario unas 2,5 y 5 semanas; e
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | Línea MACD | Línea azul, grosor 2 | Media rápida menos lenta. Valor real |
-| Línea de señal | Línea naranja, grosor 1 | Media del MACD |
+| Línea de señal | Línea naranja discontinua, grosor 1 | Media del MACD |
 | Histograma | Verde oscuro / verde claro / rosa / rojo | Positivo y creciendo / positivo y cayendo / negativo y subiendo / negativo y cayendo |
 | Línea cero | Gris continua | Equilibrio del MACD |
 | ▲ verde (abajo) | Triángulo, opacidad suave | Cruce al alza MACD sobre señal (opcional) |
@@ -85,3 +85,4 @@ Este script sustituye a la parte MACD de GEN81, sin zoom y con los valores reale
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación al partir `[GEN81 Pack] RSI and MACD`: solo MACD, sin zoom, cuatro decimales |
 | 0.2.0.0 | 2026-12-17 | Fuente, periodos y tipo de media ajustables; histograma de cuatro colores; marcas opcionales de cruce y de cero; divergencias opcionales; seis alertas; colores y opacidad ajustables en «Aspecto» |
+| 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: la línea de señal pasa a discontinua (serie derivada del MACD) |

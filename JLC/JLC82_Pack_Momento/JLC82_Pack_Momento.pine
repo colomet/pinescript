@@ -6,7 +6,7 @@
 indicator("[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI", shorttitle="JLC82 Momentum", overlay=false)
 
 // ————— About
-// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: pack de momento en un solo panel y un solo slot: estocástico (%K sin suavizar y %D), ADX con +DI y -DI, y
 //   CCI reescalado. Reúne tal cual las reglas de JLC62, JLC51 y JLC63, que siguen existiendo sin tocar; cada bloque se
 //   puede apagar por separado.
@@ -160,9 +160,9 @@ cciCero = f_cciVisual(CCI_ZERO_LEVEL)
 // ————— Visuals
 // Líneas, niveles y marcas de cada bloque.
 plot(verStochInput ? rawK : na, "%K", color = color.new(#2962FF, 0), linewidth = 2)
-plot(verStochInput ? dLine : na, "%D", color = color.new(#FF6D00, 0), linewidth = 1)
+plot(verStochInput ? dLine : na, "%D", color = color.new(#FF6D00, 0), linewidth = 1, linestyle = plot.linestyle_dashed)
 
-plot(verAdxInput ? adx : na, "ADX", color = color.new(#2E7D32, 0), linewidth = 2)
+plot(verAdxInput ? adx : na, "ADX", color = color.new(#0097A7, 0), linewidth = 2)
 plot(verAdxInput ? diplus : na, "+DI", color = color.new(#1565C0, 40), linewidth = 1)
 plot(verAdxInput ? diminus : na, "-DI", color = color.new(#C62828, 40), linewidth = 1)
 

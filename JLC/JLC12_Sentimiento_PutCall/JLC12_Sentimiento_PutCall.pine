@@ -7,7 +7,7 @@ indicator("[JLC12 Sentiment] Put/Call ratio + Bollinger bands", shorttitle = "JL
  overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.6.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: ratio put/call de la CBOE (Bolsa de Opciones de Chicago): volumen de opciones de venta dividido entre
 //   el de opciones de compra, con bandas de Bollinger de 20 sesiones y desviación 2. Se lee por opinión contraria.
 // Cómo se lee: ratio alto = miedo y suelo probable; ratio bajo = confianza y techo probable.
@@ -102,8 +102,8 @@ bool regresoMiedo = not na(pcc) and not extremoMiedo and extremoMiedo[1]
 bool regresoComplacencia = not na(pcc) and not extremoComplacencia and extremoComplacencia[1]
 
 // ————— Visuals
-plot(pcc, "Put/Call", color = color.new(#2E7D32, 0), linewidth = 2)
-plot(pccSuave, "Suavizado [Aportado]", color = color.new(#2E7D32, 60), linewidth = 1)
+plot(pcc, "Put/Call", color = color.new(#2962FF, 0), linewidth = 2)
+plot(pccSuave, "Suavizado [Aportado]", color = color.new(#2962FF, 60), linewidth = 1, linestyle = plot.linestyle_dashed)
 
 pu = plot(bbUpper, "Bollinger superior", color = color.new(color.gray, 40))
 pl = plot(bbLower, "Bollinger inferior", color = color.new(color.gray, 40))

@@ -9,7 +9,7 @@ indicator("[GEN48 Trend] Price distance to 50-week SMA", shorttitle = "GEN48 Dis
 // Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: mide cuánto se aleja el cierre de la media simple de 50 semanas, en porcentaje sobre la media o en
 //   precio. La media se calcula siempre sobre velas semanales, sea cual sea el marco del gráfico.
-// Cómo se lee: línea en un panel aparte con una línea cero discontinua. Por encima de cero, el cierre está sobre la
+// Cómo se lee: línea en un panel aparte con una línea cero continua. Por encima de cero, el cierre está sobre la
 //   media de 50 semanas; por debajo, bajo ella. Cuanto más lejos del cero, más alejado está el precio.
 // Datos y marco: gráfico actual; la media usa velas semanales del mismo símbolo. Se dibuja en marcos iguales o
 //   menores que el semanal; en uno mayor no aplica y avisa.
@@ -89,7 +89,7 @@ float diffValue = frameOk ? (unitInput == UNIT_PERCENT ? diffPercent : diffPrice
 
 
 // ————— Visuals
-hline(0, "Cero", color = color.gray, linestyle = hline.style_dashed)
+hline(0, "Cero", color = color.gray, linestyle = hline.style_solid)
 plot(diffValue, "Diferencia", color = colorInput, linewidth = widthInput)
 
 // Aviso naranja en la última vela si el marco es mayor que el semanal

@@ -35,6 +35,210 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN75 0.1.1.0 - 2026-12-19 ==
+
+ * ADDITIONS
+ * Añade GEN75 [GEN75 Management] ATR: rango medio verdadero en precio y en porcentaje del cierre, con RMA, SMA, EMA o WMA, longitud 14 por defecto, panel informativo y sin alertas
+ * El True Range es el de Cava (VIII.3, p. 202); el promedio y el porcentaje no son de Cava
+
+= Archivos revisados =
+-----------------------
+GEN75_Gestion_ATR.pine
+GEN75_Gestion_ATR_user-guide.md
+GEN75_Gestion_ATR_technical-guide.md
+
+== JLC31 0.5.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Pasa el MACD de verde a cian y la señal de roja a magenta discontinua (norma de trazo: la serie derivada va discontinua; verde y rojo, solo para lectura direccional)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC31_Comparativa_MurphySMAMACD.pine
+JLC31_Comparativa_MurphySMAMACD_user-guide.md
+JLC31_Comparativa_MurphySMAMACD_technical-guide.md
+
+== GEN45 0.3.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Dibuja la línea de señal discontinua (norma de trazo: la serie derivada va discontinua); el color no cambia
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN45_Rector_MACD_DTR.pine
+GEN45_Rector_MACD_DTR_user-guide.md
+GEN45_Rector_MACD_DTR_technical-guide.md
+
+== GEN43 0.2.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Dibuja la media sobre la EMA discontinua (norma de trazo: la serie derivada va discontinua); el color no cambia
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_EMA50.pine
+GEN43_Rector_EMA50_user-guide.md
+GEN43_Rector_EMA50_technical-guide.md
+
+== JLC11 0.5.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Dibuja la SMA10 del VIX discontinua (norma de trazo: la serie derivada va discontinua); el color no cambia
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC11_Sentimiento_VIX.pine
+JLC11_Sentimiento_VIX_user-guide.md
+JLC11_Sentimiento_VIX_technical-guide.md
+
+== JLC12 0.6.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Pasa la línea del Put/Call y su suavizado de verde a azul: el verde de la línea se confundía con el de las señales de compra
+ * Dibuja el suavizado discontinuo (norma de trazo: la serie derivada va discontinua)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC12_Sentimiento_PutCall.pine
+JLC12_Sentimiento_PutCall_user-guide.md
+JLC12_Sentimiento_PutCall_technical-guide.md
+
+== JLC32 0.6.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Dibuja el OBV suavizado discontinuo (norma de trazo: la serie derivada va discontinua); el color no cambia
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC32_Comparativa_OBVLiderazgo.pine
+JLC32_Comparativa_OBVLiderazgo_user-guide.md
+JLC32_Comparativa_OBVLiderazgo_technical-guide.md
+
+== JLC51 0.5.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Pasa la línea del ADX de verde a cian (norma de trazo: el verde y el rojo se reservan a la lectura direccional; ADX y −DI no se distinguían con daltonismo)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC51_Regimen_ADXDI.pine
+JLC51_Regimen_ADXDI_user-guide.md
+JLC51_Regimen_ADXDI_technical-guide.md
+
+== JLC82 0.5.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Dibuja %D discontinua, como en la fuente (EA V.1.1, p. 141), y pasa la línea del ADX de verde a cian (norma de trazo)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC82_Pack_Momento.pine
+JLC82_Pack_Momento_user-guide.md
+JLC82_Pack_Momento_technical-guide.md
+
+== GEN82 0.2.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Pasa los niveles 70 y 30 del RSI de punteados a discontinuos, según la norma de trazo (extremo = discontinuo)
+ * Dibuja %D discontinua y pasa el RSI y sus niveles de morado a cian: %K azul y RSI morado se confundían con daltonismo (norma de trazo)
+
+ * UPDATE
+ * Cálculo, colores, señales y alertas no cambian
+
+= Archivos revisados =
+-----------------------
+GEN82_Pack_EstocasticoRSI_PGI.pine
+GEN82_Pack_EstocasticoRSI_PGI_user-guide.md
+GEN82_Pack_EstocasticoRSI_PGI_technical-guide.md
+
+== GEN64 0.3.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Unifica el estilo de las líneas de nivel con la norma de trazo: nivel clave punteado, sobrecompra y sobreventa discontinuas, línea media continua
+ * Dibuja la media del RSI discontinua (norma de trazo: la serie derivada va discontinua)
+
+ * UPDATE
+ * El aspecto por defecto solo cambia en el nivel clave (de discontinuo a punteado); sobrecompra, sobreventa y media vienen apagadas
+ * Cálculo, colores, divergencias y alertas no cambian
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== JLC62 0.4.0.0 - 2026-12-19 ==
+
+ * ENHANCEMENTS
+ * Unifica el estilo de los niveles con la norma de trazo: 80 y 20 (extremos) discontinuos, 60 y 40 (filtro de tendencia) punteados
+ * Dibuja %D discontinua, como en la fuente (EA V.1.1, p. 141)
+
+ * UPDATE
+ * Cálculo, colores y rellenos no cambian
+
+= Archivos revisados =
+-----------------------
+JLC62_Diagnostico_Estocastico.pine
+JLC62_Diagnostico_Estocastico_user-guide.md
+JLC62_Diagnostico_Estocastico_technical-guide.md
+
+== GEN48 0.1.0.0 - 2026-12-19 ==
+
+ * ADDITIONS
+ * Añade la distancia del cierre a la media simple de 50 semanas, en un panel propio con línea cero, con unidad (porcentaje o precio) y semana (en curso o cerrada) ajustables
+
+= Archivos revisados =
+-----------------------
+GEN48_Rector_DistanciaMedia50Semanas_PGI.pine
+GEN48_Rector_DistanciaMedia50Semanas_PGI_user-guide.md
+GEN48_Rector_DistanciaMedia50Semanas_PGI_technical-guide.md
+
+== GEN47 0.1.0.0 - 2026-12-19 ==
+
+ * ADDITIONS
+ * Añade la media móvil simple de 50 velas sobre el precio
+
+= Archivos revisados =
+-----------------------
+GEN47_Rector_SMA50_PGI.pine
+GEN47_Rector_SMA50_PGI_user-guide.md
+GEN47_Rector_SMA50_PGI_technical-guide.md
+
+== GEN46 0.1.0.0 - 2026-12-19 ==
+
+ * ADDITIONS
+ * Añade la media móvil ponderada de 14 velas sobre el precio
+
+= Archivos revisados =
+-----------------------
+GEN46_Rector_MediaPonderada14_PGI.pine
+GEN46_Rector_MediaPonderada14_PGI_user-guide.md
+GEN46_Rector_MediaPonderada14_PGI_technical-guide.md
+
 == GEN45 0.2.0.0 - 2026-12-17 ==
 
  * ADDITIONS

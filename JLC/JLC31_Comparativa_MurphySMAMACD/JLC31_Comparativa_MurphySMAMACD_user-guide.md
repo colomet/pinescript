@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC31 Comparative] SMA 10w/40w + weekly MACD` |
 | Nombre corto | `JLC31 SMA+MACD` |
 | Tipo de cálculo | Tendencia + Oscilador |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -49,8 +49,8 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 |---|---|---|
 | SMA 10s | Línea azul, sobre el gráfico principal | Media simple del cierre a 10 semanas |
 | SMA 40s | Línea naranja, sobre el gráfico principal | Media simple del cierre a 40 semanas |
-| MACD | Línea verde, grosor 2, en el panel propio | Línea MACD semanal |
-| Señal | Línea roja, grosor 1, en el panel propio | Línea de señal del MACD |
+| MACD | Línea cian, grosor 2, en el panel propio | Línea MACD semanal |
+| Señal | Línea magenta discontinua, grosor 1, en el panel propio | Línea de señal del MACD |
 | Cero | Línea gris continua, en el panel propio | Nivel de equilibrio del MACD |
 | Cruce MACD a favor de tendencia (compra) | Triángulo verde hacia arriba, abajo del panel | El MACD cruza al alza su señal y la media de 10 semanas está por encima de la de 40 |
 | Cruce MACD a favor de tendencia (venta) | Triángulo rojo hacia abajo, arriba del panel | El MACD cruza a la baja su señal y la media de 10 semanas está por debajo de la de 40 |
@@ -90,3 +90,4 @@ Semanal, que es el marco del criterio: medias de 10 y 40 semanas y MACD semanal.
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
 | 0.5.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.6.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: MACD en cian y señal en magenta discontinua: verde y rojo quedan para las señales y las dos líneas se distinguen con daltonismo y en blanco y negro |

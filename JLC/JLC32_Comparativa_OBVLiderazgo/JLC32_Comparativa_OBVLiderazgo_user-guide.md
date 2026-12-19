@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC32 Comparative] OBV leadership` |
 | Nombre corto | `JLC32 OBV` |
 | Tipo de cálculo | — |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.6.0.0 (ver control de cambios) |
 
 ---
 
@@ -42,7 +42,7 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | OBV | Línea marrón, grosor 2 | Volumen acumulado: suma el volumen si el cierre sube y lo resta si baja |
-| OBV suavizado | Línea naranja ámbar, grosor 1 | Media simple del OBV |
+| OBV suavizado | Línea naranja ámbar discontinua, grosor 1 | Media simple del OBV |
 | OBV lidera al alza [Propuesta] | Triángulo verde hacia arriba, abajo del panel | El OBV marca el máximo de la ventana y el precio no |
 | OBV lidera a la baja [Propuesta] | Triángulo rojo hacia abajo, arriba del panel | El OBV marca el mínimo de la ventana y el precio no |
 | Divergencia: precio arriba sin volumen [Propuesta] | Círculo rojo, arriba del panel | El precio marca el máximo de la ventana, el OBV no y está por debajo de donde estaba una ventana antes |
@@ -80,3 +80,4 @@ Diario o semanal, el marco con el que decidas. Cava señala que no suele trabaja
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script, título (sin «(Murphy)») y nombres de alerta con su prefijo exacto |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: el OBV se calcula bien y la línea y las marcas se dibujan; sin cambios de ajustes |
+| 0.5.0.0 | 2026-12-19 | Alineada con el script 0.6.0.0: el OBV suavizado pasa a discontinuo (serie derivada del OBV) |

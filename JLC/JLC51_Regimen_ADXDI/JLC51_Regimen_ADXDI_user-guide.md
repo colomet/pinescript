@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC51 Regime] ADX/DI: 14 {40/30/20}` |
 | Nombre corto | `JLC51 ADX` |
 | Tipo de cálculo | Oscilador + Tendencia |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -42,7 +42,7 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
-| ADX | Línea verde, grosor 2 | Fuerza de la tendencia, no su dirección |
+| ADX | Línea cian, grosor 2 | Fuerza de la tendencia, no su dirección |
 | +DI | Línea azul, grosor 1 | Presión compradora |
 | -DI | Línea roja, grosor 1 | Presión vendedora |
 | Nivel 40 | Línea gris discontinua | Tendencia muy fuerte si el ADX además sube |
@@ -75,3 +75,4 @@ El marco del gráfico, diario, semanal o el que operes. El script no espera al c
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.4.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: la línea del ADX pasa de verde a cian: verde y −DI rojo se confundían con daltonismo y en blanco y negro |

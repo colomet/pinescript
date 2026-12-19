@@ -6,12 +6,13 @@
 indicator("[JLC31 Comparative] SMA 10w/40w + weekly MACD", shorttitle = "JLC31 SMA+MACD", overlay = false)
 
 // ————— About
-// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: medias simples de 10 y 40 semanas y MACD semanal del símbolo del gráfico, pensado para un gráfico de
 //   ratio entre dos símbolos (fuerza relativa), por ejemplo un sector frente a su índice.
 // Cómo se lee: fondo verde = cierre sobre ambas medias; fondo gris = solo sobre la de 40 semanas; sin fondo = bajo
 //   la de 40. Triángulo verde abajo: el MACD cruza al alza su señal con la SMA 10 sobre la 40.
 //   Triángulo rojo arriba: el MACD cruza a la baja su señal con la SMA 10 bajo la 40.
+//   Líneas del panel: MACD cian continua; señal magenta discontinua (deriva del MACD).
 // Datos y marco: usa el símbolo del gráfico (un ratio se escribe A/B); no tiene símbolo propio. Con «Forzar
 //   temporalidad semanal» calcula en semanal sea cual sea el marco del gráfico. Lee la barra cerrada por defecto.
 // Fuente: José Luis Cava, Sistemas de especulación en bolsa, cap. IX.2 «Cómo especula Murphy», pp. 198-199
@@ -118,8 +119,8 @@ bool senalVenta  = ta.crossunder(macdLine, signalLine) and smaShort < smaLong
 plot(smaShort, "SMA 10s", color = color.new(#2962FF, 0), force_overlay = true)
 plot(smaLong, "SMA 40s", color = color.new(#EF6C00, 0), force_overlay = true)
 
-plot(macdLine, "MACD", color = color.new(#2E7D32, 0), linewidth = 2)
-plot(signalLine, "Señal", color = color.new(#C62828, 0), linewidth = 1)
+plot(macdLine, "MACD", color = color.new(#0097A7, 0), linewidth = 2)
+plot(signalLine, "Señal", color = color.new(#D500F9, 0), linewidth = 1, linestyle = plot.linestyle_dashed)
 hline(MACD_ZERO_LEVEL, "Cero", color = color.gray, linestyle = hline.style_solid)
 
 plotshape(senalCompra, title = "Cruce MACD a favor de tendencia (compra)", style = shape.triangleup,

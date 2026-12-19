@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Parte RSI del script «RSI y MACD Completo» de David Trullás: de él vienen el periodo 14 y el nivel clave 40 (`[Aportado]`); el código es propio y ninguna línea coincide con el original `[Verificado: comparación de líneas, 13/12/2026]`. Desde la 0.2.0.0, el suavizado, las bandas de Bollinger y las divergencias siguen la idea del RSI integrado de TradingView (sus parámetros por defecto y sus tipos de media, `[Aportado]`), con código escrito desde cero, sin copiar el de TradingView `[Por confirmar: sin comparación línea a línea]`. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106), y más ahora que el RSI integrado ya trae todo lo que hace este script |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.3.0.0 (ver control de cambios) |
 
 ---
 
@@ -48,9 +48,9 @@ Según la cabecera del script, el RSI de 14 velas y el nivel 40 son de Trullás 
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | Línea verde (RSI) | El RSI, de 0 a 100 (14 velas por defecto) | Sube con las subidas recientes y baja con las caídas |
-| Línea gris discontinua (Nivel clave RSI) | Línea horizontal en el valor del ajuste (40 por defecto) | Referencia fija: cruzarla no da señal en el script |
-| Líneas grises punteadas (opcionales) | Sobrecompra (70), sobreventa (30) y 50, apagadas por defecto | Referencias fijas; en tendencia fuerte el RSI se queda en la zona sin que sea señal de giro |
-| Línea azul (opcional) | Media del RSI (SMA de 14 al activarla) | Muestra la tendencia del RSI con menos ruido; su cruce con el RSI no es una señal de Cava |
+| Línea gris punteada (Nivel clave RSI) | Línea horizontal en el valor del ajuste (40 por defecto) | Referencia fija: cruzarla no da señal en el script |
+| Líneas grises discontinuas (opcionales) y línea media continua | Sobrecompra (70), sobreventa (30) y línea media (50), apagadas por defecto | Referencias fijas; en tendencia fuerte el RSI se queda en la zona sin que sea señal de giro |
+| Línea azul discontinua (opcional) | Media del RSI (SMA de 14 al activarla) | Muestra la tendencia del RSI con menos ruido; su cruce con el RSI no es una señal de Cava |
 | Banda azul | Bandas de Bollinger del RSI (solo con «SMA + Bandas de Bollinger») | Cuánto se separa el RSI de su media en desviaciones típicas |
 | ● verde sobre el RSI | Divergencia alcista | El precio hizo un mínimo más bajo y el RSI uno más alto; aviso, no orden |
 | ● rojo sobre el RSI | Divergencia bajista | El precio hizo un máximo más alto y el RSI uno más bajo; aviso, no orden |
@@ -120,3 +120,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.3 | 2026-12-13 | Alineada con el script 0.1.0.2: la cabecera unifica la procedencia (parámetros de Trullás, código propio); ajusta la fila Procedencia |
 | 0.1.0.4 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
 | 0.2.0.0 | 2026-12-17 | Reescrita para el script 0.2.0.0 (todo lo nuevo apagado por defecto): suavizado, bandas, niveles, divergencias y alertas; porqués, recomendaciones y límites de la detección; contraste con el libro de EA III.2 (pp. 90-92) y VI.4 (pp. 166-167) para las divergencias |
+| 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: líneas de nivel según la norma de trazo (clave punteada, sobrecompra y sobreventa discontinuas, media continua); la media del RSI pasa a discontinua |

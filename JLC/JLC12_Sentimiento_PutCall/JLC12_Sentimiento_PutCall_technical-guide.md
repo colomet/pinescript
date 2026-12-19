@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (regla de Cava, *El arte de especular*, apartados II.2.4 y II.2.4.1; en adelante EA) |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.6.0.0 (ver control de cambios) |
 
 ---
 
@@ -105,3 +105,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.5.0.0 | 2026-12-07 | Contrastada de nuevo con EA (pp. 63-65 y 72). Añadido: tipo de media de las bandas (SMA) como `[Propuesta]`, con el aviso de que la media exponencial de Cava es la del Rydex (p. 72). Alineada con el código 0.4.0.0 (solo cabecera y comentario; señales iguales) |
 | 0.6.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: regreso tras el miedo y tras la complacencia (triángulos, con alertas); avisos en círculo; color por lectura (verde = posible compra, rojo = posible venta); cuatro colores editables con opacidad |
 | 0.6.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.4.0.0 y la guía describe el código 0.5.0.0 |
+| 0.7.0.0 | 2026-12-19 | Alineada con el script 0.6.0.0: la línea del Put/Call pasa de verde a azul (el verde y el rojo quedan para las señales) y el suavizado a discontinua |

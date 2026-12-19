@@ -6,15 +6,15 @@
 indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 17/12/2026
+// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
 // Qué es: RSI de 0 a 100 en un panel propio, con tres añadidos opcionales y apagados por defecto:
 //   niveles de sobrecompra y sobreventa (70 y 30) con la línea media (50), una media de suavizado del RSI
 //   (con bandas de Bollinger si se elige) y avisos de divergencia entre el precio y el RSI. Parte del RSI de David Trullás («RSI y MACD Completo»), con su
 //   periodo 14 y su nivel clave 40.
-// Cómo se lee: línea verde = RSI; línea gris discontinua = nivel clave (40). Opcionales, apagados por defecto:
-//   líneas punteadas = 70, 30 y 50; línea azul = media de suavizado del RSI (y banda azul = bandas de Bollinger
-//   del RSI); círculo verde = divergencia alcista y círculo rojo = divergencia bajista, dibujados sobre el RSI
-//   en el pivote
+// Cómo se lee: línea verde = RSI; línea gris punteada = nivel clave (40). Opcionales, apagados por defecto:
+//   líneas discontinuas = 70 y 30, línea continua = 50; línea azul discontinua = media de suavizado del RSI
+//   (y banda azul = bandas de Bollinger del RSI); círculo verde = divergencia alcista y círculo rojo =
+//   divergencia bajista, dibujados sobre el RSI en el pivote
 //   donde empezó la divergencia. El círculo aparece unas velas después (las que pide confirmar el pivote); el aviso de
 //   alerta salta en la vela de confirmación, no en la del pivote. Es un aviso, no una orden: la divergencia es
 //   condición necesaria pero no suficiente para el giro. Avisos y suavizado se activan o se ajustan en los ajustes.
@@ -251,14 +251,14 @@ if not na(pivotHighRsi)
 // ————— Visuals
 // Cada plot aparece en Settings > Style.
 rsiPlot = plot(rsiValue, "RSI", color = rsiColorInput, linewidth = 2)
-hline(rsiLevelInput, "Nivel clave RSI", color = color.gray, linestyle = hline.style_dashed)
+hline(rsiLevelInput, "Nivel clave RSI", color = color.gray, linestyle = hline.style_dotted)
 
 upperLine = hline(upperLevelInput, "Sobrecompra", color = showLevelsInput ? color.gray : color(na),
-     linestyle = hline.style_dotted)
+     linestyle = hline.style_dashed)
 lowerLine = hline(lowerLevelInput, "Sobreventa", color = showLevelsInput ? color.gray : color(na),
-     linestyle = hline.style_dotted)
+     linestyle = hline.style_dashed)
 hline(MID_LEVEL, "Línea media", color = showMidInput ? color.new(color.gray, 50) : color(na),
-     linestyle = hline.style_dotted)
+     linestyle = hline.style_solid)
 fill(upperLine, lowerLine, color = fillBandInput ? color.new(color.gray, 90) : color(na),
      title = "Relleno entre sobrecompra y sobreventa")
 
@@ -274,7 +274,7 @@ fill(rsiPlot, midPlot, lowerLevelInput, 0.0,
      title = "Degradado de sobreventa")
 
 // Media de suavizado y bandas.
-plot(smoothValue, "Media del RSI", color = smoothColorInput)
+plot(smoothValue, "Media del RSI", color = smoothColorInput, linestyle = plot.linestyle_dashed)
 bbUpperPlot = plot(bbUpper, "Banda de Bollinger superior", color = color.new(smoothColorInput, 30))
 bbLowerPlot = plot(bbLower, "Banda de Bollinger inferior", color = color.new(smoothColorInput, 30))
 fill(bbUpperPlot, bbLowerPlot, color = isBB ? color.new(smoothColorInput, 88) : color(na),

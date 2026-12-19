@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC11 Sentiment] VIX vs SMA10 + bands` |
 | Nombre corto | `JLC11 VIX` |
 | Tipo de cálculo | — |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -45,7 +45,7 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | VIX | Línea casi negra, grosor 2 | Cierre del VIX |
-| SMA10 VIX | Línea gris oscura | Media simple de 10 sesiones |
+| SMA10 VIX | Línea gris oscura discontinua | Media simple de 10 sesiones |
 | +12 % | Línea verde | Banda de señal de compra |
 | +5 % | Línea verde tenue | Banda de sesgo alcista a 5 sesiones |
 | −5 % | Línea roja | Banda de sesgo bajista a 5 sesiones |
@@ -81,3 +81,4 @@ Diario, que es el marco de la fuente. En semanal o mensual hay cálculo, pero no
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
 | 0.4.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.5.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: la SMA10 del VIX pasa a discontinua (serie derivada del VIX) |

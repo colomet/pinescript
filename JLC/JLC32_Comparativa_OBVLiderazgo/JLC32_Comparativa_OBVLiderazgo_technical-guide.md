@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (criterio de Murphy recogido por Cava en *Sistemas de especulación en bolsa*, apartado IX.2; en adelante SEB. El OBV se cita de *El arte de especular*, apartado IX.1.5; en adelante EA) |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.6.0.0 (ver control de cambios) |
 
 ---
 
@@ -39,7 +39,7 @@ Dibuja el On Balance Volume (OBV) del símbolo del gráfico y su media simple, y
 | Elemento | Qué es | Cómo leerlo |
 |---|---|---|
 | OBV (marrón) | Volumen acumulado según el cierre | Importa su dirección frente a la del precio, no su valor |
-| OBV suavizado (naranja ámbar) | Media simple del OBV | Ayuda a ver la tendencia del OBV `[Propuesta]` |
+| OBV suavizado (naranja ámbar, discontinua) | Media simple del OBV | Ayuda a ver la tendencia del OBV `[Propuesta]` |
 | Triángulo verde, abajo | El OBV marca el máximo de la ventana y el precio no | Liderazgo alcista `[Propuesta]` |
 | Triángulo rojo, arriba | El OBV marca el mínimo de la ventana y el precio no | Liderazgo bajista `[Propuesta]` |
 | Círculo rojo, arriba | Precio en máximo de la ventana, OBV no y por debajo de hace una ventana | Divergencia: la subida no tiene respaldo de volumen `[Propuesta]` |
@@ -96,3 +96,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Murphy)») |
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: el OBV se acumula con `ta.cum` (en la 0.4.0.0 quedaba vacío desde la primera barra); sin cambios de criterio ni de fuente |
+| 0.6.0.0 | 2026-12-19 | Alineada con el script 0.6.0.0: el OBV suavizado pasa a discontinuo (serie derivada del OBV) |

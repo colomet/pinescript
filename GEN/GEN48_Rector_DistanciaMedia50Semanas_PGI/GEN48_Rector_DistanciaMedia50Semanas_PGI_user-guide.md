@@ -15,7 +15,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 
 1. Abre el gráfico del activo, en el marco con el que operes.
 2. En Indicadores, busca el título o el nombre corto y añádelo.
-3. Se dibuja en un panel aparte, con una línea cero discontinua.
+3. Se dibuja en un panel aparte, con una línea cero continua.
 
 ## Ajustes
 
@@ -46,7 +46,7 @@ La media son semanas, no velas del gráfico: con 50 semanas hacen falta unos 11 
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | Diferencia | Línea azul, grosor 2 | Cierre menos media de 50 semanas, en % o en precio |
-| Cero | Línea gris discontinua | Cierre igual a la media. Por encima: cierre sobre la media; por debajo: bajo ella |
+| Cero | Línea gris continua | Cierre igual a la media. Por encima: cierre sobre la media; por debajo: bajo ella |
 | Aviso | Etiqueta naranja en la última vela | El marco es mayor que el semanal: el script no aplica |
 
 ## Alertas

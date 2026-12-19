@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI` |
 | Nombre corto | `JLC82 Momentum` |
 | Tipo de cálculo | Oscilador + Tendencia |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.5.0.0 (ver control de cambios) |
 
 ---
 
@@ -28,7 +28,7 @@ Tres grupos en el diálogo del indicador: «Estocástico (EA V)», «ADX / DI (E
 | Mostrar estocástico | Sí | Muestra %K (azul) y %D (naranja) | Apágalo si no lo usas. Las alertas del estocástico siguen activas aunque las líneas estén ocultas |
 | Período %K (n) | 14 | Barras del rango del que se toman el máximo y el mínimo (mínimo 1) | 14 es el habitual de la fuente. Lane recomendó 3 o 5 para el corto plazo |
 | Período %D (suma, no SMA) | 3 | Barras de las dos sumas con las que se calcula %D (mínimo 1). No es la media de %K | La fuente deja experimentar con otros períodos |
-| Mostrar ADX y DI | Sí | Muestra el ADX (verde), el +DI (azul) y el -DI (rojo), y las marcas del ADX | Apágalo si no lo usas. Las alertas del ADX siguen activas |
+| Mostrar ADX y DI | Sí | Muestra el ADX (cian), el +DI (azul) y el -DI (rojo), y las marcas del ADX | Apágalo si no lo usas. Las alertas del ADX siguen activas |
 | Período ADX/DI (n) | 14 | Rige los DI y el ADX a la vez (mínimo 1) | 14 es el de Cava, siguiendo a Wilder. Elder recomienda 13, y en semanal puede convenir 7 |
 | [Propuesta] Caducidad de la condición previa (barras) | 60 | Barras que puede esperar la condición previa de la mejor señal del ADX antes de descartarse (mínimo 1) | `[Propuesta]`: la fuente dice «cierto tiempo» sin cifra. Con menos barras la señal es más exigente |
 | Desarmar si el ADX supera 30 sin disparar | Sí | Si el ADX pasa de 30 sin que haya disparado la señal, la condición previa se descarta | Apágalo para que la condición previa dure hasta que caduque o dispare |
@@ -57,8 +57,8 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | %K | Línea azul, grosor 2 | Posición del cierre dentro del rango de 14 barras: la línea rápida del estocástico |
-| %D | Línea naranja, grosor 1 | La línea lenta: razón de sumas de 3 barras, no media de %K |
-| ADX | Línea verde, grosor 2 | Fuerza de la tendencia, no su sentido |
+| %D | Línea naranja discontinua, grosor 1 | La línea lenta: razón de sumas de 3 barras, no media de %K |
+| ADX | Línea cian, grosor 2 | Fuerza de la tendencia, no su sentido |
 | +DI | Línea azul semitransparente, grosor 1 | Fuerza de los movimientos al alza |
 | -DI | Línea roja semitransparente, grosor 1 | Fuerza de los movimientos a la baja |
 | CCI (reescalado) | Línea morada, grosor 2 | El CCI real dibujado como 50 + 50 · CCI / escala |
@@ -111,3 +111,4 @@ El del gráfico. El script no fuerza ningún marco ni pide datos de otros. La fu
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.4.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: %D pasa a discontinua (como la dibuja Cava) y el ADX de verde a cian |
