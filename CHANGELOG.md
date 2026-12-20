@@ -35,6 +35,78 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== JLC42 0.3.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * «Tamaño de texto» queda en Pequeño por defecto (estándar de tablas)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC42_Rector_Tablero.pine
+JLC42_Rector_Tablero_user-guide.md
+JLC42_Rector_Tablero_technical-guide.md
+
+== JLC41 0.3.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Texto de la tabla en Pequeño (estándar de tablas; Diminuto era demasiado pequeño)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC41_Rector_Semaforo.pine
+JLC41_Rector_Semaforo_user-guide.md
+JLC41_Rector_Semaforo_technical-guide.md
+
+== GEN41 1.14.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Texto de la tabla en Pequeño (estándar de tablas; Diminuto era demasiado pequeño)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+GEN41_Rector_CanalRegresionLargoPlazo_ADL_user-guide.md
+GEN41_Rector_CanalRegresionLargoPlazo_ADL_technical-guide.md
+
+== GEN64 0.3.3.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Texto de la tabla en Pequeño (estándar de tablas; Diminuto era demasiado pequeño)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== GEN73 0.2.4.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Texto de la tabla en Pequeño (estándar de tablas; Diminuto era demasiado pequeño)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN73_Gestion_ATR.pine
+GEN73_Gestion_ATR_user-guide.md
+GEN73_Gestion_ATR_technical-guide.md
+
+== GEN76 0.2.4.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Texto de la tabla en Pequeño (estándar de tablas; Diminuto era demasiado pequeño)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN76_Gestion_SupertrendChandelier.pine
+GEN76_Gestion_SupertrendChandelier_user-guide.md
+GEN76_Gestion_SupertrendChandelier_technical-guide.md
+
 == JLC42 0.3.1.0 - 2026-12-20 ==
 
  * UPDATE

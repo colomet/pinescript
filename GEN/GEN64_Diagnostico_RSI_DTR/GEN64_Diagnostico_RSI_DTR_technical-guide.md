@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Parte RSI del script «RSI y MACD Completo» de David Trullás: de él vienen el periodo 14 y el nivel clave 40 (`[Aportado]`); el código es propio y ninguna línea coincide con el original `[Verificado: comparación de líneas, 13/12/2026]`. Desde la 0.2.0.0, el suavizado, las bandas de Bollinger y las divergencias siguen la idea del RSI integrado de TradingView (sus parámetros por defecto y sus tipos de media, `[Aportado]`), con código escrito desde cero, sin copiar el de TradingView `[Por confirmar: sin comparación línea a línea]`. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106), y más ahora que el RSI integrado ya trae todo lo que hace este script |
-| Script | Versión 0.3.2.0 (ver control de cambios) |
+| Script | Versión 0.3.3.0 (ver control de cambios) |
 
 ---
 
@@ -123,3 +123,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: líneas de nivel según la norma de trazo (clave punteada, sobrecompra y sobreventa discontinuas, media continua); la media del RSI pasa a discontinua |
 | 0.4.0.0 | 2026-12-20 | Alineada con el script 0.3.1.0: el degradado de las zonas extremas pasa al naranja de aviso `#EF6C00`; el RSI mantiene su verde (`#4CAF50`, el de `color.green`) escrito en hex |
 | 0.5.0.0 | 2026-12-20 | Alineada con el script 0.3.2.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |
+| 0.6.0.0 | 2026-12-20 | Alineada con el script 0.3.3.0: el texto de la tabla queda en Pequeño (estándar de tablas). |

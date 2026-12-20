@@ -7,7 +7,7 @@ indicator("[GEN73 Management] ATR", shorttitle = "GEN73 ATR", overlay = false, p
 
 // ————— About
 // Datos del script: versión, qué es, cómo se lee, datos y marco, fuente, créditos, marcas y aviso. Sin enlaces ni referencias privadas.
-// Versión: 0.2.3.0 (Explicit Versioning W.X.Y.Z) · 2026-12-20
+// Versión: 0.2.4.0 (Explicit Versioning W.X.Y.Z) · 2026-12-20
 // Qué es: el rango medio verdadero (ATR) del activo, en unidades de precio y en porcentaje del cierre. Sirve para dimensionar
 //   márgenes y stops según la volatilidad actual. Un solo cálculo (True Range suavizado); el porcentaje es el mismo valor
 //   dividido entre el cierre. Opcionalmente dibuja la línea de «k veces el ATR» (el margen de un stop ya calculado),
@@ -66,9 +66,9 @@ string modeInput = input.string(MODE_BOTH, "Mostrar", options = [MODE_BOTH, MODE
 
 bool panelInput = input.bool(true, "Mostrar panel informativo", group = GRP_VIEW,
      tooltip = "Tabla resumen con el modo y los valores de la última vela, arriba a la derecha. Solo dibujo.")
-string tableSizeInput = input.string("Diminuto", "Tamaño de texto", options = ["Diminuto", "Pequeño", "Normal"],
+string tableSizeInput = input.string("Pequeño", "Tamaño de texto", options = ["Diminuto", "Pequeño", "Normal"],
      group = GRP_VIEW,
-     tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Diminuto). Solo dibujo.")
+     tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Pequeño). Solo dibujo.")
 
 string kModeInput = input.string(K_PLUS, "Línea de múltiplo", options = [K_PLUS, K_ONLY, K_OFF], group = GRP_K,
      tooltip = "Dibuja k veces el ATR (el margen de un stop, sin calcularlo a mano), discontinua y del mismo color que su serie. " +

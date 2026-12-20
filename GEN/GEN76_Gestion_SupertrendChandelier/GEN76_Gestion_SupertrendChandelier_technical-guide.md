@@ -6,7 +6,7 @@ Qué es, de dónde sale y cómo se lee. Cómo se ajusta, en la guía operativa.
 |---|---|
 | Código y familia | GEN76 · Gestión («¿cuándo salgo?») |
 | Procedencia | GEN: Cava no trata el Supertrend ni el Chandelier; todo el cálculo es `[Aportado]` |
-| Script | Versión 0.2.3.0 |
+| Script | Versión 0.2.4.0 |
 | Pine | v6 · indicador en panel aparte; niveles, fondo y marcas sobre el precio con `force_overlay` |
 | Tipo de cálculo | Volatilidad, Seguidor de tendencia |
 
@@ -86,5 +86,6 @@ No es una señal de compra ni de venta de Cava. No sabe si tienes posición ni a
 | 0.2.1.0 | 2026-12-20 | Las menciones al ATR pasan de GEN75 a GEN73 (comentarios, tooltip de «ATR · Longitud» y guías). Cálculo, avisos y colores intactos. Describe el script 0.2.1.0 |
 | 0.2.2.0 | 2026-12-20 | Panel de abajo: dos líneas discontinuas con el ATR % ×1,5 y ×3 (los múltiplos del Supertrend); casilla para ocultar la de ×3. Solo dibujo. Describe el script 0.2.2.0 |
 | 0.2.3.0 | 2026-12-20 | Panel con letra Diminuto (estándar de tablas; ajuste «Tamaño de texto») y dos filas nuevas: ATR % ×1,5 y ×3. Solo dibujo. Describe el script 0.2.3.0 |
+| 0.2.4.0 | 2026-12-20 | El tamaño de texto por defecto del panel pasa a Pequeño (Diminuto era demasiado pequeño). Describe el script 0.2.4.0 |
 
 **Dos niveles por línea (0.2.0.0).** Supertrend y Chandelier se dibujan con dos múltiplos del ATR: ×1,5 (por defecto, el que manda: da la corrección, el fondo y los avisos) y ×3 (mismo color con transparencia, solo contexto; ajustable en «Transparencia del segundo nivel»). Colores: Supertrend azul, Chandelier marrón claro, ATR % magenta (el mismo magenta que el ATR % de GEN73).

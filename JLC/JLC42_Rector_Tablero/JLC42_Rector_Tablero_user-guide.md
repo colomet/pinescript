@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC42 Trend] Dashboard: MACD + stochastic + CCI + ADX/DI + EMA, monthly/weekly/daily` |
 | Nombre corto | `JLC42 Dashboard` |
 | Tipo de cálculo | Tendencia + Oscilador |
-| Script | Versión 0.3.1.0 (ver control de cambios) |
+| Script | Versión 0.3.2.0 (ver control de cambios) |
 
 ---
 
@@ -33,7 +33,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | EMA corta | 20 | Periodo de la media exponencial corta con la que se compara el precio (mínimo 1) | Solo si quieres otra media |
 | EMA larga | 55 | Periodo de la media exponencial larga con la que se compara el precio (mínimo 1) | Solo si quieres otra media |
 | Posición | Superior derecha | Esquina de la tabla: Superior derecha, Superior izquierda, Inferior derecha o Inferior izquierda | Cámbiala si tapa el precio u otra tabla |
-| Tamaño de texto | Diminuto | Tamaño del texto de la tabla: Diminuto, Pequeño o Normal | Auméntalo si no se lee; redúcelo si la tabla ocupa demasiado |
+| Tamaño de texto | Pequeño | Tamaño del texto de la tabla: Diminuto, Pequeño o Normal | Auméntalo si no se lee; redúcelo si la tabla ocupa demasiado |
 | Mostrar valores numéricos junto al estado | Sí | Añade el valor del estocástico, del CCI y del ADX junto a su estado | Quítalo si prefieres una tabla más limpia |
 
 Los marcos (mensual, semanal y diario) y los niveles del estocástico (80, 60, 40 y 20) y del ADX (20, 30 y 40) los fija la fuente y no se ajustan.
@@ -98,3 +98,4 @@ Gráfico diario, como indica la cabecera del script. Las columnas MENSUAL y SEMA
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)»); nombres de alerta con su prefijo exacto |
 | 0.3.0.0 | 2026-12-20 | Alineada con el script 0.3.1.0: el valor por defecto de «Tamaño de texto» pasa de Pequeño a Diminuto (estándar de tablas). |
+| 0.4.0.0 | 2026-12-20 | Alineada con el script 0.3.2.0: «Tamaño de texto» vuelve a Pequeño por defecto (estándar de tablas). |

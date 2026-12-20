@@ -6,7 +6,7 @@
 indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.3.2.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
+// Versión: 0.3.3.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: RSI de 0 a 100 en un panel propio, con tres añadidos opcionales y apagados por defecto:
 //   niveles de sobrecompra y sobreventa (70 y 30) con la línea media (50), una media de suavizado del RSI
 //   (con bandas de Bollinger si se elige) y avisos de divergencia entre el precio y el RSI. Parte del RSI de David Trullás («RSI y MACD Completo»), con su
@@ -290,7 +290,7 @@ plotshape(bearDiv ? pivotHighRsi : na, "Divergencia bajista", style = shape.circ
 var table noticeTable = table.new(position.bottom_right, 1, 1)
 if barstate.islast
     table.cell(noticeTable, 0, 0, vwmaNoVolume ? "VWMA sin volumen: se dibuja la SMA" : "",
-         text_color = color.gray, text_size = size.tiny)
+         text_color = color.gray, text_size = size.small)
 
 
 // ————— Alerts

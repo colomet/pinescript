@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN73 Management] ATR` |
 | Nombre corto | `GEN73 ATR` |
-| Script | Versión 0.2.3.0 (ver control de cambios) |
+| Script | Versión 0.2.4.0 (ver control de cambios) |
 | Tipo de cálculo | Volatilidad |
 
 ---
@@ -25,7 +25,7 @@ Cinco grupos: «Modo de visualización», «Línea de múltiplo», «Parámetros
 |---|---|---|---|
 | Mostrar | Ambas | «Ambas»: ATR en precio y ATR en %. «Solo ATR»: solo el de precio. «Solo ATR %»: solo el porcentaje | «Solo ATR» para márgenes y stops en unidades de precio; «Solo ATR %» para comparar activos. Con «Ambas» comparten escala y la de menor valor puede quedar aplastada |
 | Mostrar panel informativo | Sí | Tabla resumen arriba a la derecha con el modo y los valores de la última vela | Quítalo si estorba. Solo dibujo |
-| Tamaño de texto | Diminuto | Tamaño de la letra de la tabla: Diminuto, Pequeño o Normal | Estándar de los Pine: Diminuto. Solo dibujo |
+| Tamaño de texto | Pequeño | Tamaño de la letra de la tabla: Diminuto, Pequeño o Normal | Estándar de los Pine: Pequeño. Solo dibujo |
 | Línea de múltiplo | Además de lo elegido | «Además»: se ven las series de «Mostrar» y su línea k. «En lugar»: se ve solo la línea k de las series elegidas. «No mostrar»: sin línea k | «En lugar» para leer el stop sin la serie base; «No mostrar» para volver a la 0.1.1.0 |
 | Unidad | Múltiplo del ATR | «Múltiplo del ATR»: k × ATR. «Sigma del ATR»: ATR + k × desviación típica del ATR | Ver «Múltiplo o sigma» más abajo |
 | k (veces) | 1,5 | Cuántas veces el ATR (o cuántas sigmas), de 0,1 a 50 | `[Aportado]`: 1,5 por defecto (elección de Antonio); Cava da 2, el doble del rango verdadero, para validar un escape (p. 203) y no da múltiplo para stops. Prueba 1,5 a 3 |
@@ -85,3 +85,4 @@ El del gráfico. Cambiar de marco cambia el ATR: es la volatilidad de las velas 
 | 0.2.1.0 | 2026-12-20 | El script vuelve de GEN75 a GEN73 (el otro GEN73, CanalFiboATR, no existe): solo cambian el número, el título y el nombre corto. Describe el script 0.2.1.0 |
 | 0.2.2.0 | 2026-12-20 | El valor por defecto de k pasa de 2 a 1,5 (pedido de Antonio). Describe el script 0.2.2.0 |
 | 0.2.3.0 | 2026-12-20 | El panel pasa a letra Diminuto (estándar de tablas) con el ajuste «Tamaño de texto». Describe el script 0.2.3.0 |
+| 0.2.4.0 | 2026-12-20 | El tamaño de texto por defecto del panel pasa a Pequeño. Describe el script 0.2.4.0 |

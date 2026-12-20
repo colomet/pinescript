@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué mide y cómo se lee, en la guía técnica.
 | Título en TradingView | `[GEN76 Management] Supertrend and Chandelier pullbacks` |
 | Nombre corto | `GEN76 Pullback` |
 | Tipo de cálculo | Volatilidad, Seguidor de tendencia |
-| Script | Versión 0.2.3.0 (ver control de cambios) |
+| Script | Versión 0.2.4.0 (ver control de cambios) |
 
 ---
 
@@ -30,7 +30,7 @@ Cinco grupos: «ATR», «Supertrend», «Chandelier», «Estilos y colores» e �
 | Chandelier · Múltiplo del ATR | 3,0 | Chandelier = máximo reciente menos este múltiplo del ATR | Menos múltiplo: saltan más correcciones pequeñas; más múltiplo: solo las profundas |
 | Mostrar panel informativo | Sí | Tabla en el panel de abajo con el estado y los valores de la última vela | Quítalo si estorba. Solo dibujo |
 | Mostrar la línea ATR % × múltiplo suave | Sí | Segunda línea discontinua del panel de abajo (ATR % × el múltiplo suave del Supertrend, ×3) | Quítala si solo quieres la de ×1,5. Solo dibujo |
-| Tamaño de texto | Diminuto | Tamaño de la letra de la tabla: Diminuto, Pequeño o Normal | Estándar de los Pine: Diminuto. Solo dibujo |
+| Tamaño de texto | Pequeño | Tamaño de la letra de la tabla: Diminuto, Pequeño o Normal | Estándar de los Pine: Pequeño. Solo dibujo |
 | Fondo en corrección | Sí | Fondo naranja tenue en las velas en corrección | Quítalo si estorba. Solo dibujo |
 | Colores | Azul, marrón claro, magenta | Color del Supertrend, del Chandelier y del ATR % | A gusto: solo cambia el dibujo |
 
@@ -85,5 +85,6 @@ Se calcula con las velas del marco del gráfico. Cambiar de marco cambia los niv
 | 0.2.1.0 | 2026-12-20 | Las menciones al ATR pasan de GEN75 a GEN73 (comentarios, tooltip de «ATR · Longitud» y guías). Cálculo, avisos y colores intactos. Describe el script 0.2.1.0 |
 | 0.2.2.0 | 2026-12-20 | Panel de abajo: dos líneas discontinuas con el ATR % ×1,5 y ×3 (los múltiplos del Supertrend); casilla para ocultar la de ×3. Solo dibujo. Describe el script 0.2.2.0 |
 | 0.2.3.0 | 2026-12-20 | Panel con letra Diminuto (estándar de tablas; ajuste «Tamaño de texto») y dos filas nuevas: ATR % ×1,5 y ×3. Solo dibujo. Describe el script 0.2.3.0 |
+| 0.2.4.0 | 2026-12-20 | El tamaño de texto por defecto del panel pasa a Pequeño (Diminuto era demasiado pequeño). Describe el script 0.2.4.0 |
 
 **Dos niveles por línea (0.2.0.0).** Supertrend y Chandelier se dibujan con dos múltiplos del ATR: ×1,5 (por defecto, el que manda: da la corrección, el fondo y los avisos) y ×3 (mismo color con transparencia, solo contexto; ajustable en «Transparencia del segundo nivel»). Colores: Supertrend azul, Chandelier marrón claro, ATR % magenta (el mismo magenta que el ATR % de GEN73).

@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN64 Diagnostic] RSI` |
 | Nombre corto | `GEN64 RSI` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.3.2.0 (ver control de cambios) |
+| Script | Versión 0.3.3.0 (ver control de cambios) |
 
 ---
 
@@ -132,3 +132,4 @@ El RSI integrado ya trae el suavizado, las bandas de Bollinger y las divergencia
 | 0.3.0.0 | 2026-12-19 | Alineada con el script 0.3.0.0: el estilo de las líneas de nivel pasa a la norma de trazo (clave punteada, sobrecompra y sobreventa discontinuas, media continua); la media del RSI pasa a discontinua |
 | 0.4.0.0 | 2026-12-20 | Alineada con el script 0.3.1.0: el degradado de las zonas extremas pasa al naranja de aviso `#EF6C00`; el RSI mantiene su verde (`#4CAF50`, el de `color.green`) escrito en hex |
 | 0.5.0.0 | 2026-12-20 | Alineada con el script 0.3.2.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |
+| 0.6.0.0 | 2026-12-20 | Alineada con el script 0.3.3.0: el texto de la tabla queda en Pequeño (estándar de tablas). |

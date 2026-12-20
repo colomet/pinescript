@@ -7,7 +7,7 @@ indicator("[GEN76 Management] Supertrend and Chandelier pullbacks", shorttitle =
      precision = 2)
 
 // ————— About
-// Versión: 0.2.3.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
+// Versión: 0.2.4.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: detector de correcciones dentro de una subida, solo para largos. Sobre el precio dibuja el Supertrend (la
 //   línea que sigue la tendencia alcista) y la salida Chandelier (máximo reciente menos un múltiplo del ATR), cada uno
 //   con dos múltiplos: ×1,5 (el que manda y da los avisos) y ×3 (más suave, solo de contexto). Mientras el
@@ -100,9 +100,9 @@ int softInput = input.int(SOFT_TRANSP, "Transparencia del segundo nivel", minval
 bool wideLineInput = input.bool(true, "Mostrar la línea ATR % × múltiplo suave", group = GRP_LOOK,
      tooltip = "Segunda línea discontinua del panel de abajo: ATR % por el múltiplo suave del Supertrend (×3). " +
      "Quítala si solo quieres la de ×1,5. Solo dibujo.")
-string tableSizeInput = input.string(SIZE_TINY, "Tamaño de texto", options = [SIZE_TINY, SIZE_SMALL, SIZE_NORMAL],
+string tableSizeInput = input.string(SIZE_SMALL, "Tamaño de texto", options = [SIZE_TINY, SIZE_SMALL, SIZE_NORMAL],
      group = GRP_LOOK,
-     tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Diminuto). Solo dibujo.")
+     tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Pequeño). Solo dibujo.")
 bool fondoInput = input.bool(true, "Fondo en corrección", group = GRP_LOOK,
      tooltip = "Pinta de naranja tenue el fondo de las velas en corrección. Solo dibujo.")
 color stColorInput = input.color(COLOR_ST, "Supertrend: color", group = GRP_LOOK, inline = LOOK_ST)
@@ -183,7 +183,7 @@ plotshape(corrEnd, "Termina corrección", style = shape.triangleup, location = l
 plotshape(trendBroken, "Supertrend roto", style = shape.xcross, location = location.belowbar,
      color = color.new(COLOR_UP, 60), size = size.tiny, force_overlay = true)
 
-// Panel informativo (texto pequeño, ajustable): se escribe en la última vela y se limpia al desactivarlo
+// Panel informativo (texto Pequeño, ajustable): se escribe en la última vela y se limpia al desactivarlo
 var table infoTable = table.new(position.top_right, 2, 10, border_width = 1, border_color = color.gray)
 
 if barstate.islast

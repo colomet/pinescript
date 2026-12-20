@@ -5,7 +5,7 @@ Qué dice la fuente, qué se ha añadido y cómo se lee. Cómo se ajusta, en la 
 | Campo | Valor |
 |---|---|
 | Código y familia | GEN73 · Gestión («¿cuándo salgo?») |
-| Script | Versión 0.2.3.0 |
+| Script | Versión 0.2.4.0 |
 | Pine | v6 · indicador en panel aparte |
 | Tipo de cálculo | Volatilidad |
 
@@ -68,3 +68,4 @@ JLC71 (calcula su propio ATR para los márgenes de sus reglas) y JLC91 (idem, en
 | 0.2.1.0 | 2026-12-20 | El script vuelve de GEN75 a GEN73 (el otro GEN73, CanalFiboATR, no existe): solo cambian el número, el título y el nombre corto. Describe el script 0.2.1.0 |
 | 0.2.2.0 | 2026-12-20 | El valor por defecto de k pasa de 2 a 1,5 (pedido de Antonio). Describe el script 0.2.2.0 |
 | 0.2.3.0 | 2026-12-20 | El panel pasa a letra Diminuto (estándar de tablas) con el ajuste «Tamaño de texto». Describe el script 0.2.3.0 |
+| 0.2.4.0 | 2026-12-20 | El tamaño de texto por defecto del panel pasa a Pequeño. Describe el script 0.2.4.0 |

@@ -139,7 +139,7 @@ La lógica: el cero es el eje de simetría (lo más firme), el extremo es una zo
 | Degradado | Solo en GEN64 |
 
 ### 6.1 Tablas (cajitas)
-Texto en `size.tiny` («Diminuto») en todas las tablas de todos los scripts. Las tablas de datos llevan el ajuste «Tamaño de texto» (Diminuto, Pequeño, Normal; por defecto Diminuto). Los avisos de una sola celda van en `size.tiny` fijo.
+Texto en `size.small` («Pequeño») en todas las tablas de todos los scripts (Diminuto resultó demasiado pequeño). Las tablas de datos llevan el ajuste «Tamaño de texto» (Diminuto, Pequeño, Normal; por defecto Pequeño). Los avisos de una sola celda van en `size.small` fijo.
 
 ## 7. Excepciones que se mantienen
 
