@@ -62,15 +62,16 @@ Marcas de certeza, como en el resto del repositorio: `[Verificado]` comprobado e
 |---|---|---|---|
 | Verde | `#2E7D32` | Lectura alcista: ▲ de compra, fondos y círculos de aviso alcistas | — |
 | Rojo | `#C62828` | Lectura bajista: ▼ de venta, aspas de stop, fondos y círculos de aviso bajistas | — |
-| Naranja | `#EF6C00`, `#FF6D00` | Aviso sin dirección (●); también color de identidad de una serie | 5,8 / 3,1 (`#EF6C00`) |
+| Naranja | `#EF6C00` (aviso) · `#FF6D00` (identidad, %D) | Aviso sin dirección (●); también color de identidad de una serie | 5,8 / 3,1 (`#EF6C00`) |
 | Cian | `#0097A7` | Identidad: MACD y ADX, RSI de GEN82 | 5,1 / 3,5 |
 | Magenta | `#D500F9` | Identidad: línea de señal del MACD (JLC31) | 4,4 / 4,0 |
 | Azul | `#2962FF` | Identidad: Put/Call y su suavizado (JLC12); SMA de JLC31 | 3,7 / 4,9 |
+| Azul medio y verde azulado | `#1565C0`, `#00838F` | Identidad: EMA 20 (JLC61, JLC81, JLC91) y EMA 55 (JLC81, JLC91) | — |
 | Gris | — | Niveles horizontales, rellenos entre niveles, ◆ de pivote | — |
 
 Descartados como color de identidad: el amarillo `#FFC107` (contraste de 1,6:1 sobre blanco) y el morado `#7B1FA2` (2,2:1 sobre fondo oscuro). Cian y magenta pasan los tres criterios del apartado 3.1; frente al cian, el magenta tiene un ΔE de 44 en deuteranopía.
 
-Las marcas usan los hex de la paleta. En líneas, fondos y tablas puede quedar algún `color.green` o `color.red` de Pine, que son los tonos por defecto de TradingView `[Por confirmar: no se ha revisado script a script]`.
+Las marcas y las líneas usan los hex de la paleta, no los nombres de color de Pine (`color.red` es `#F23645`, `color.green` es `#4CAF50`, `color.blue` es `#2196F3`, `color.orange` es `#FF9800` según la documentación de TradingView). Quedan nombres en GEN41, GEN72 y un fondo de JLC51 `[Verificado en el código, 20/12/2026]`.
 
 ## 4. Marcas (▲ ▼ ✕ ● ◆)
 
@@ -137,6 +138,9 @@ La lógica: el cero es el eje de simetría (lo más firme), el extremo es una zo
 | Relleno entre niveles o bandas | Gris, transparencia 92 a 95 |
 | Degradado | Solo en GEN64 |
 
+### 6.1 Tablas (cajitas)
+Texto en `size.tiny` («Diminuto») en todas las tablas de todos los scripts. Las tablas de datos llevan el ajuste «Tamaño de texto» (Diminuto, Pequeño, Normal; por defecto Diminuto). Los avisos de una sola celda van en `size.tiny` fijo.
+
 ## 7. Excepciones que se mantienen
 
 | Script | Qué es distinto | Por qué |
@@ -149,6 +153,12 @@ La lógica: el cero es el eje de simetría (lo más firme), el extremo es una zo
 | JLC11 | Bandas sin cambio de color | Son niveles, no series |
 | GEN41 | Marcas con `label` en vez de formas | Sin unificar |
 | JLC51 y JLC82 | +DI en azul `#1565C0` y −DI en rojo `#C62828` | Son direccionales por definición; el rojo del −DI no es una identidad libre |
+| GEN45 | MACD azul `#0094FF` y señal naranja `#FF6A00`; histograma verde azulado, rosa y rojo | El cian de JLC31 queda a ΔE 17,5 del verde azulado del histograma `[Verificado: cálculo]`; el histograma es lectura de impulso |
+| JLC63 y JLC82 | CCI morado `#7B1FA2`; las marcas del CCI de JLC82 también | Identidad del CCI, el mismo en los dos scripts; en el pack distingue sus marcas de las del ADX |
+| JLC71 y JLC91 | ✕ de stop tocado rojo en largo y en corto; JLC11, ✕ gris | Salir es una lectura, no el color de la señal que se cancela |
+| JLC61 y JLC81 | Línea del último máximo roja y del último mínimo verde | Resistencia y soporte son una lectura direccional |
+| GEN43 y GEN71 | EMA 50 y SMMA 150 sin atenuar | Todo el script es aportado: el atenuado vale cuando se mezcla con elementos de Cava (JLC81) |
+| JLC11, JLC81 y GEN76 | VIX3M `#8E24AA`, SMMA 150 `#673AB7`, SMA 7x5 `#F9A825`; Supertrend azul y Chandelier marrón | Identidad de una serie sola; no son el morado ni el amarillo descartados |
 
 ## 8. Porcentajes
 

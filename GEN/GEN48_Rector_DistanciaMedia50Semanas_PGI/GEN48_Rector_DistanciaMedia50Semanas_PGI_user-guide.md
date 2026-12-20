@@ -6,7 +6,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 |---|---|
 | Título en TradingView | `[GEN48 Trend] Price distance to 50-week SMA` |
 | Nombre corto | `GEN48 Dist SMA 50W` |
-| Script | Versión 0.1.0.0 (ver control de cambios) |
+| Script | Versión 0.1.1.0 (ver control de cambios) |
 | Publicación en TradingView | No se publica en la biblioteca pública: reescribe un indicador integrado de TradingView, que sus normas no permiten sin mejoras claras. Solo está en este repositorio |
 
 ---
@@ -64,3 +64,4 @@ Cualquier marco igual o menor que el semanal. En uno mayor no dibuja.
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-12-19 | Creación. Describe la versión 0.1.0.0 del script |
+| 0.2.0.0 | 2026-12-20 | Alineada con el script 0.1.1.0: la etiqueta de aviso pasa al naranja de aviso `#EF6C00` |

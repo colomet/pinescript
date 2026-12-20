@@ -7,12 +7,12 @@ indicator(title = "[GEN43 Trend] EMA 50 + smoothing", shorttitle = "GEN43 EMA 50
      timeframe = "", timeframe_gaps = true)
 
 // ————— About
-// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.2.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: media móvil exponencial (EMA) del precio con longitud por defecto de 50 velas. Sirve como referencia
 // visual de la tendencia de medio plazo. Trae un bloque opcional de suavizado (otra media sobre la EMA, con
 // bandas de Bollinger si se elige). No genera señales ni alertas.
-// Cómo se lee: línea azul = EMA de 50 velas. Línea amarilla discontinua (solo con suavizado) = media del tipo elegido
-// calculada sobre la propia EMA. Bandas verdes con relleno (solo con «SMA + Bandas de Bollinger») = la media de
+// Cómo se lee: línea azul = EMA de 50 velas. Línea naranja discontinua (solo con suavizado) = media del tipo elegido
+// calculada sobre la propia EMA. Bandas naranjas con relleno (solo con «SMA + Bandas de Bollinger») = la media de
 // suavizado más y menos la desviación típica de la EMA por el multiplicador; miden cuánto ha variado la EMA,
 // no la dispersión del precio.
 // Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos.
@@ -95,12 +95,12 @@ float smoothingStDev = isBB ? stDevAll * bbMultInput : na
 
 
 // ————— Visuals
-plot(out, title = "EMA", color = color.blue, offset = offsetInput)
-plot(smoothingMA, "Media sobre la EMA", color = color.yellow, display = enableMA ? display.all : display.none,
+plot(out, title = "EMA", color = #2962FF, offset = offsetInput)
+plot(smoothingMA, "Media sobre la EMA", color = #EF6C00, display = enableMA ? display.all : display.none,
      linestyle = plot.linestyle_dashed, editable = enableMA)
-bbUpperBand = plot(smoothingMA + smoothingStDev, title = "Banda superior", color = color.green,
+bbUpperBand = plot(smoothingMA + smoothingStDev, title = "Banda superior", color = color.new(#EF6C00, 30),
      display = isBB ? display.all : display.none, editable = isBB)
-bbLowerBand = plot(smoothingMA - smoothingStDev, title = "Banda inferior", color = color.green,
+bbLowerBand = plot(smoothingMA - smoothingStDev, title = "Banda inferior", color = color.new(#EF6C00, 30),
      display = isBB ? display.all : display.none, editable = isBB)
-fill(bbUpperBand, bbLowerBand, color = isBB ? color.new(color.green, 90) : na, title = "Relleno de bandas",
+fill(bbUpperBand, bbLowerBand, color = isBB ? color.new(#EF6C00, 90) : na, title = "Relleno de bandas",
      display = isBB ? display.all : display.none, editable = isBB)

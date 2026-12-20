@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (regla de Cava, *El arte de especular*, apartado II.2.3; en adelante EA) |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.5.1.0 (ver control de cambios) |
 
 ---
 
@@ -98,3 +98,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 1.2.0.0. Corregidas páginas (tendencia y media de 10 sesiones, p. 61) y la lectura del −5 %, que con tendencia bajista indica sobrecompra |
 | 0.4.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script |
 | 0.5.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: la SMA10 del VIX pasa a discontinua (serie derivada del VIX) |
+| 0.6.0.0 | 2026-12-20 | Alineada con el script 0.5.1.0: las bandas del VIX conservan su verde y rojo (ahora en hex) y el fondo de backwardation pasa al naranja de aviso `#EF6C00` |

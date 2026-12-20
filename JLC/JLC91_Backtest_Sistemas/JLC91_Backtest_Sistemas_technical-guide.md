@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (dos sistemas de Cava, del capítulo I y del VIII de *El arte de especular*; en adelante EA). La tolerancia del retroceso, el plazo, el margen del stop y el filtro opcional están rotulados `[Propuesta]` en el código |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.4.1.0 (ver control de cambios) |
 
 ---
 
@@ -129,3 +129,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |
 | 0.4.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.4.1.0: la EMA 55 pasa a verde azulado `#00838F` y la EMA 20 a azul `#1565C0`, como en JLC81; el stop y el semáforo, a los hex de la paleta |

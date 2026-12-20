@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Agrupación y períodos de David Trullás, citados por cortesía; el código es propio. Los períodos 6, 70 y 200 son `[Aportado]`. Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.2.1.0 (ver control de cambios) |
 
 ---
 
@@ -108,3 +108,4 @@ Las tres medias son `ta.sma` de TradingView: suma de las últimas N velas dividi
 | 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media». Título sin «Rector» ni autor: script 0.1.1.0. |
 | 0.5.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
 | 0.6.0.0 | 2026-12-18 | Modo «Semanal fijo» y ajuste «Semana»: cifras, cómo funciona, lecturas. Script 0.2.0.0. |
+| 0.7.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: la etiqueta de aviso de marco pasa al naranja de aviso `#EF6C00`; la SMA intermedia mantiene el color del autor original |

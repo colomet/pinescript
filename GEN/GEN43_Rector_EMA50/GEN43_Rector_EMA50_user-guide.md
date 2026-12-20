@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN43 Trend] EMA 50 + smoothing` |
 | Nombre corto | `GEN43 EMA 50` |
 | Tipo de cálculo | Tendencia |
-| Script | Versión 0.2.0.0, estable (archivo `GEN43_Rector_EMA50.pine`) |
+| Script | Versión 0.2.1.0, estable (archivo `GEN43_Rector_EMA50.pine`) |
 | Probada en TradingView | Sí (Antonio, 22/11/2026) |
 | Validada en conector | No (límite de cuota diaria) |
 
@@ -17,7 +17,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 
 1. Abre el gráfico del activo, en el marco con el que operes.
 2. En Indicadores, busca el título o el nombre corto y añádelo.
-3. Se dibuja sobre el precio: una línea azul con la EMA y, si activas el suavizado, una línea amarilla y, si eliges «SMA + Bandas de Bollinger», dos bandas verdes con relleno.
+3. Se dibuja sobre el precio: una línea azul con la EMA y, si activas el suavizado, una línea naranja y, si eliges «SMA + Bandas de Bollinger», dos bandas naranjas con relleno.
 
 ## Ajustes
 
@@ -55,9 +55,9 @@ Son velas, no días. Con 5 sesiones por semana:
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
 | EMA | Línea azul | La EMA de 50 velas del cierre |
-| Media sobre la EMA | Línea amarilla discontinua | La media de suavizado calculada sobre la EMA. Solo con Tipo distinto de «Ninguna» |
-| Banda superior y Banda inferior | Líneas verdes | La media de suavizado más y menos la desviación típica de la EMA por el multiplicador. Solo con «SMA + Bandas de Bollinger» |
-| Relleno de bandas | Relleno verde, transparencia 90 % | El espacio entre las dos bandas. Solo con «SMA + Bandas de Bollinger» |
+| Media sobre la EMA | Línea naranja discontinua | La media de suavizado calculada sobre la EMA. Solo con Tipo distinto de «Ninguna» |
+| Banda superior y Banda inferior | Líneas naranjas | La media de suavizado más y menos la desviación típica de la EMA por el multiplicador. Solo con «SMA + Bandas de Bollinger» |
+| Relleno de bandas | Relleno naranja, transparencia 90 % | El espacio entre las dos bandas. Solo con «SMA + Bandas de Bollinger» |
 
 Los colores van fijos en el código: no hay ajustes de color. No hay más marcas.
 
@@ -112,3 +112,4 @@ Este script dibuja una EMA (50 por defecto) sobre las velas del gráfico. El sua
 | 0.3.0.0 | 2026-11-22 | Script declarado estable y probado en TradingView por Antonio; campos «Probada» y «Validada en conector»; pasa a la carpeta del repo en Drive |
 | 0.4.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media y comparación con otros scripts». Script 0.1.2.0. |
 | 0.5.0.0 | 2026-12-19 | Alineada con el script 0.2.0.0: la media sobre la EMA pasa a discontinua (serie derivada de la EMA) |
+| 0.6.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: la media sobre la EMA pasa de amarillo a naranja, las bandas y el relleno la acompañan (antes verdes) y la EMA al azul `#2962FF` |

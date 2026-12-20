@@ -6,7 +6,7 @@
 strategy("[JLC91 Backtest] Systems: EMA55 + MACD / EMA20 + ADX", shorttitle="JLC91 Systems", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=20, commission_type=strategy.commission.percent, commission_value=0.05, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=true)
 
 // ————— About
-// Versión: 0.4.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.4.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: estrategia de backtesting que prueba en el histórico dos sistemas de Cava, a elegir con un selector: A (EMA
 //   55 + MACD diario) y B (retroceso a la EMA 20 con ADX). Lleva stop, comisión y tamaño de posición. No es una
 //   herramienta de operativa.
@@ -196,11 +196,11 @@ if strategy.position_size < 0
 
 // ————— Visuals
 // Medias (la del sistema activo, resaltada), stop y semáforo de fondo
-plot(ema55, "EMA 55 (Sistema A)", color = esSistemaA ? color.new(color.blue, 0) : color.new(color.blue, 70), linewidth = esSistemaA ? 2 : 1)
-plot(ema20, "EMA 20 (Sistema B)", color = esSistemaA ? color.new(color.orange, 70) : color.new(color.orange, 0), linewidth = esSistemaA ? 1 : 2)
-plot(strategy.position_size != 0 ? stopActivo : na, "Stop activo", color = color.new(color.red, 0), style = plot.style_linebr, linewidth = 1)
+plot(ema55, "EMA 55 (Sistema A)", color = esSistemaA ? color.new(#00838F, 0) : color.new(#00838F, 70), linewidth = esSistemaA ? 2 : 1)
+plot(ema20, "EMA 20 (Sistema B)", color = esSistemaA ? color.new(#1565C0, 70) : color.new(#1565C0, 0), linewidth = esSistemaA ? 1 : 2)
+plot(strategy.position_size != 0 ? stopActivo : na, "Stop activo", color = color.new(#C62828, 0), style = plot.style_linebr, linewidth = 1)
 
-bgcolor(filtroSemaforoInput ? (semaforoAlcista ? color.new(color.green, 93) : semaforoBajista ? color.new(color.red, 93) : color.new(color.gray, 95)) : na, title = "Semáforo I.5.3")
+bgcolor(filtroSemaforoInput ? (semaforoAlcista ? color.new(#2E7D32, 93) : semaforoBajista ? color.new(#C62828, 93) : color.new(color.gray, 95)) : na, title = "Semáforo I.5.3")
 
 // Máximos y mínimos aislados 5/5, solo como capa visual
 maxAislado = ta.pivothigh(high, leftBarsInput, rightBarsInput)

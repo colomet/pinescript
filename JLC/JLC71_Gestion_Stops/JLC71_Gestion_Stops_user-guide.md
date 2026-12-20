@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC71 Management] Stops: support / EMA20 / MACD invalidation` |
 | Nombre corto | `JLC71 Stops` |
 | Tipo de cálculo | Tendencia + Volatilidad |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.4.1.0 (ver control de cambios) |
 
 ---
 
@@ -110,3 +110,4 @@ El del gráfico. La cabecera del script pide el gráfico diario, y la fuente pla
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)»); nombres de alerta con su prefijo exacto |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); pivotes como rombos grises (antes triángulos) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.4.0.0 | 2026-12-20 | Alineada con el script 0.4.1.0: los stops y los fondos de invalidación pasan a los hex de la paleta (`#C62828`, `#EF6C00`, `#2E7D32`) |

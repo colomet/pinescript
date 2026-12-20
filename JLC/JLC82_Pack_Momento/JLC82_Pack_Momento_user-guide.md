@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI` |
 | Nombre corto | `JLC82 Momentum` |
 | Tipo de cálculo | Oscilador + Tendencia |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.5.1.0 (ver control de cambios) |
 
 ---
 
@@ -73,7 +73,7 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 | CCI · entrada corta | Triángulo morado hacia abajo, abajo del panel, diminuto | El CCI real cruza a la baja el -umbral, con la tendencia en Bajista o Ambas y sin corta abierta |
 | CCI · cancela corta | Aspa morada clara, abajo del panel, diminuta | Con una corta abierta, el CCI real supera el nivel 0 |
 
-Líneas fijas del panel, con su etiqueta: 80 (gris continua, «sobrecompra»), 60 y 40 (grises discontinuas, «tendencia alcista» y «tendencia bajista»), 30 (gris punteada más clara, «ADX tendencia fuerte») y 20 (gris continua, «sobreventa / ADX bajo»). El tramo entre 80 y 20 va sombreado.
+Líneas fijas del panel, con su etiqueta: 80 (gris discontinua, «sobrecompra»), 60 y 40 (grises punteadas, «tendencia alcista» y «tendencia bajista»), 30 (gris punteada más clara, «ADX tendencia fuerte») y 20 (gris discontinua, «sobreventa / ADX bajo»). El tramo entre 80 y 20 va sombreado.
 
 El script lleva la cuenta de las posiciones del CCI: solo cancela lo que antes ha entrado y no repite la entrada mientras la posición sigue abierta.
 
@@ -112,3 +112,4 @@ El del gráfico. El script no fuerza ningún marco ni pide datos de otros. La fu
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
 | 0.4.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: %D pasa a discontinua (como la dibuja Cava) y el ADX de verde a cian |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.5.1.0: los niveles del estocástico pasan a la norma (80 y 20 discontinuos, 60 y 40 punteados, como JLC62) y el círculo de Elder al naranja de aviso `#EF6C00` |

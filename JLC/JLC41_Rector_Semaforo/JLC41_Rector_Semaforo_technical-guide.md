@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (definición de tendencia de Cava en *El arte de especular*, apartado I.5.3; en adelante EA) |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.3.1.0 (ver control de cambios) |
 
 ---
 
@@ -102,3 +102,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-15 | Primer borrador |
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar y al código 0.1.1.0. Citas contrastadas con EA (pp. 37-38, 71, 80, 101-104, 141-143, 187-188) |
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
+| 0.4.0.0 | 2026-12-20 | Alineada con el script 0.3.1.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |

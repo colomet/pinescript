@@ -5,7 +5,7 @@ Qué dice la fuente, qué se ha añadido y cómo se lee. Cómo se ajusta, en la 
 | Campo | Valor |
 |---|---|
 | Código y familia | GEN63 · Diagnóstico («¿cuándo entro?») |
-| Script | Versión 0.2.0.0 |
+| Script | Versión 0.2.1.0 |
 | Pine | v6 · indicador sobre el precio (`overlay`) |
 
 ---
@@ -58,3 +58,4 @@ JLC12 (mismas bandas sobre el put/call), GEN43 (opción de bandas sobre una medi
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación. Describe la versión 0.2.0.0 del script |
+| 0.2.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: las bandas y su relleno pasan al azul `#2962FF` |

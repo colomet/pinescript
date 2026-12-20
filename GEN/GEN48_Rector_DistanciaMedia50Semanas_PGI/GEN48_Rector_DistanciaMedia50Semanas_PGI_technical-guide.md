@@ -6,7 +6,7 @@ Qué es, qué dice la fuente y cómo se lee. La configuración, en la guía oper
 |---|---|
 | Procedencia | GEN: Pablo Gil, canal Pablo Gil Trader. Código propio (colomet) · MPL 2.0 |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.1.0.0 (ver control de cambios) |
+| Script | Versión 0.1.1.0 (ver control de cambios) |
 
 ---
 
@@ -74,3 +74,4 @@ Sin marca = dato de la fuente. `[Propuesta]` = decisión propia que la fuente no
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-12-19 | Creación. Describe la versión 0.1.0.0 del script |
+| 0.2.0.0 | 2026-12-20 | Alineada con el script 0.1.1.0: la etiqueta de aviso pasa al naranja de aviso `#EF6C00` |

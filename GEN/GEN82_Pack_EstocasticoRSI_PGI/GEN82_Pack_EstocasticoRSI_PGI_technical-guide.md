@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Adaptación del script «Estocástico + RSI Unificados» de Pablo Gil, sin enlace a su publicación `[Por confirmar]`; según la cabecera, el código es propio y de Gil solo vienen los parámetros (ninguna línea de código coincide con el original) `[Verificado: comparación de líneas, 13/12/2026]`. Estocástico 18-9-5 y RSI 14 son `[Aportado]`, atribuidos a Gil. Las citas de Cava son de *El arte de especular* (EA). Publicación: bloqueada en la biblioteca pública de TradingView (N87 y N106) mientras solo reescriba un indicador integrado |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.2.1.0 (ver control de cambios) |
 
 ---
 
@@ -43,7 +43,7 @@ Según la cabecera del script, el estocástico 18-9-5 y el RSI 14 son parámetro
 | Línea azul (%K) | El cierre dentro del rango de las últimas 18 velas, suavizado con una media de 9; de 0 a 100 | La línea rápida: se adelanta a %D |
 | Línea naranja discontinua (%D) | Media de 5 velas de %K | La línea lenta |
 | Línea cian (RSI) | El RSI de 14 velas del cierre; de 0 a 100 | Sube con las subidas recientes y baja con las caídas |
-| Niveles 80 y 20 | Líneas discontinuas, roja y verde | Zonas alta y baja del estocástico |
+| Niveles 80 y 20 | Líneas discontinuas grises | Zonas alta y baja del estocástico |
 | Niveles 70 y 30 | Líneas discontinuas cian | Zonas alta y baja del RSI |
 | Nivel 50 | Línea gris continua | Centro del panel |
 
@@ -96,3 +96,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-12-13 | Pasa al formato de las plantillas 0.4.0.0. Contrasta con el libro el estocástico (EA V.1.1 a V.1.4, pp. 141-147), el RSI (EA VI.2, VI.4, VI.6) y la divergencia (EA III.2, pp. 90-92), y cierra así la comparación con Cava que quedaba abierta. Pasa a la guía técnica la lectura de señales que estaba en la guía operativa. Quita las referencias internas (pendientes, «no he vuelto a abrir JLC62»). Describe el script 0.1.1.0 |
 | 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
 | 0.4.0.0 | 2026-12-19 | Alineada con el script 0.2.0.0: los niveles 70 y 30 del RSI pasan a discontinuos (norma de trazo); %D pasa a discontinua y el RSI de morado a cian (el morado se confundía con el azul de %K con daltonismo) |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: %K pasa al azul de JLC62 y JLC82 (`#2962FF`) y los niveles 80 y 20 del estocástico, de rojo y verde a gris |

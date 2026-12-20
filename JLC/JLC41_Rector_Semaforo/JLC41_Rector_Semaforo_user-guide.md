@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC41 Trend] Traffic light: monthly MACD + weekly MACD + weekly stochastic {60/40}` |
 | Nombre corto | `JLC41 Trend light` |
 | Tipo de cálculo | Tendencia + Oscilador |
-| Script | Versión 0.3.0.0 (ver control de cambios) |
+| Script | Versión 0.3.1.0 (ver control de cambios) |
 
 ---
 
@@ -85,3 +85,4 @@ Gráfico diario, como indica la cabecera del script. El semáforo lee por su cue
 |---|---|---|
 | 0.1.0.0 | 2026-11-21 | Primera versión, con la plantilla estándar. Describe el código 0.1.1.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas con su nombre exacto y marcos temporales |
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)»); nombres de alerta con su prefijo exacto |
+| 0.3.0.0 | 2026-12-20 | Alineada con el script 0.3.1.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |

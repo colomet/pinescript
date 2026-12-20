@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[JLC91 Backtest] Systems: EMA55 + MACD / EMA20 + ADX` |
 | Nombre corto | `JLC91 Systems` |
 | Tipo de cálculo | Tendencia + Oscilador |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.4.1.0 (ver control de cambios) |
 
 ---
 
@@ -69,8 +69,8 @@ Las marcas se dibujan semitransparentes, con la misma convención en todo el lot
 
 | Elemento | Color o forma | Qué indica |
 |---|---|---|
-| EMA 55 (Sistema A) | Línea azul; gruesa si se prueba el Sistema A, fina y tenue si no | Media exponencial de 55 sesiones |
-| EMA 20 (Sistema B) | Línea naranja; gruesa si se prueba el Sistema B, fina y tenue si no | Media exponencial de 20 sesiones |
+| EMA 55 (Sistema A) | Línea verde azulada; gruesa si se prueba el Sistema A, fina y tenue si no | Media exponencial de 55 sesiones |
+| EMA 20 (Sistema B) | Línea azul; gruesa si se prueba el Sistema B, fina y tenue si no | Media exponencial de 20 sesiones |
 | Stop activo | Línea roja fina, con cortes, solo con posición abierta | Nivel del stop fijado al entrar. No se mueve hasta cerrar |
 | Semáforo I.5.3 | Fondo verde, rojo o gris muy suave, solo con el filtro activo | Verde: semáforo alcista. Rojo: bajista. Gris: ni lo uno ni lo otro |
 | Máximo aislado (solo visual) | Rombo gris, sobre la barra, diminuto y semitransparente | Máximo aislado confirmado. No interviene en las órdenes |
@@ -96,3 +96,4 @@ El del gráfico, que conviene que sea el diario: la fuente formula la media de 5
 | 0.2.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); máximo y mínimo aislado como rombos grises (antes triángulos) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.4.0.0 | 2026-12-20 | Alineada con el script 0.4.1.0: la EMA 55 pasa a verde azulado `#00838F` y la EMA 20 a azul `#1565C0`, como en JLC81; el stop y el semáforo, a los hex de la paleta |

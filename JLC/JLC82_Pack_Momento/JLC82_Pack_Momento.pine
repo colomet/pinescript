@@ -6,7 +6,7 @@
 indicator("[JLC82 Pack] Momentum: stochastic + ADX/DI + CCI", shorttitle="JLC82 Momentum", overlay=false)
 
 // ————— About
-// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.5.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: pack de momento en un solo panel y un solo slot: estocástico (%K sin suavizar y %D), ADX con +DI y -DI, y
 //   CCI reescalado. Reúne tal cual las reglas de JLC62, JLC51 y JLC63, que siguen existiendo sin tocar; cada bloque se
 //   puede apagar por separado.
@@ -171,16 +171,16 @@ plot(verCciInput ? cciUmbralSup : na, "CCI +umbral", color = color.new(#7B1FA2, 
 plot(verCciInput ? cciUmbralInf : na, "CCI −umbral", color = color.new(#7B1FA2, 75), linewidth = 1, style = plot.style_stepline)
 plot(verCciInput ? cciCero : na, "CCI cero", color = color.new(#7B1FA2, 85), linewidth = 1, style = plot.style_stepline)
 
-h80 = hline(NIVEL_80, "80 · sobrecompra", color = color.gray, linestyle = hline.style_solid)
-h60 = hline(NIVEL_60, "60 · tendencia alcista", color = color.gray, linestyle = hline.style_dashed)
-h40 = hline(NIVEL_40, "40 · tendencia bajista", color = color.gray, linestyle = hline.style_dashed)
-h20 = hline(NIVEL_20, "20 · sobreventa / ADX bajo", color = color.gray, linestyle = hline.style_solid)
+h80 = hline(NIVEL_80, "80 · sobrecompra", color = color.gray, linestyle = hline.style_dashed)
+h60 = hline(NIVEL_60, "60 · tendencia alcista", color = color.gray, linestyle = hline.style_dotted)
+h40 = hline(NIVEL_40, "40 · tendencia bajista", color = color.gray, linestyle = hline.style_dotted)
+h20 = hline(NIVEL_20, "20 · sobreventa / ADX bajo", color = color.gray, linestyle = hline.style_dashed)
 h30 = hline(NIVEL_30, "30 · ADX tendencia fuerte", color = color.new(color.gray, 50), linestyle = hline.style_dotted)
 fill(h80, h20, color = color.new(color.gray, 95))
 
 plotshape(verAdxInput and condCompra, title = "ADX · mejor señal de compra (VIII.6.2)", style = shape.triangleup, location = location.bottom, color = color.new(#2E7D32, 40), size = size.small)
 plotshape(verAdxInput and condVenta, title = "ADX · mejor señal de venta (VIII.6.2)", style = shape.triangledown, location = location.top, color = color.new(#C62828, 40), size = size.small)
-plotshape(verAdxInput and elderSignal, title = "ADX · giro de Elder (4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(color.orange, 60), size = size.tiny)
+plotshape(verAdxInput and elderSignal, title = "ADX · giro de Elder (4-12 pts)", style = shape.circle, location = location.bottom, color = color.new(#EF6C00, 60), size = size.tiny)
 
 plotshape(verCciInput and entradaLarga, title = "CCI · entrada larga", style = shape.triangleup, location = location.top, color = color.new(#7B1FA2, 40), size = size.tiny)
 plotshape(verCciInput and cancelaLarga, title = "CCI · cancela larga", style = shape.xcross, location = location.top, color = color.new(#7B1FA2, 60), size = size.tiny)

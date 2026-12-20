@@ -6,7 +6,7 @@
 indicator("[JLC31 Comparative] SMA 10w/40w + weekly MACD", shorttitle = "JLC31 SMA+MACD", overlay = false)
 
 // ————— About
-// Versión: 0.5.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.5.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: medias simples de 10 y 40 semanas y MACD semanal del símbolo del gráfico, pensado para un gráfico de
 //   ratio entre dos símbolos (fuerza relativa), por ejemplo un sector frente a su índice.
 // Cómo se lee: fondo verde = cierre sobre ambas medias; fondo gris = solo sobre la de 40 semanas; sin fondo = bajo
@@ -128,7 +128,7 @@ plotshape(senalCompra, title = "Cruce MACD a favor de tendencia (compra)", style
 plotshape(senalVenta, title = "Cruce MACD a favor de tendencia (venta)", style = shape.triangledown,
      location = location.top, color = color.new(#C62828, 40), size = size.small)
 
-bgcolor(porEncimaAmbas ? color.new(color.green, 88) : porEncimaLarga ? color.new(color.gray, 92) : na,
+bgcolor(porEncimaAmbas ? color.new(#2E7D32, 88) : porEncimaLarga ? color.new(color.gray, 92) : na,
      title = "Zona recomendada (Cava, IX.2, p.199)")
 
 // ————— Alerts

@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (criterio de Murphy recogido por Cava en *Sistemas de especulación en bolsa*, apartado IX.2; en adelante SEB. El OBV se cita de *El arte de especular*, apartado IX.1.5; en adelante EA) |
-| Script | Versión 0.6.0.0 (ver control de cambios) |
+| Script | Versión 0.6.1.0 (ver control de cambios) |
 
 ---
 
@@ -97,3 +97,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); círculos de divergencia en rojo y verde (antes naranja y azul) |
 | 0.5.0.0 | 2026-12-13 | Alineada con el código 0.5.0.0: el OBV se acumula con `ta.cum` (en la 0.4.0.0 quedaba vacío desde la primera barra); sin cambios de criterio ni de fuente |
 | 0.6.0.0 | 2026-12-19 | Alineada con el script 0.6.0.0: el OBV suavizado pasa a discontinuo (serie derivada del OBV) |
+| 0.7.0.0 | 2026-12-20 | Alineada con el script 0.6.1.0: la etiqueta «sin volumen» pasa al rojo de la paleta `#C62828` |

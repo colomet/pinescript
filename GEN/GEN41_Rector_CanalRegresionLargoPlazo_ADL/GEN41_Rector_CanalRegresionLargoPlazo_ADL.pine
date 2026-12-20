@@ -6,7 +6,7 @@
 indicator("[GEN41 Trend] Long-term linear regression channel {1 sigma / 90-95-99 % dispersion}", shorttitle="GEN41 LinReg channel", overlay = true, max_bars_back = 5000)
 
 // ————— About
-// Versión: 1.14.0.0 · Explicit Versioning (W.X.Y.Z) · 07/12/2026
+// Versión: 1.14.1.0 · Explicit Versioning (W.X.Y.Z) · 07/12/2026
 // Qué es: canal de regresión lineal: la recta que mejor encaja con los cierres de un tramo y dos bandas a su
 // alrededor. De serie, el tramo es de largo fijo (1597 barras) y termina en el último cierre semanal; con
 // Inicio = Automático empieza en la última vela de mucho volumen. Es el canal de largo plazo.
@@ -147,8 +147,8 @@ f_autoLength(int minLen, int maxLen, bool useOlder) =>
 // @param name (string) Texto de la primera columna.
 // @param value (string) Texto de la segunda columna.
 f_row(table t, int row, string name, string value) =>
-    table.cell(t, 0, row, name, text_color = color.new(colorOuter, 0), text_halign = text.align_left, text_size = size.small)
-    table.cell(t, 1, row, value, text_color = color.new(colorOuter, 0), text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 0, row, name, text_color = color.new(colorOuter, 0), text_halign = text.align_left, text_size = size.tiny)
+    table.cell(t, 1, row, value, text_color = color.new(colorOuter, 0), text_halign = text.align_left, text_size = size.tiny)
 
 // @function Pasa un valor de la escala del cálculo a precio: con escala logarítmica, la exponencial.
 // @param isLog (bool) Si el cálculo es sobre el logaritmo del precio.

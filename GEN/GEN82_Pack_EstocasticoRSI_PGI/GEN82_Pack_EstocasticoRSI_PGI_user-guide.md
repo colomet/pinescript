@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN82 Pack] Stochastic and RSI` |
 | Nombre corto | `GEN82 Stoch+RSI` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.2.1.0 (ver control de cambios) |
 
 ---
 
@@ -50,8 +50,8 @@ Son velas, no días. Con 5 sesiones por semana:
 | %K | Línea azul, grosor 1 | El estocástico rápido, suavizado con la media del ajuste: dónde cierra el precio dentro del rango de las últimas velas, de 0 a 100 |
 | %D | Línea naranja discontinua, grosor 1 | La media de %K: la línea lenta |
 | RSI | Línea cian, grosor 1 | El RSI de la fuente elegida (el cierre por defecto), de 0 a 100 |
-| Nivel 80 | Línea roja discontinua | Nivel alto del estocástico |
-| Nivel 20 | Línea verde discontinua | Nivel bajo del estocástico |
+| Nivel 80 | Línea gris discontinua | Nivel alto del estocástico |
+| Nivel 20 | Línea gris discontinua | Nivel bajo del estocástico |
 | Nivel 70 | Línea cian discontinua | Nivel alto del RSI |
 | Nivel 30 | Línea cian discontinua | Nivel bajo del RSI |
 | Nivel 50 | Línea gris continua | Centro del panel |
@@ -75,3 +75,4 @@ El del gráfico: el script no fuerza ninguno y no pide símbolos externos.
 | 0.2.0.0 | 2026-11-22 | Versión anterior, en el formato antiguo (la versión iba en el cuerpo del documento y no había control de cambios). Describía el script 0.1.1.0 |
 | 0.3.0.0 | 2026-12-13 | Pasa al formato de las plantillas 0.4.0.0: secciones de cómo se añade, ajustes con «cuándo tocarlo», equivalencia en tiempo, colores y marcas, alertas y marcos. Quita las referencias internas (hoja G4, tareas pendientes) y la lectura de señales, que pasa a la guía técnica. Añade los límites de los ajustes, las atribuciones `[Aportado]` y la comparación con Cava (EA V.1.1, p. 141 y p. 143; VI.2, p. 166). Describe el script 0.1.1.0 |
 | 0.4.0.0 | 2026-12-19 | Alineada con el script 0.2.0.0: los niveles 70 y 30 del RSI pasan a discontinuos (norma de trazo); %D pasa a discontinua y el RSI de morado a cian (el morado se confundía con el azul de %K con daltonismo) |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: %K pasa al azul de JLC62 y JLC82 (`#2962FF`) y los niveles 80 y 20 del estocástico, de rojo y verde a gris |

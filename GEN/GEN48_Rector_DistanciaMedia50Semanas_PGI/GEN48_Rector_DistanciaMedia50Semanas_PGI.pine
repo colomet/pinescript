@@ -6,7 +6,7 @@
 indicator("[GEN48 Trend] Price distance to 50-week SMA", shorttitle = "GEN48 Dist SMA 50W", precision = 2)
 
 // ————— About
-// Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.1.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: mide cuánto se aleja el cierre de la media simple de 50 semanas, en porcentaje sobre la media o en
 //   precio. La media se calcula siempre sobre velas semanales, sea cual sea el marco del gráfico.
 // Cómo se lee: línea en un panel aparte con una línea cero continua. Por encima de cero, el cierre está sobre la
@@ -97,4 +97,4 @@ var label frameLabel = na
 if barstate.islast and not frameOk
     label.delete(frameLabel)
     frameLabel := label.new(bar_index, 0, "GEN48: no aplica en marcos mayores que el semanal",
-         style = label.style_label_left, color = color.orange, textcolor = color.black)
+         style = label.style_label_left, color = #EF6C00, textcolor = color.black)

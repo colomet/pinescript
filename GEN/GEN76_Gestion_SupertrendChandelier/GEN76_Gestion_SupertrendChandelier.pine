@@ -1,0 +1,241 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN76 Management] Supertrend and Chandelier pullbacks", shorttitle = "GEN76 Pullback", overlay = false,
+     precision = 2)
+
+// ————— About
+// Versión: 0.2.3.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
+// Qué es: detector de correcciones dentro de una subida, solo para largos. Sobre el precio dibuja el Supertrend (la
+//   línea que sigue la tendencia alcista) y la salida Chandelier (máximo reciente menos un múltiplo del ATR), cada uno
+//   con dos múltiplos: ×1,5 (el que manda y da los avisos) y ×3 (más suave, solo de contexto). Mientras el
+//   Supertrend es alcista, un cierre por debajo del Chandelier marca una corrección; si el cierre vuelve a subir
+//   por encima, la corrección ha terminado; si el Supertrend se rompe, la subida ha terminado. En el panel de abajo,
+//   el ATR en porcentaje del cierre, con dos líneas discontinuas: ese % por ×1,5 y por ×3, los mismos múltiplos
+//   del Supertrend, para ver en % a qué distancia caen los niveles. Los dos niveles son stops del mismo tipo,
+//   basados en el ATR: cuentan como uno.
+// Cómo se lee: línea azul = Supertrend ×1,5 (solo en tendencia alcista) y azul suave = ×3.
+//   Línea marrón = Chandelier ×1,5 y marrón suave = ×3. Fondo naranja tenue =
+//   corrección en curso. Círculo naranja = empieza una corrección. Triángulo verde = la corrección termina y el cierre
+//   recupera el Chandelier. Aspa tenue verde = se rompió el Supertrend (fin de la subida). Panel de abajo: línea
+//   magenta = ATR en % del cierre; sube con la volatilidad. Magenta discontinua = ese % ×1,5 (y suave ×3):
+//   lo que se aleja el stop, en %. Solo largos: en tendencia bajista no se dibuja nada.
+// Datos y marco: símbolo y marco del gráfico. Marcas y avisos solo con la vela cerrada; las líneas de la vela en curso
+//   se mueven con el precio. El ATR en % es el valor del ATR dividido entre el cierre, por cien.
+// Fuente: no es de Cava: José Luis Cava, El arte de especular, no trata el Supertrend ni la salida Chandelier. Su
+//   retroceso en tendencia se mide contra la media exponencial de 20 sesiones (cap. VIII.6.6, p. 217); aquí se mide
+//   con niveles de ATR. Supertrend y Chandelier Exit: indicadores de uso general, sin autor confirmado.
+// Créditos: código propio, sin partes de terceros. Supertrend con ta.supertrend; ATR con ta.atr.
+// Marcas: [Aportado] todo el cálculo: ATR de 14 velas (el mismo en los tres usos), Supertrend (×1,5 y ×3),
+//   Chandelier (máximo de 22 velas, ×1,5 y ×3), el estado de
+//   corrección y los avisos. Ninguna cifra es de Cava.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+// Todo valor fijo, con nombre. Ninguna cifra es de Cava: todas [Aportado].
+const int    ATR_LEN_DEFAULT    = 14     // [Aportado] velas del ATR de los tres usos, como GEN73
+const float  ST_FACTOR_DEFAULT  = 1.5    // [Aportado] múltiplo del ATR del Supertrend que manda
+const float  ST_FACTOR_WIDE     = 3.0    // [Aportado] múltiplo del Supertrend suave, de contexto
+const int    CH_LEN_DEFAULT     = 22     // [Aportado] velas del máximo reciente del Chandelier
+const float  CH_MULT_DEFAULT    = 1.5    // [Aportado] múltiplo del ATR del Chandelier que manda
+const float  CH_MULT_WIDE       = 3.0    // [Aportado] múltiplo del Chandelier suave, de contexto
+const int    SOFT_TRANSP        = 60     // Transparencia por defecto del segundo nivel (0 a 95)
+const int    MAX_BARS           = 500    // Límite de las longitudes, en velas
+const color  COLOR_ST           = #2962FF // Azul: Supertrend
+const color  COLOR_CH           = #8D6E63 // Marron claro: Chandelier
+const color  COLOR_PCT          = #D500F9 // Magenta: ATR en % (igual que GEN73)
+const color  COLOR_WARN         = #EF6C00 // Naranja: aviso de corrección, sin dirección
+const color  COLOR_UP           = #2E7D32 // Verde: lectura alcista
+const string GRP_ATR            = "ATR"
+const string GRP_ST             = "Supertrend"
+const string GRP_CH             = "Chandelier"
+const string GRP_LOOK           = "Estilos y colores"
+const string GRP_INFO           = "Info"
+const string LOOK_ST            = "st"
+const string LOOK_CH            = "ch"
+const string LOOK_PCT           = "pct"
+const string TXT_UP             = "Subida"
+const string TXT_CORR           = "Corrección"
+const string TXT_NONE           = "Sin subida"
+const string DASH               = "—"
+const string SIZE_TINY          = "Diminuto"
+const string SIZE_SMALL         = "Pequeño"
+const string SIZE_NORMAL        = "Normal"
+
+
+// ————— Inputs
+// Todo lo que el usuario puede ajustar, junto. Sufijo «Input».
+int atrLenInput = input.int(ATR_LEN_DEFAULT, "Longitud del ATR (velas)", minval = 1, maxval = MAX_BARS, group = GRP_ATR,
+     tooltip = "Velas del ATR que usan el Supertrend, el Chandelier y el ATR en % del panel de abajo. Menos velas: " +
+     "niveles más pegados al precio. 14 velas son unas 3 semanas en diario y 14 semanas en semanal. " +
+     "Mismo valor por defecto que GEN73, JLC71 y JLC91.")
+float stFactorInput = input.float(ST_FACTOR_DEFAULT, "Múltiplo del ATR (el que manda)", minval = 0.5, maxval = 20.0,
+     step = 0.1, group = GRP_ST,
+     tooltip = "Distancia entre el precio y la línea del Supertrend, en veces el ATR. Este es el que decide si hay " +
+     "subida y cuándo se rompe. Más múltiplo: más aire, menos roturas falsas y salida más tardía.")
+float stFactorWideInput = input.float(ST_FACTOR_WIDE, "Múltiplo del ATR (suave)", minval = 0.5, maxval = 20.0,
+     step = 0.1, group = GRP_ST,
+     tooltip = "Segunda línea del Supertrend, más lejos del precio y dibujada más suave. Solo de contexto: no " +
+     "da avisos. Ponlo igual al otro para que se superpongan.")
+
+int chLenInput = input.int(CH_LEN_DEFAULT, "Máximo de (velas)", minval = 1, maxval = MAX_BARS, group = GRP_CH,
+     tooltip = "Velas del máximo reciente del que cuelga el Chandelier. 22 velas son un mes en diario.")
+float chMultInput = input.float(CH_MULT_DEFAULT, "Múltiplo del ATR (el que manda)", minval = 0.5, maxval = 20.0,
+     step = 0.1, group = GRP_CH,
+     tooltip = "Chandelier = máximo de las últimas velas menos este múltiplo del ATR. Es el que marca la corrección. " +
+     "Más múltiplo: la corrección se marca solo si es más profunda. Con menos, saltan más correcciones pequeñas.")
+float chMultWideInput = input.float(CH_MULT_WIDE, "Múltiplo del ATR (suave)", minval = 0.5, maxval = 20.0,
+     step = 0.1, group = GRP_CH,
+     tooltip = "Segundo Chandelier, más profundo y dibujado más suave. Si el cierre cae también por debajo de él, " +
+     "la corrección es más seria. Solo de contexto: no da avisos.")
+
+bool panelInput = input.bool(true, "Mostrar panel informativo", group = GRP_LOOK,
+     tooltip = "Tabla en el panel de abajo con el estado y los valores de la última vela. Solo dibujo.")
+int softInput = input.int(SOFT_TRANSP, "Transparencia del segundo nivel", minval = 0, maxval = 95, group = GRP_LOOK,
+     tooltip = "Transparencia de las líneas ×3 (mismo color que la que manda). 0: igual de fuertes; " +
+     "95: casi invisibles. Solo dibujo.")
+bool wideLineInput = input.bool(true, "Mostrar la línea ATR % × múltiplo suave", group = GRP_LOOK,
+     tooltip = "Segunda línea discontinua del panel de abajo: ATR % por el múltiplo suave del Supertrend (×3). " +
+     "Quítala si solo quieres la de ×1,5. Solo dibujo.")
+string tableSizeInput = input.string(SIZE_TINY, "Tamaño de texto", options = [SIZE_TINY, SIZE_SMALL, SIZE_NORMAL],
+     group = GRP_LOOK,
+     tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Diminuto). Solo dibujo.")
+bool fondoInput = input.bool(true, "Fondo en corrección", group = GRP_LOOK,
+     tooltip = "Pinta de naranja tenue el fondo de las velas en corrección. Solo dibujo.")
+color stColorInput = input.color(COLOR_ST, "Supertrend: color", group = GRP_LOOK, inline = LOOK_ST)
+color chColorInput = input.color(COLOR_CH, "Chandelier: color", group = GRP_LOOK, inline = LOOK_CH)
+color pctColorInput = input.color(COLOR_PCT, "ATR %: color", group = GRP_LOOK, inline = LOOK_PCT)
+
+// Ficha de solo lectura («active = false»), al final de los inputs.
+string infoInput = input.text_area("Solo largos. Supertrend alcista + cierre bajo el Chandelier = corrección. " +
+     "Abajo: ATR en % del cierre. Avisos con la vela cerrada.", "Resumen", group = GRP_INFO, active = false)
+
+
+// ————— Function declarations
+//@function Texto de un precio con los decimales del activo, o un guion si no hay valor.
+//@param value Precio a escribir.
+//@returns Texto listo para la tabla.
+priceText(float value) =>
+    na(value) ? DASH : str.tostring(value, format.mintick)
+
+
+// ————— Calculations
+// Supertrend: línea que sigue la tendencia. Dirección negativa = tendencia alcista [Aportado]
+[stValue, stDir] = ta.supertrend(stFactorInput, atrLenInput)
+[stWide, stWideDir] = ta.supertrend(stFactorWideInput, atrLenInput)
+bool isUp = stDir < 0
+bool isUpWide = stWideDir < 0
+
+// ATR nativo, el mismo para Supertrend, Chandelier y ATR % [Aportado]
+// Chandelier de largos: máximo de chLen velas menos múltiplo del ATR [Aportado]
+float atrValue = ta.atr(atrLenInput)
+float chHigh = ta.highest(high, chLenInput)
+float chValue = chHigh - chMultInput * atrValue
+float chWide = chHigh - chMultWideInput * atrValue
+
+// ATR en % del cierre, con guarda de cierre cero [Aportado]
+float atrPct = close != 0.0 ? atrValue / close * 100.0 : na
+// ATR % por los mismos múltiplos del Supertrend: distancia en % de los niveles al precio [Aportado]
+float atrPctK = atrPct * stFactorInput
+float atrPctKWide = atrPct * stFactorWideInput
+
+// Estado de corrección: subida (Supertrend alcista) y cierre bajo el Chandelier. Avisos con los niveles que mandan;
+// los de segundo nivel (suaves) son solo contexto.
+bool inCorr = isUp and close < chValue
+bool inCorrPrev = inCorr[1]
+bool isUpPrev = isUp[1]
+
+// Cambios de estado, no estados; solo con la vela cerrada.
+bool corrStart = inCorr and not inCorrPrev and barstate.isconfirmed
+bool corrEnd = isUp and not inCorr and inCorrPrev and barstate.isconfirmed
+bool trendBroken = not isUp and isUpPrev and barstate.isconfirmed
+
+
+// ————— Visuals
+// Cada plot aparece en Settings > Style. Con force_overlay, los niveles, el fondo y las marcas van sobre el precio;
+// el ATR en % se queda en el panel. Supertrend y Chandelier: niveles que se cortan (linebr, grosor 1, N107);
+// el segundo nivel, mismo color con transparencia.
+// ATR %: continua, grosor 2, con el signo %; sus múltiplos, discontinuas grosor 1 (derivadas, N107).
+plot(isUp ? stValue : na, "Supertrend", color = stColorInput, linewidth = 1, style = plot.style_linebr,
+     force_overlay = true)
+plot(isUpWide ? stWide : na, "Supertrend suave", color = color.new(stColorInput, softInput), linewidth = 1,
+     style = plot.style_linebr, force_overlay = true)
+plot(isUp ? chValue : na, "Chandelier", color = chColorInput, linewidth = 1, style = plot.style_linebr,
+     force_overlay = true)
+plot(isUp ? chWide : na, "Chandelier suave", color = color.new(chColorInput, softInput), linewidth = 1,
+     style = plot.style_linebr, force_overlay = true)
+plot(atrPct, "ATR %", color = pctColorInput, linewidth = 2, format = format.percent)
+plot(atrPctK, "ATR % x múltiplo", color = pctColorInput, linewidth = 1, linestyle = plot.linestyle_dashed,
+     format = format.percent)
+plot(wideLineInput ? atrPctKWide : na, "ATR % x múltiplo suave", color = color.new(pctColorInput, softInput),
+     linewidth = 1, linestyle = plot.linestyle_dashed, format = format.percent)
+
+bgcolor(fondoInput and inCorr ? color.new(COLOR_WARN, 90) : na, title = "Corrección", force_overlay = true)
+
+// Marcas: círculo naranja = aviso sin dirección; triángulo verde = posible compra; aspa = stop roto.
+plotshape(corrStart, "Empieza corrección", style = shape.circle, location = location.abovebar,
+     color = color.new(COLOR_WARN, 60), size = size.tiny, force_overlay = true)
+plotshape(corrEnd, "Termina corrección", style = shape.triangleup, location = location.belowbar,
+     color = color.new(COLOR_UP, 40), size = size.tiny, force_overlay = true)
+plotshape(trendBroken, "Supertrend roto", style = shape.xcross, location = location.belowbar,
+     color = color.new(COLOR_UP, 60), size = size.tiny, force_overlay = true)
+
+// Panel informativo (texto pequeño, ajustable): se escribe en la última vela y se limpia al desactivarlo
+var table infoTable = table.new(position.top_right, 2, 10, border_width = 1, border_color = color.gray)
+
+if barstate.islast
+    if panelInput
+        string ts = tableSizeInput == SIZE_NORMAL ? size.normal : tableSizeInput == SIZE_SMALL ? size.small : size.tiny
+        color headBg = color.new(#455A64, 15)
+        color rowBg = color.new(color.black, 35)
+        string stateText = not isUp ? TXT_NONE : inCorr ? TXT_CORR : TXT_UP
+        string atrText = na(atrPct) ? DASH : str.tostring(atrPct, "#.##") + "%"
+        string atrKText = na(atrPctK) ? DASH : str.tostring(atrPctK, "#.##") + "%"
+        string atrKWideText = na(atrPctKWide) ? DASH : str.tostring(atrPctKWide, "#.##") + "%"
+        table.cell(infoTable, 0, 0, "Estado", text_color = color.white, bgcolor = headBg, text_size = ts)
+        table.cell(infoTable, 1, 0, stateText, text_color = color.white, bgcolor = headBg, text_size = ts)
+        table.cell(infoTable, 0, 1, "Supertrend ×" + str.tostring(stFactorInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 1, isUp ? priceText(stValue) : DASH, text_color = stColorInput, bgcolor = rowBg,
+             text_size = ts)
+        table.cell(infoTable, 0, 2, "Chandelier ×" + str.tostring(chMultInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 2, isUp ? priceText(chValue) : DASH, text_color = chColorInput, bgcolor = rowBg,
+             text_size = ts)
+        table.cell(infoTable, 0, 3, "Cierre", text_color = color.white, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 3, priceText(close), text_color = color.white, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 0, 4, "ATR (" + str.tostring(atrLenInput) + ")", text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 4, atrText, text_color = pctColorInput, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 0, 5, "ATR % ×" + str.tostring(stFactorInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 5, atrKText, text_color = pctColorInput, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 0, 6, "ATR % ×" + str.tostring(stFactorWideInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 6, atrKWideText, text_color = pctColorInput, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 0, 7, "Máx. " + str.tostring(chLenInput) + " velas", text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 7, priceText(chHigh), text_color = color.white, bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 0, 8, "Supertrend ×" + str.tostring(stFactorWideInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 8, isUpWide ? priceText(stWide) : DASH, text_color = stColorInput, bgcolor = rowBg,
+             text_size = ts)
+        table.cell(infoTable, 0, 9, "Chandelier ×" + str.tostring(chMultWideInput), text_color = color.white,
+             bgcolor = rowBg, text_size = ts)
+        table.cell(infoTable, 1, 9, isUp ? priceText(chWide) : DASH, text_color = chColorInput, bgcolor = rowBg,
+             text_size = ts)
+    else
+        table.clear(infoTable, 0, 0, 1, 9)
+
+
+// ————— Alerts
+// Se alerta el cambio, no el estado. Con la vela cerrada.
+alertcondition(corrStart, "GEN76 Pullback · empieza corrección",
+     "Supertrend alcista y el cierre ha caído por debajo del Chandelier: empieza una corrección.")
+alertcondition(corrEnd, "GEN76 Pullback · termina corrección",
+     "El cierre ha recuperado el Chandelier con el Supertrend alcista: la corrección termina.")
+alertcondition(trendBroken, "GEN76 Pullback · Supertrend roto",
+     "El Supertrend ha pasado a bajista: la subida ha terminado.")

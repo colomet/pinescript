@@ -6,7 +6,7 @@
 indicator("[GEN63 Diagnostic] Bollinger bands", shorttitle = "GEN63 Bollinger", overlay = true, precision = 2)
 
 // ————— About
-// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 13/12/2026
+// Versión: 0.2.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: bandas de Bollinger sobre el precio del gráfico (media del cierre más y menos desviaciones típicas)
 //   con marcas cuando el cierre sale de la banda y cuando vuelve a entrar. Pensado para mercados laterales.
 // Cómo se lee: círculo rojo sobre la vela = el cierre sale por la banda superior (sobrecompra);
@@ -99,10 +99,10 @@ bool regresoArriba = not fueraArriba and fueraArriba[1]
 bool regresoAbajo  = not fueraAbajo and fueraAbajo[1]
 
 // ————— Visuals
-pu = plot(upper, "Banda superior", color = color.new(color.blue, 30))
-pl = plot(lower, "Banda inferior", color = color.new(color.blue, 30))
-plot(basis, "Media central", color = color.new(color.blue, 60))
-fill(pu, pl, color = color.new(color.blue, 94))
+pu = plot(upper, "Banda superior", color = color.new(#2962FF, 30))
+pl = plot(lower, "Banda inferior", color = color.new(#2962FF, 30))
+plot(basis, "Media central", color = color.new(#2962FF, 60))
+fill(pu, pl, color = color.new(#2962FF, 94))
 
 bool marcaRellena  = estiloMarcasInput == ESTILO_RELLENO
 bool marcaContorno = estiloMarcasInput == ESTILO_CONTORNO

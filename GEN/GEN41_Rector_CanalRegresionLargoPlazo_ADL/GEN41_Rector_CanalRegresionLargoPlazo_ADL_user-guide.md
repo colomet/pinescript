@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN41 Trend] Long-term linear regression channel {1 sigma / 90-95-99 % dispersion}` |
 | Nombre corto | `GEN41 LinReg channel` |
 | Tipo de cálculo | Tendencia + Volatilidad |
-| Script | Versión 1.14.0.0 (ver control de cambios) |
+| Script | Versión 1.14.1.0 (ver control de cambios) |
 
 ---
 
@@ -299,3 +299,4 @@ Funciona en cualquier marco: el canal cuenta barras del marco del gráfico (ver 
 | 0.22.0.0 | 2026-11-21 | Se refiere al código 1.6.2.0. La guía se parte en dos: esta queda para añadir y ajustar el script, y la parte técnica pasa a la guía técnica. Rehecha con la plantilla estándar: ajustes por grupo con el título y el valor por defecto del código (colores y fechas incluidos), equivalencia en tiempo, colores y marcas, alertas con el nombre del código y marcos temporales. Se retiran las cifras y remisiones que no se pueden comprobar con el código |
 | 0.23.0.0 | 2026-12-07 | Se refiere al código 1.12.2.0 y recoge desde la 1.9.1.0. Cambian los valores de serie: *Longitud mínima* 1597 y *Ventana de volumen* 2584 (hasta 4900, con la serie de Fibonacci en las ayudas). Nuevo *Inicio = M2 global (desde mar-2020)* y fecha de inicio de serie 2020-03-01. Marcas de inicio y final y caja del tramo en todos los modos; ▼ de la vela de más volumen en todos los modos. La leyenda del gráfico muestra solo Inicio, Final y Nivel. Título sin «(300 bars)» ni autor; alertas `GEN41 LinReg · …` (antes `44 LinReg · …`). Avisos y textos de M2 en el panel |
 | 0.24.0.0 | 2026-12-07 | Se refiere al código 1.14.0.0. Añade el ajuste *Escala del cálculo* (Lineal de serie, Logarítmica), sus avisos y su efecto en el panel y la ventana de datos. La leyenda del gráfico muestra también la escala |
+| 0.25.0.0 | 2026-12-20 | Alineada con el script 1.14.1.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |

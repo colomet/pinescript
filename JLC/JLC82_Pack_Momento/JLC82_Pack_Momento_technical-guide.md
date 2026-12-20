@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (estocástico, ADX con los DI y CCI según Cava, capítulos I, III, V, VII y VIII de *El arte de especular*; en adelante EA). El reescalado visual del CCI está rotulado `[Aportado]` en el código. Publicación: posible, revisar antes de publicar (N87 y N106): usa un indicador integrado y lo propio es la regla de Cava |
-| Script | Versión 0.5.0.0 (ver control de cambios) |
+| Script | Versión 0.5.1.0 (ver control de cambios) |
 
 ---
 
@@ -169,3 +169,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.3.0.1 | 2026-12-13 | Procedencia: añade el aviso de publicación (N87 y N106) |
 | 0.4.0.0 | 2026-12-19 | Alineada con el script 0.5.0.0: %D pasa a discontinua (como la dibuja Cava) y el ADX de verde a cian |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.5.1.0: los niveles del estocástico pasan a la norma (80 y 20 discontinuos, 60 y 40 punteados, como JLC62) y el círculo de Elder al naranja de aviso `#EF6C00` |

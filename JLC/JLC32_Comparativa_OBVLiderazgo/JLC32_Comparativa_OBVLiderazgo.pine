@@ -6,7 +6,7 @@
 indicator("[JLC32 Comparative] OBV leadership", shorttitle="JLC32 OBV", overlay=false)
 
 // ————— About
-// Versión: 0.6.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.6.1.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: OBV (On Balance Volume: volumen acumulado, suma si el precio sube y resta si baja) con una SMA de ayuda,
 //   y marcas cuando el OBV lidera al precio o diverge de él. Se aplica al gráfico normal de un valor o ETF.
 // Cómo se lee: cuenta la dirección del OBV, no su valor. Triángulo verde abajo: el OBV marca máximo de la ventana
@@ -66,7 +66,7 @@ plotshape(verDivergenciaInput and divergeBaja and not divergeBaja[1], title = "D
 var label avisoLbl = na
 if avisoVolumenInput and barstate.islast and sinVolumen
     label.delete(avisoLbl)
-    avisoLbl := label.new(bar_index, obv, "Sin volumen utilizable en este símbolo.\nEl OBV no es interpretable aquí:\nusa el gráfico normal del valor,\nno un ratio ni un spread.", style = label.style_label_left, color = color.new(color.red, 20), textcolor = color.white, size = size.small)
+    avisoLbl := label.new(bar_index, obv, "Sin volumen utilizable en este símbolo.\nEl OBV no es interpretable aquí:\nusa el gráfico normal del valor,\nno un ratio ni un spread.", style = label.style_label_left, color = color.new(#C62828, 20), textcolor = color.white, size = size.small)
 
 // ————— Alerts
 // Avisan del cambio, no del estado.

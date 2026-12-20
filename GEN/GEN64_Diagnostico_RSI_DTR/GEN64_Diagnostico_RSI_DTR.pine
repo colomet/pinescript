@@ -6,7 +6,7 @@
 indicator("[GEN64 Diagnostic] RSI", shorttitle = "GEN64 RSI", overlay = false, precision = 2)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 19/12/2026
+// Versión: 0.3.2.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026
 // Qué es: RSI de 0 a 100 en un panel propio, con tres añadidos opcionales y apagados por defecto:
 //   niveles de sobrecompra y sobreventa (70 y 30) con la línea media (50), una media de suavizado del RSI
 //   (con bandas de Bollinger si se elige) y avisos de divergencia entre el precio y el RSI. Parte del RSI de David Trullás («RSI y MACD Completo»), con su
@@ -56,9 +56,9 @@ const string MA_RMA  = "SMMA (RMA)"
 const string MA_WMA  = "WMA"
 const string MA_VWMA = "VWMA"
 
-const color  COLOR_RSI    = color.green             // Línea del RSI
+const color  COLOR_RSI    = #4CAF50             // Línea del RSI
 const color  COLOR_SMOOTH = #1E88E5                 // Media de suavizado y bandas
-const color  COLOR_ZONE   = #FFA000                 // Zonas extremas: aviso sin dirección, naranja
+const color  COLOR_ZONE   = #EF6C00                 // Zonas extremas: aviso sin dirección, naranja
 const color  COLOR_BULL   = color.new(#2E7D32, 60)  // Divergencia alcista (círculo, opacidad suave)
 const color  COLOR_BEAR   = color.new(#C62828, 60)  // Divergencia bajista (círculo, opacidad suave)
 
@@ -290,7 +290,7 @@ plotshape(bearDiv ? pivotHighRsi : na, "Divergencia bajista", style = shape.circ
 var table noticeTable = table.new(position.bottom_right, 1, 1)
 if barstate.islast
     table.cell(noticeTable, 0, 0, vwmaNoVolume ? "VWMA sin volumen: se dibuja la SMA" : "",
-         text_color = color.gray, text_size = size.small)
+         text_color = color.gray, text_size = size.tiny)
 
 
 // ————— Alerts

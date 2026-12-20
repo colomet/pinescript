@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | JLC (tres reglas de stop según Cava, capítulos I y VIII de *El arte de especular*; en adelante EA) |
-| Script | Versión 0.4.0.0 (ver control de cambios) |
+| Script | Versión 0.4.1.0 (ver control de cambios) |
 
 ---
 
@@ -111,3 +111,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.3.0.0 | 2026-11-22 | Alineada con el código 0.3.0.0: versión del script y título (sin «(Cava)») |
 | 0.4.0.0 | 2026-12-13 | Alineada con el código 0.4.0.0: marcas con opacidad suave (convención del lote); pivotes como rombos grises (antes triángulos) |
 | 0.4.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.3.0.0 y la guía describe el código 0.4.0.0 |
+| 0.5.0.0 | 2026-12-20 | Alineada con el script 0.4.1.0: los stops y los fondos de invalidación pasan a los hex de la paleta (`#C62828`, `#EF6C00`, `#2E7D32`) |

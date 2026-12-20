@@ -35,6 +35,372 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== JLC42 0.3.1.0 - 2026-12-20 ==
+
+ * UPDATE
+ * «Tamaño de texto» pasa de Pequeño a Diminuto por defecto (estándar de tablas)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC42_Rector_Tablero.pine
+JLC42_Rector_Tablero_user-guide.md
+JLC42_Rector_Tablero_technical-guide.md
+
+== JLC41 0.3.1.0 - 2026-12-20 ==
+
+ * UPDATE
+ * El texto de la tabla pasa de Pequeño a Diminuto (estándar de tablas)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC41_Rector_Semaforo.pine
+JLC41_Rector_Semaforo_user-guide.md
+JLC41_Rector_Semaforo_technical-guide.md
+
+== GEN41 1.14.1.0 - 2026-12-20 ==
+
+ * UPDATE
+ * El texto de la tabla pasa de Pequeño a Diminuto (estándar de tablas)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN41_Rector_CanalRegresionLargoPlazo_ADL.pine
+GEN41_Rector_CanalRegresionLargoPlazo_ADL_user-guide.md
+GEN41_Rector_CanalRegresionLargoPlazo_ADL_technical-guide.md
+
+== GEN64 0.3.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * El texto de la tabla pasa de Pequeño a Diminuto (estándar de tablas)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== GEN73 0.2.3.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Panel con letra Diminuto (ajuste «Tamaño de texto»: Diminuto, Pequeño, Normal)
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN73_Gestion_ATR.pine
+GEN73_Gestion_ATR_user-guide.md
+GEN73_Gestion_ATR_technical-guide.md
+
+== GEN76 0.2.3.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Panel con letra Diminuto (ajuste «Tamaño de texto»: Diminuto, Pequeño, Normal)
+ * Dos filas nuevas en el panel: ATR % ×1,5 y ATR % ×3
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN76_Gestion_SupertrendChandelier.pine
+GEN76_Gestion_SupertrendChandelier_user-guide.md
+GEN76_Gestion_SupertrendChandelier_technical-guide.md
+
+== GEN73 0.2.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Cambia el valor por defecto de k de la línea de k veces el ATR de 2 a 1,5 (constante, tooltip y comentario del About)
+ * Sin cambios en el cálculo, los colores ni el trazo; quien ya tenga guardado un valor de k lo conserva
+
+= Archivos revisados =
+-----------------------
+GEN73_Gestion_ATR.pine
+GEN73_Gestion_ATR_user-guide.md
+GEN73_Gestion_ATR_technical-guide.md
+
+== GEN73 0.2.1.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Cambia el código del ATR de GEN75 a GEN73 (título «[GEN73 Management] ATR», nombre corto «GEN73 ATR», carpeta y archivos): el GEN73 anterior (Canal Fibo + ATR) no existe
+ * Sin cambios en el cálculo, los ajustes, los colores ni el trazo
+
+= Archivos revisados =
+-----------------------
+GEN73_Gestion_ATR.pine
+GEN73_Gestion_ATR_user-guide.md
+GEN73_Gestion_ATR_technical-guide.md
+
+== GEN76 0.2.2.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Panel de abajo: dos líneas discontinuas con el ATR % por los múltiplos del Supertrend (×1,5 y ×3, los mismos inputs), para ver en % la distancia de los niveles
+ * Casilla para ocultar la de ×3
+ * Cálculo y avisos no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN76_Gestion_SupertrendChandelier.pine
+GEN76_Gestion_SupertrendChandelier_user-guide.md
+GEN76_Gestion_SupertrendChandelier_technical-guide.md
+
+== GEN76 0.2.1.0 - 2026-12-20 ==
+
+ * UPDATE
+ * Cambia a GEN73 las menciones al ATR (antes GEN75) en comentarios, tooltip de «ATR · Longitud» y guías
+ * Sin cambios en el cálculo, los avisos ni los colores
+
+= Archivos revisados =
+-----------------------
+GEN76_Gestion_SupertrendChandelier.pine
+GEN76_Gestion_SupertrendChandelier_user-guide.md
+GEN76_Gestion_SupertrendChandelier_technical-guide.md
+
+== GEN43 0.2.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Pasa la media sobre la EMA de amarillo a naranja `#EF6C00` y sus bandas de verde a naranja atenuado, como en GEN64 (norma: el amarillo está descartado y el verde se reserva a lectura direccional)
+ * Usa el azul `#2962FF` en la EMA, sin nombre de color de Pine
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_EMA50.pine
+GEN43_Rector_EMA50_user-guide.md
+GEN43_Rector_EMA50_technical-guide.md
+
+== GEN63 0.2.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Usa el azul `#2962FF` en las bandas y el relleno, sin nombre de color de Pine
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN63_Diagnostico_BandasBollinger.pine
+GEN63_Diagnostico_BandasBollinger_user-guide.md
+GEN63_Diagnostico_BandasBollinger_technical-guide.md
+
+== GEN64 0.3.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Unifica el naranja de aviso de las zonas extremas en `#EF6C00` y escribe el verde del RSI en hex; el aspecto del RSI no cambia
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN64_Diagnostico_RSI_DTR.pine
+GEN64_Diagnostico_RSI_DTR_user-guide.md
+GEN64_Diagnostico_RSI_DTR_technical-guide.md
+
+== JLC31 0.5.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Usa el verde de la paleta (`#2E7D32`) en el fondo de la zona recomendada
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC31_Comparativa_MurphySMAMACD.pine
+JLC31_Comparativa_MurphySMAMACD_user-guide.md
+JLC31_Comparativa_MurphySMAMACD_technical-guide.md
+
+== JLC32 0.6.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Usa el rojo de la paleta (`#C62828`) en la etiqueta «sin volumen utilizable»
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC32_Comparativa_OBVLiderazgo.pine
+JLC32_Comparativa_OBVLiderazgo_user-guide.md
+JLC32_Comparativa_OBVLiderazgo_technical-guide.md
+
+== JLC11 0.5.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Escribe en hex las bandas del VIX (mismo aspecto que con `color.green` y `color.red`) y unifica el naranja del fondo de backwardation en `#EF6C00`
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC11_Sentimiento_VIX.pine
+JLC11_Sentimiento_VIX_user-guide.md
+JLC11_Sentimiento_VIX_technical-guide.md
+
+== JLC61 0.4.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Pasa la EMA 20 al azul `#1565C0`, el mismo que JLC81 y JLC91
+ * Usa los hex de la paleta (`#C62828`, `#2E7D32`) en las líneas de último máximo y mínimo
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC61_Diagnostico_PrecioEMA20.pine
+JLC61_Diagnostico_PrecioEMA20_user-guide.md
+JLC61_Diagnostico_PrecioEMA20_technical-guide.md
+
+== JLC81 0.4.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Usa los hex de la paleta (`#C62828`, `#2E7D32`) en las líneas de último máximo y mínimo; sin nombres de color de Pine
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC81_Pack_Precio.pine
+JLC81_Pack_Precio_user-guide.md
+JLC81_Pack_Precio_technical-guide.md
+
+== JLC91 0.4.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Pasa la EMA 55 a verde azulado `#00838F` y la EMA 20 a azul `#1565C0`, los mismos colores que en JLC81
+ * Usa los hex de la paleta en el stop y el semáforo
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC91_Backtest_Sistemas.pine
+JLC91_Backtest_Sistemas_user-guide.md
+JLC91_Backtest_Sistemas_technical-guide.md
+
+== JLC71 0.4.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Usa los hex de la paleta en los stops y en los fondos de invalidación; sin nombres de color de Pine
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC71_Gestion_Stops.pine
+JLC71_Gestion_Stops_user-guide.md
+JLC71_Gestion_Stops_technical-guide.md
+
+== GEN82 0.2.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Pasa %K al azul `#2962FF`, el mismo que usa el estocástico en JLC62 y JLC82
+ * Dibuja los niveles 80 y 20 del estocástico en gris, como el resto del lote (norma de trazo: el verde y el rojo se reservan a lectura direccional)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN82_Pack_EstocasticoRSI_PGI.pine
+GEN82_Pack_EstocasticoRSI_PGI_user-guide.md
+GEN82_Pack_EstocasticoRSI_PGI_technical-guide.md
+
+== JLC82 0.5.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Dibuja los niveles 80 y 20 discontinuos y 60 y 40 punteados, como JLC62 (norma de trazo)
+ * Unifica el naranja de aviso del círculo de Elder en `#EF6C00`
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC82_Pack_Momento.pine
+JLC82_Pack_Momento_user-guide.md
+JLC82_Pack_Momento_technical-guide.md
+
+== JLC51 0.5.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Unifica el naranja de aviso del círculo de Elder en `#EF6C00`
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+JLC51_Regimen_ADXDI.pine
+JLC51_Regimen_ADXDI_user-guide.md
+JLC51_Regimen_ADXDI_technical-guide.md
+
+== GEN48 0.1.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Unifica el naranja del aviso en `#EF6C00` (sin nombre de color de Pine)
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN48_Rector_DistanciaMedia50Semanas_PGI.pine
+GEN48_Rector_DistanciaMedia50Semanas_PGI_user-guide.md
+GEN48_Rector_DistanciaMedia50Semanas_PGI_technical-guide.md
+
+== GEN42 0.2.1.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Unifica el naranja del aviso de marco en `#EF6C00`; las tres SMAs no cambian
+
+ * UPDATE
+ * Cálculo, señales y alertas no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN42_Rector_MediasControl_DTR.pine
+GEN42_Rector_MediasControl_DTR_user-guide.md
+GEN42_Rector_MediasControl_DTR_technical-guide.md
+
+== GEN75 0.2.0.0 - 2026-12-20 ==
+
+ * ADDITIONS
+ * Añade a GEN75 la línea de k veces el ATR (k = 2 por defecto, de 0,1 a 50), discontinua y del mismo color que su serie, con selector para verla además de las series o en su lugar, o no verla
+ * Añade la unidad «Sigma del ATR» (ATR + k desviaciones típicas del ATR) y dos filas en el panel informativo
+ * El múltiplo y la sigma no son de Cava; Cava da el doble del rango verdadero para validar un escape (p. 203)
+ * Sin cambios en el cálculo del ATR ni en sus colores; con «No mostrar» el script se comporta como la 0.1.1.0
+
+= Archivos revisados =
+-----------------------
+GEN75_Gestion_ATR.pine
+GEN75_Gestion_ATR_user-guide.md
+GEN75_Gestion_ATR_technical-guide.md
+
+== GEN76 0.2.0.0 - 2026-12-20 ==
+
+ * ADDITIONS
+ * Añade GEN76 [GEN76 Management] Supertrend and Chandelier pullbacks: solo para largos, detecta correcciones dentro de una subida con el Supertrend y la salida Chandelier (ATR de 14 velas, dos múltiplos en cada uno, x1,5 que manda y x3 suave, y máximo de 22 velas), marca cuándo empieza y termina la corrección y cuándo se rompe el Supertrend, y dibuja en el panel de abajo el ATR en porcentaje del cierre
+ * Añade fondo en corrección, círculo, triángulo y aspa de aviso y tres alertas con la vela cerrada
+
+ * UPDATE
+ * Ninguna cifra es de Cava: Cava no trata el Supertrend ni el Chandelier; los parámetros son de uso general
+
+= Archivos revisados =
+-----------------------
+GEN76_Gestion_SupertrendChandelier.pine
+GEN76_Gestion_SupertrendChandelier_user-guide.md
+GEN76_Gestion_SupertrendChandelier_technical-guide.md
+
 == DOCUMENTACION - 2026-12-20 ==
 
  * ADDITIONS

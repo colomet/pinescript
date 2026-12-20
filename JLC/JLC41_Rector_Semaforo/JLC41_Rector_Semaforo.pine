@@ -6,7 +6,7 @@
 indicator("[JLC41 Trend] Traffic light: monthly MACD + weekly MACD + weekly stochastic {60/40}", shorttitle="JLC41 Trend light", overlay=true)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.3.1.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
 // Qué es: semáforo de tendencia con las tres condiciones de Cava: MACD mensual, MACD semanal y estocástico semanal.
 //   Muestra el estado (ALCISTA, BAJISTA o INDEFINIDO) en una tabla y en el color del fondo.
 // Cómo se lee: ALCISTA = MACD mensual cortado al alza, línea rápida del MACD semanal sobre cero y línea rápida del
@@ -115,9 +115,9 @@ posTabla = posicionInput == "Superior derecha" ? position.top_right : posicionIn
 var table t = table.new(posTabla, 3, 5, border_width = 1)
 
 if mostrarTablaInput and barstate.islast
-    table.cell(t, 0, 0, "TENDENCIA", text_color = color.white, bgcolor = colEstado, text_size = size.small)
-    table.cell(t, 1, 0, estado, text_color = color.white, bgcolor = colEstado, text_size = size.small)
-    table.cell(t, 2, 0, str.tostring(nAlcistas) + "↑ / " + str.tostring(nBajistas) + "↓", text_color = color.white, bgcolor = colEstado, text_size = size.small)
+    table.cell(t, 0, 0, "TENDENCIA", text_color = color.white, bgcolor = colEstado, text_size = size.tiny)
+    table.cell(t, 1, 0, estado, text_color = color.white, bgcolor = colEstado, text_size = size.tiny)
+    table.cell(t, 2, 0, str.tostring(nAlcistas) + "↑ / " + str.tostring(nBajistas) + "↓", text_color = color.white, bgcolor = colEstado, text_size = size.tiny)
 
     table.cell(t, 0, 1, "MACD mensual", text_size = size.tiny)
     table.cell(t, 1, 1, macdM > signalM ? "cortado al alza" : "cortado a la baja", text_size = size.tiny)

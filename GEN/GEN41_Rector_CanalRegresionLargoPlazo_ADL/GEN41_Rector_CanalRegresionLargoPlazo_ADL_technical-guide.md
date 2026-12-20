@@ -5,7 +5,7 @@ Qué es el script, qué dice la fuente y cómo se lee lo que dibuja. La configur
 | Campo | Valor |
 |---|---|
 | Procedencia | GEN. Original de okhanLAB, «Linear Regression Channel - Auto Volume Based» (nombre corto LinRegAuto), que a su vez es una versión modificada del Linear Regression Channel de TradingView. Este script es una modificación de ese original. No es de Cava: según la cabecera del script, no hay capítulo ni página que citar. Las cifras del original son `[Aportado]` y el resto del diseño es `[Propuesta]` |
-| Script | Versión 1.14.0.0 (ver control de cambios) |
+| Script | Versión 1.14.1.0 (ver control de cambios) |
 
 ---
 
@@ -126,3 +126,4 @@ Sin marca = regla de Cava con capítulo y página · `[Propuesta]` = cuantificac
 | 0.1.0.0 | 2026-11-21 | Creación, a partir del contenido técnico de la guía de uso anterior (0.21.0.0), para el código 1.6.2.0. Contrastada con el código y con el script original de okhanLAB |
 | 0.2.0.0 | 2026-12-07 | Se refiere al código 1.12.2.0 y recoge desde la 1.9.1.0. Quita el título «(300 bars)» y el autor; valores de serie 1597 y 2584 (hasta 4900); *Inicio = M2 global*; marcas de inicio y final y caja del tramo en todos los modos; leyenda con Inicio, Final y Nivel. Contrastada con el código 1.12.2.0 por lectura; no se ha probado cada cifra en TradingView |
 | 0.3.0.0 | 2026-12-07 | Se refiere al código 1.14.0.0. Añade la escala del cálculo (Lineal o Logarítmica), sus riesgos (precios ≤ 0, segmentos rectos, normalidad de los residuos) y su efecto en panel, leyenda y ventana de datos. Contrastada con el código por lectura; no se ha probado en TradingView cada cifra |
+| 0.4.0.0 | 2026-12-20 | Alineada con el script 1.14.1.0: el texto de la tabla pasa a Diminuto (estándar de tablas; antes Pequeño). |

@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN63 Diagnostic] Bollinger bands` |
 | Nombre corto | `GEN63 Bollinger` |
 | Tipo de cálculo | Volatilidad |
-| Script | Versión 0.2.0.0 del script; esta guía describe esa versión |
+| Script | Versión 0.2.1.0 del script; esta guía describe esa versión |
 
 ---
 
@@ -70,3 +70,4 @@ Se calcula sobre el símbolo y el marco del gráfico. El período son velas, no 
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0.0 | 2026-12-13 | Creación. Describe la versión 0.2.0.0 del script |
+| 0.2.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: las bandas y su relleno pasan al azul `#2962FF` |

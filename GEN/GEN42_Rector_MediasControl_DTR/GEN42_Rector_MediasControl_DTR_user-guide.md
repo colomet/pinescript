@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN42 Trend] Control SMAs: 6/70/200` |
 | Nombre corto | `GEN42 Control SMAs` |
 | Tipo de cálculo | Tendencia |
-| Script | Versión 0.2.0.0 (ver control de cambios) |
+| Script | Versión 0.2.1.0 (ver control de cambios) |
 
 ---
 
@@ -129,3 +129,4 @@ Este script usa tres SMA (6, 70 y 200 por defecto) sobre las velas del gráfico 
 | 0.4.0.0 | 2026-11-21 | Rehecha con la plantilla estándar. Describe el código 0.1.0.0: ajustes con su valor por defecto, equivalencia en tiempo, colores y marcas, alertas y marcos temporales |
 | 0.5.0.0 | 2026-11-25 | Nuevo apartado «Tipo de media y comparación con otros scripts». Título sin «Rector» ni autor: script 0.1.1.0. |
 | 0.6.0.0 | 2026-12-18 | Nuevo modo «Semanal fijo» y ajuste «Semana»: tabla de ajustes, apartado del modo, marcos temporales. Script 0.2.0.0. |
+| 0.7.0.0 | 2026-12-20 | Alineada con el script 0.2.1.0: la etiqueta de aviso de marco pasa al naranja de aviso `#EF6C00`; la SMA intermedia mantiene el color del autor original |

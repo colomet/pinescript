@@ -6,7 +6,7 @@
 indicator("[JLC42 Trend] Dashboard: MACD + stochastic + CCI + ADX/DI + EMA, monthly/weekly/daily", shorttitle="JLC42 Dashboard", overlay=true)
 
 // ————— About
-// Versión: 0.3.0.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
+// Versión: 0.3.1.0 · Explicit Versioning (W.X.Y.Z) · 22/11/2026
 // Qué es: tablero con MACD, estocástico, CCI, ADX/DI y medias exponenciales en los marcos mensual, semanal y
 //   diario a la vez. Ocupa un solo slot, no dibuja nada sobre el precio y reúne en una tabla indicadores de
 //   escalas distintas, porque lo que se compara son estados y no alturas.
@@ -73,7 +73,7 @@ int ema55LenInput   = input.int(55, "EMA larga", minval = 1, group = "Parámetro
 
 // Presentación de la tabla
 string posicionInput = input.string("Superior derecha", "Posición", options = ["Superior derecha", "Superior izquierda", "Inferior derecha", "Inferior izquierda"], group = "Presentación")
-string tamanoInput = input.string("Pequeño", "Tamaño de texto", options = ["Diminuto", "Pequeño", "Normal"], group = "Presentación")
+string tamanoInput = input.string("Diminuto", "Tamaño de texto", options = ["Diminuto", "Pequeño", "Normal"], group = "Presentación")
 bool verValoresInput = input.bool(true, "Mostrar valores numéricos junto al estado", group = "Presentación")
 
 // ————— Function declarations
