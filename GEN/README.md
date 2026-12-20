@@ -8,6 +8,16 @@ Las normas de nombres, versiones y licencia están en el [README principal](../R
 
 La familia dice para qué sirve el script (primera cifra del número); el tipo de cálculo, cómo está calculado. Los scripts van por familia y, dentro de ella, por número.
 
+Si una familia aún no tiene ningún script, aparece con una fila «n/a»: la familia existe en la nomenclatura, pero todavía no está creada.
+
+### 1x · Sentimiento
+
+¿Qué creen los participantes?
+
+| Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
+|---|---|---|---|---|
+| n/a | n/a | n/a: familia sin ningún script todavía. | n/a | n/a |
+
 ### 2x · Amplitud
 
 ¿Qué hacen los valores?
@@ -15,6 +25,14 @@ La familia dice para qué sirve el script (primera cifra del número); el tipo d
 | Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
 |---|---|---|---|---|
 | [GEN21_Amplitud_SPXAmplitud](GEN21_Amplitud_SPXAmplitud/) | Oscilador | Amplitud del S&P 500: el % de valores sobre su media de 50 sesiones (S5FI) y de 200 (S5TH). Marca una divergencia cuando el índice hace máximos o mínimos y la amplitud no lo acompaña. | Código propio (colomet) · MPL 2.0. No reutiliza código ajeno. | [uso](GEN21_Amplitud_SPXAmplitud/GEN21_Amplitud_SPXAmplitud_user-guide.md) · [técnica](GEN21_Amplitud_SPXAmplitud/GEN21_Amplitud_SPXAmplitud_technical-guide.md) |
+
+### 3x · Comparativa
+
+¿Qué activo o sector es el fuerte?
+
+| Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
+|---|---|---|---|---|
+| n/a | n/a | n/a: familia sin ningún script todavía. | n/a | n/a |
 
 ### 4x · Rector
 
@@ -29,6 +47,14 @@ La familia dice para qué sirve el script (primera cifra del número); el tipo d
 | [GEN46_Rector_MediaPonderada14_PGI](GEN46_Rector_MediaPonderada14_PGI/) | Tendencia | Media móvil ponderada (WMA) del precio, de 14 velas por defecto, sobre el gráfico. No genera señales ni alertas. No se publica en TradingView. | Código propio (colomet) · MPL 2.0. Pablo Gil (canal Pablo Gil Trader) usa esta media de 14 en intradía; el periodo viene de él, sin contrastar con su vídeo. | [uso](GEN46_Rector_MediaPonderada14_PGI/GEN46_Rector_MediaPonderada14_PGI_user-guide.md) · [técnica](GEN46_Rector_MediaPonderada14_PGI/GEN46_Rector_MediaPonderada14_PGI_technical-guide.md) |
 | [GEN47_Rector_SMA50_PGI](GEN47_Rector_SMA50_PGI/) | Tendencia | Media simple (SMA) del precio, de 50 velas por defecto, sobre el gráfico. No genera señales ni alertas. No se publica en TradingView. | Código propio (colomet) · MPL 2.0. El periodo 50 es de Pablo Gil (canal Pablo Gil Trader), sin contrastar con su vídeo. | [uso](GEN47_Rector_SMA50_PGI/GEN47_Rector_SMA50_PGI_user-guide.md) · [técnica](GEN47_Rector_SMA50_PGI/GEN47_Rector_SMA50_PGI_technical-guide.md) |
 | [GEN48_Rector_DistanciaMedia50Semanas_PGI](GEN48_Rector_DistanciaMedia50Semanas_PGI/) | Oscilador | Distancia del precio a su media simple de 50 semanas, en un panel propio con línea cero. Unidad (porcentaje o precio) y semana (en curso o cerrada) ajustables. No se publica en TradingView. | Código propio (colomet) · MPL 2.0. La idea y el periodo son de Pablo Gil (canal Pablo Gil Trader), sin contrastar con su vídeo. Unidad y signo, propuesta propia. | [uso](GEN48_Rector_DistanciaMedia50Semanas_PGI/GEN48_Rector_DistanciaMedia50Semanas_PGI_user-guide.md) · [técnica](GEN48_Rector_DistanciaMedia50Semanas_PGI/GEN48_Rector_DistanciaMedia50Semanas_PGI_technical-guide.md) |
+
+### 5x · Régimen
+
+¿Qué tipo de sistema aplica hoy?
+
+| Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
+|---|---|---|---|---|
+| n/a | n/a | n/a: familia sin ningún script todavía. | n/a | n/a |
 
 ### 6x · Diagnóstico
 
@@ -56,6 +82,14 @@ Varios de los anteriores reunidos en un solo indicador.
 | Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
 |---|---|---|---|---|
 | [GEN82_Pack_EstocasticoRSI_PGI](GEN82_Pack_EstocasticoRSI_PGI/) | Oscilador | Estocástico (con %K suavizado y %D) y RSI en un solo panel. | Pablo Gil, script «Estocástico + RSI Unificados»: de él solo vienen los parámetros (estocástico 18-9-5 y RSI 14). El código es propio (colomet) · MPL 2.0. | [uso](GEN82_Pack_EstocasticoRSI_PGI/GEN82_Pack_EstocasticoRSI_PGI_user-guide.md) · [técnica](GEN82_Pack_EstocasticoRSI_PGI/GEN82_Pack_EstocasticoRSI_PGI_technical-guide.md) |
+
+### 9x · Backtest
+
+¿Habría funcionado?
+
+| Script | Tipo de cálculo | Qué hace | Crédito y licencia | Guías |
+|---|---|---|---|---|
+| n/a | n/a | n/a: familia sin ningún script todavía. | n/a | n/a |
 
 La versión vigente de cada script está en la cabecera del código y su historial, en el [CHANGELOG](../CHANGELOG.md).
 

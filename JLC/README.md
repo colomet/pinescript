@@ -8,6 +8,8 @@ Las normas de nombres, versiones y licencia están en el [README principal](../R
 
 La familia dice para qué sirve el script (primera cifra del número); el tipo de cálculo, cómo está calculado. Los scripts van por familia y, dentro de ella, por número.
 
+Si una familia aún no tiene ningún script, aparece con una fila «n/a»: la familia existe en la nomenclatura, pero todavía no está creada.
+
 ### 1x · Sentimiento
 
 ¿Qué creen los participantes?
@@ -16,6 +18,14 @@ La familia dice para qué sirve el script (primera cifra del número); el tipo d
 |---|---|---|---|---|
 | [JLC11_Sentimiento_VIX](JLC11_Sentimiento_VIX/) | 0.4.0.0 | — | VIX frente a su media de 10 sesiones, con bandas del −5 %, +5 % y +12 %. | [uso](JLC11_Sentimiento_VIX/JLC11_Sentimiento_VIX_user-guide.md) · [técnica](JLC11_Sentimiento_VIX/JLC11_Sentimiento_VIX_technical-guide.md) |
 | [JLC12_Sentimiento_PutCall](JLC12_Sentimiento_PutCall/) | 0.5.0.0 | Volatilidad | Ratio put/call del CBOE con bandas de Bollinger (media de 20 sesiones, desviación 2) para señalar extremos de miedo. | [uso](JLC12_Sentimiento_PutCall/JLC12_Sentimiento_PutCall_user-guide.md) · [técnica](JLC12_Sentimiento_PutCall/JLC12_Sentimiento_PutCall_technical-guide.md) |
+
+### 2x · Amplitud
+
+¿Qué hacen los valores?
+
+| Script | Versión | Tipo de cálculo | Qué hace | Guías |
+|---|---|---|---|---|
+| n/a | n/a | n/a | n/a: familia sin ningún script todavía. | n/a |
 
 ### 3x · Comparativa
 
