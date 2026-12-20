@@ -11,7 +11,7 @@ Es un proyecto independiente: las personas y entidades en las que se basa se cit
 | [`JLC/`](JLC/README.md) | Indicadores que aplican reglas publicadas por José Luis Cava en sus libros. Cada script cita en su cabecera el capítulo y la página de donde sale la regla. |
 | [`GEN/`](GEN/README.md) | Todo lo demás: scripts propios y adaptaciones de scripts de otros autores, siempre con su crédito. |
 
-Cada carpeta tiene su índice con los scripts que contiene y el enlace a la carpeta de cada uno. En la raíz están también el [`CHANGELOG.md`](CHANGELOG.md), con el historial de versiones de cada script, la [`LICENSE`](LICENSE) y la [`BIBLIOGRAFIA.md`](BIBLIOGRAFIA.md), con las fuentes de los scripts.
+Cada carpeta tiene su índice con los scripts que contiene y el enlace a la carpeta de cada uno. En la raíz están también el [`CHANGELOG.md`](CHANGELOG.md), con el historial de versiones de cada script, la [`LICENSE`](LICENSE), la [`BIBLIOGRAFIA.md`](BIBLIOGRAFIA.md), con las fuentes de los scripts, y el [`LENGUAJE-VISUAL.md`](LENGUAJE-VISUAL.md), con lo que significa cada color, forma y trazo de los indicadores.
 
 Para colaborar, mira [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md). Para avisar de un problema de seguridad, [`.github/SECURITY.md`](.github/SECURITY.md).
 
@@ -86,6 +86,8 @@ Las cabeceras y las cifras del código llevan una marca cuando algo no es regla 
 | `[Aportado]` | Pieza de terceros dentro de un script JLC |
 | `[Elaboración]` | Simétrico o extensión de una regla de la fuente |
 | `[Hueco declarado]` | La fuente lo tiene y el código no |
+
+Qué significa cada color, forma (▲ ▼ ✕ ● ◆) y trazo (continuo, discontinuo, punteado) de los gráficos está en [`LENGUAJE-VISUAL.md`](LENGUAJE-VISUAL.md).
 
 ## Versiones
 

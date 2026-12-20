@@ -35,6 +35,17 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== DOCUMENTACION - 2026-12-20 ==
+
+ * ADDITIONS
+ * Añade LENGUAJE-VISUAL.md: qué significan los colores, las marcas (▲ ▼ ✕ ● ◆), los trazos, los grosores y los porcentajes de los indicadores, con las excepciones por script y una lista de comprobación para scripts nuevos
+ * Enlaza LENGUAJE-VISUAL.md desde el README
+
+= Archivos revisados =
+-----------------------
+LENGUAJE-VISUAL.md
+README.md
+
 == GEN21 0.1.4.0 - 2026-12-20 ==
 
  * ENHANCEMENTS
