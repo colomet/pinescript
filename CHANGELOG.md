@@ -35,6 +35,19 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN21 0.1.4.0 - 2026-12-20 ==
+
+ * ENHANCEMENTS
+ * Muestra S5FI y S5TH con el signo % en la escala, la leyenda y la ventana de datos (format.percent)
+
+ * UPDATE
+ * El valor no cambia: format.percent solo añade el signo, no multiplica por 100; los niveles 30 / 50 / 70, el cálculo y las alertas siguen igual
+
+= Archivos revisados =
+-----------------------
+GEN21_Amplitud_SPXAmplitud.pine
+GEN21_Amplitud_SPXAmplitud_user-guide.md
+
 == GEN75 0.1.1.0 - 2026-12-19 ==
 
  * ADDITIONS

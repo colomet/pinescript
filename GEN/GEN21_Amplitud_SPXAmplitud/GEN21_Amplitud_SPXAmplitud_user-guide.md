@@ -7,7 +7,7 @@ Cómo se añade y se ajusta. Qué dice la fuente y cómo se lee, en la guía té
 | Título en TradingView | `[GEN21 Breadth] SPX vs S5FI/S5TH: divergence {50d/200d}` |
 | Nombre corto | `GEN21 Breadth` |
 | Tipo de cálculo | Oscilador |
-| Script | Versión 0.1.3.0 |
+| Script | Versión 0.1.4.0 |
 
 ---
 
@@ -82,3 +82,4 @@ Diario y superiores. En intradía los datos de amplitud no existen y el panel sa
 | 0.2.0.0 | 2026-11-21 | Adaptada a la plantilla estándar: título igual al del código, alertas con la condición de cada una, grupos de ajustes |
 | 0.3.0.0 | 2026-12-13 | Alineada con el código 0.1.3.0: marcas con opacidad suave (convención del lote) |
 | 0.3.0.1 | 2026-12-13 | Corrige la versión del script de la tabla inicial: decía 0.1.1.0 y la guía describe el código 0.1.3.0 |
+| 0.3.1.0 | 2026-12-20 | Alineada con el código 0.1.4.0: las líneas se muestran con el signo % (sin cambiar el valor) |

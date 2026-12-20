@@ -4,10 +4,10 @@
 
 //@version=6
 indicator("[GEN21 Breadth] SPX vs S5FI/S5TH: divergence {50d/200d}", shorttitle = "GEN21 Breadth", overlay = false,
- precision = 1)
+ precision = 1, format = format.percent)
 
 // ————— About
-// Versión: 0.1.3.0 (Explicit Versioning W.X.Y.Z) · 2026-12-13.
+// Versión: 0.1.4.0 (Explicit Versioning W.X.Y.Z) · 2026-12-20.
 // Qué es: panel de amplitud del S&P 500. Dibuja el % de valores sobre su media de 50 sesiones (S5FI) y de 200
 // (S5TH) y marca cuando el índice hace máximos (o mínimos) de la ventana mientras la amplitud no lo
 // acompaña: divergencia.
