@@ -1,0 +1,343 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN40 Trend] Oscillator Trendlines", shorttitle = "GEN40 Osc Lines", overlay = false, precision = 2,
+     max_lines_count = 10, max_labels_count = 200)
+
+// ————— About
+// Versión: 0.1.0.0 · Explicit Versioning (W.X.Y.Z) · 20/12/2026 · BORRADOR
+// Qué es: dibuja sobre el propio oscilador (RSI o CCI) las dos rectas que cierran un triángulo: un soporte que sube
+//   por sus mínimos y una resistencia que baja por sus máximos. Marca el corte, que suele anticipar el giro del
+//   precio.
+// Cómo se lee: ▲ verde abajo = el oscilador sale por arriba de la resistencia (posible compra). ▼ rojo arriba = el
+//   oscilador cae bajo el soporte (posible venta). ◆ gris = pivote que toca la recta. Etiqueta: Formando, Roto al
+//   alza o Roto a la baja, y velas que faltan hasta el vértice. Una marca por recta cada cierto número de velas.
+// Datos y marco: solo el gráfico actual; cualquier marco, pensado para diario y semanal. Va en su propio panel y se
+//   puede usar sin el script de precio.
+// Fuente: José Luis Cava, El arte de especular, cap. VII «Commodity Channel Index»: fórmula y precio significativo,
+//   pp. 185-186; niveles de más-menos 50 y más-menos 100, p. 187. Cava traza rectas directrices sobre el RSI
+//   (cap. del RSI, página por confirmar). Buscarlas de forma automática es propuesta propia.
+// Créditos: código reescrito. Parte de un script de autor no confirmado que cita conceptos de Trend Lines v2
+//   (© LonesomeTheBlue, MPL 2.0); licencia y alcance de lo tomado, por confirmar.
+// Marcas: sin marca = regla de la fuente.
+//   [Propuesta] longitud 14; pivotes; tolerancia en puntos; perforaciones; toques mínimos; historial; criterio de la
+//   recta más larga; separación entre marcas.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const string GRUPO_OSC = "Oscilador"
+const string GRUPO_RECTAS = "Rectas"
+const string GRUPO_RANGO = "Rango temporal"
+const string GRUPO_VISUAL = "Visualización"
+const string OSC_RSI = "RSI"
+const string OSC_CCI = "CCI"
+const string CRIT_LARGA = "La más larga"
+const string CRIT_TOQUES = "Más toques"
+const int LENGTH_DEFAULT = 14 // [Propuesta] igual que el resto del lote
+const color COLOR_OSC = #2962FF
+const color COLOR_SOPORTE = #0097A7
+const color COLOR_RESISTENCIA = #D500F9
+const color COLOR_COMPRA = #2E7D32
+const color COLOR_VENTA = #C62828
+const color COLOR_PIVOTE = #9E9E9E
+
+
+// ————— Inputs
+string oscTypeInput = input.string(OSC_RSI, "Oscilador", options = [OSC_RSI, OSC_CCI], group = GRUPO_OSC,
+     tooltip = "RSI (0 a 100) o CCI de Cava. Con CCI ajusta los tres niveles: 100, 0 y -100, y la tolerancia.")
+int oscLengthInput = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = 1, maxval = 500, group = GRUPO_OSC,
+     tooltip = "Velas del oscilador. Más velas: más lento y más suave. 14 velas: unas 3 semanas en diario.")
+float rsiSourceInput = input.source(close, "Fuente del RSI", group = GRUPO_OSC,
+     tooltip = "Precio con el que se calcula el RSI. Por defecto: cierre.")
+float cciSourceInput = input.source(hlc3, "Fuente del CCI", group = GRUPO_OSC,
+     tooltip = "Precio significativo de Cava: máximo, mínimo y cierre entre 3 (pp. 185-186).")
+float levelHighInput = input.float(70.0, "Nivel alto", group = GRUPO_OSC,
+     tooltip = "Línea de sobrecompra. RSI: 70. CCI: 100 (Cava usa 50 o 100, p. 187). Solo cambia el dibujo.")
+float levelMidInput = input.float(50.0, "Nivel medio", group = GRUPO_OSC,
+     tooltip = "Línea central. RSI: 50. CCI: 0. Solo cambia el dibujo.")
+float levelLowInput = input.float(30.0, "Nivel bajo", group = GRUPO_OSC,
+     tooltip = "Línea de sobreventa. RSI: 30. CCI: -100. Solo cambia el dibujo.")
+
+int pivotLenInput = input.int(5, "Fuerza del pivote (velas a cada lado)", minval = 2, maxval = 20,
+     group = GRUPO_RECTAS,
+     tooltip = "Un pivote se confirma esta cantidad de velas después. Más velas: menos pivotes y más tarde.")
+string criterionInput = input.string(CRIT_LARGA, "Elegir la recta", options = [CRIT_LARGA, CRIT_TOQUES],
+     group = GRUPO_RECTAS,
+     tooltip = "La más larga: mayor distancia entre su primer y último toque. Más toques: la que toca más pivotes.")
+int lookbackInput = input.int(40, "Pivotes que se consideran", minval = 10, maxval = 100, group = GRUPO_RECTAS,
+     tooltip = "Cuántos pivotes recientes busca. El coste crece con el cubo: 100 es el máximo y puede hacer lento " +
+     "el script. 40 pivotes: unas 300 a 400 velas con los ajustes por defecto.")
+int minTouchesInput = input.int(3, "Toques mínimos por recta", minval = 2, maxval = 10, group = GRUPO_RECTAS,
+     tooltip = "Pivotes que debe tocar una recta para valer. La fuente no cuantifica «varios puntos».")
+float tolInput = input.float(5.0, "Tolerancia de toque (puntos)", minval = 0.5, step = 0.5, group = GRUPO_RECTAS,
+     tooltip = "Distancia máxima en puntos del oscilador para que un pivote cuente como toque. " +
+     "RSI: unos 5. CCI de 14 velas: unos 15.")
+int maxBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10, group = GRUPO_RECTAS,
+     tooltip = "Pivotes que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+int minGapInput = input.int(10, "Velas mínimas entre marcas de la misma recta", minval = 0, maxval = 200,
+     group = GRUPO_RECTAS,
+     tooltip = "Evita ráfagas de ▲ ▼: tras una marca, la misma recta no da otra hasta pasadas estas velas. " +
+     "0: sin límite.")
+
+bool useStartDateInput = input.bool(false, "Limitar por fecha de inicio", group = GRUPO_RANGO,
+     tooltip = "Ignora los pivotes anteriores a la fecha indicada.")
+int startYearInput = input.int(2023, "Año", minval = 1970, maxval = 2100, group = GRUPO_RANGO,
+     tooltip = "Año de inicio, de 1970 a 2100.")
+int startMonthInput = input.int(1, "Mes", minval = 1, maxval = 12, group = GRUPO_RANGO,
+     tooltip = "Mes de inicio, de 1 a 12.")
+int startDayInput = input.int(1, "Día", minval = 1, maxval = 31, group = GRUPO_RANGO,
+     tooltip = "Día de inicio, de 1 a 31.")
+
+color oscColorInput = input.color(COLOR_OSC, "Color del oscilador", group = GRUPO_VISUAL)
+color supColorInput = input.color(COLOR_SOPORTE, "Color del soporte", group = GRUPO_VISUAL)
+color resColorInput = input.color(COLOR_RESISTENCIA, "Color de la resistencia", group = GRUPO_VISUAL)
+bool showTouchesInput = input.bool(true, "Marcar toques (◆)", group = GRUPO_VISUAL,
+     tooltip = "Rombo gris en cada pivote que toca la recta elegida.")
+int apexMaxInput = input.int(300, "Vértice: velas máximas para mostrarlo", minval = 10, maxval = 2000,
+     group = GRUPO_VISUAL,
+     tooltip = "Si las dos rectas se cortan más lejos que esto, la etiqueta dice «sin vértice cercano».")
+bool showStatusInput = input.bool(true, "Etiqueta de estado", group = GRUPO_VISUAL,
+     tooltip = "Estado del triángulo y velas hasta el vértice, a la derecha del último dato.")
+
+string fichaInput = input.text_area("Rectas sobre el RSI o el CCI. ▲ rompe la resistencia, ▼ pierde el soporte, " +
+     "◆ toque.", "Ficha", active = false)
+
+
+// ————— Function declarations
+//@type Recta guardada: puntos, pendiente, toques, aviso ya dado, línea y rombos de toque.
+type Ray
+    int x1
+    float y1
+    int x2
+    float slope
+    int touches
+    bool fired
+    int lastFire
+    line ln
+    array<label> marks
+
+//@function Valor de una recta en una vela.
+//@param x1 Vela de origen.
+//@param y1 Valor del oscilador en el origen.
+//@param slope Pendiente por vela.
+//@param x Vela en la que se evalúa.
+//@returns Valor de la recta en la vela x.
+rayAt(int x1, float y1, float slope, int x) =>
+    y1 + slope * (x - x1)
+
+//@function Busca la recta mejor puntuada entre los pivotes dados.
+//@param bars Velas de los pivotes, de más antiguo a más reciente.
+//@param vals Valor del oscilador en cada pivote.
+//@param isSupport Verdadero si la recta va por debajo (mínimos), falso por encima (máximos).
+//@param slopeDir 1 solo creciente, -1 solo decreciente, 0 cualquiera.
+//@param reqTouches Toques mínimos.
+//@param tol Tolerancia de toque en puntos del oscilador.
+//@param maxBrk Perforaciones leves permitidas.
+//@param longest Verdadero para preferir la más larga; falso, la de más toques.
+//@returns Tupla: dos puntos, pendiente y toques. Todo na si no hay recta válida.
+findBestRay(array<int> bars, array<float> vals, bool isSupport, int slopeDir, int reqTouches, float tol,
+     int maxBrk, bool longest) =>
+    int total = bars.size()
+    int bestTouches = 0
+    int bestSpan = 0
+    int bestX1 = na
+    float bestY1 = na
+    int bestX2 = na
+    float bestY2 = na
+    float bestSlope = na
+    if total >= reqTouches
+        for i = 0 to total - reqTouches
+            int x1 = bars.get(i)
+            float y1 = vals.get(i)
+            for j = i + 1 to total - 1
+                int x2 = bars.get(j)
+                float y2 = vals.get(j)
+                bool rightDir = slopeDir == 0 or (slopeDir > 0 ? y2 > y1 : y2 < y1)
+                if x2 > x1 and rightDir
+                    float slope = (y2 - y1) / (x2 - x1)
+                    int touches = 0
+                    int breaks = 0
+                    int firstTouch = na
+                    int lastTouch = na
+                    for k = i to total - 1
+                        int xk = bars.get(k)
+                        float yk = vals.get(k)
+                        float lineY = y1 + slope * (xk - x1)
+                        bool broken = isSupport ? yk < lineY - tol : yk > lineY + tol
+                        if broken
+                            breaks += 1
+                            if breaks > maxBrk
+                                break
+                        else if math.abs(yk - lineY) <= tol
+                            touches += 1
+                            if na(firstTouch)
+                                firstTouch := xk
+                            lastTouch := xk
+                    if breaks <= maxBrk and touches >= reqTouches
+                        int span = lastTouch - firstTouch
+                        bool better = false
+                        if na(bestX1)
+                            better := true
+                        else if longest
+                            better := span > bestSpan or (span == bestSpan and touches > bestTouches)
+                        else
+                            better := touches > bestTouches or (touches == bestTouches and span > bestSpan)
+                        if better
+                            bestTouches := touches
+                            bestSpan := span
+                            bestX1 := x1
+                            bestY1 := y1
+                            bestX2 := x2
+                            bestY2 := y2
+                            bestSlope := slope
+    [bestX1, bestY1, bestX2, bestY2, bestSlope, bestTouches]
+
+//@function Comprueba que ha pasado el mínimo de velas desde la última marca de la recta.
+//@param r Recta que se consulta.
+//@returns Verdadero si puede dar otra marca.
+gapOk(Ray r) =>
+    na(r.lastFire) or bar_index - r.lastFire >= minGapInput
+
+//@function Guarda la recta nueva, la dibuja y rehace los rombos de toque.
+//@param r Recta que se actualiza.
+//@param x1 Vela del primer punto.
+//@param y1 Valor del primer punto.
+//@param x2 Vela del segundo punto.
+//@param y2 Valor del segundo punto.
+//@param slope Pendiente por vela.
+//@param touches Toques de la recta.
+//@param c Color de la línea.
+//@param bars Velas de los pivotes.
+//@param vals Valor del oscilador en cada pivote.
+//@returns Verdadero si la recta ha cambiado.
+applyRay(Ray r, int x1, float y1, int x2, float y2, float slope, int touches, color c, array<int> bars,
+     array<float> vals) =>
+    bool changed = false
+    if not na(x1)
+        changed := na(r.x1) or x1 != r.x1 or x2 != r.x2
+        if changed
+            r.fired := false
+        r.x1 := x1
+        r.y1 := y1
+        r.x2 := x2
+        r.slope := slope
+        r.touches := touches
+        r.ln.delete()
+        r.ln := line.new(x1, y1, x2, y2, xloc = xloc.bar_index, extend = extend.right, color = c,
+             style = line.style_dashed, width = 1)
+        for lbl in r.marks
+            lbl.delete()
+        r.marks.clear()
+        if showTouchesInput
+            for k = 0 to bars.size() - 1
+                int xk = bars.get(k)
+                float yk = vals.get(k)
+                if xk >= x1 and math.abs(yk - rayAt(x1, y1, slope, xk)) <= tolInput
+                    r.marks.push(label.new(xk, yk, "◆", xloc = xloc.bar_index, yloc = yloc.price,
+                         style = label.style_none, textcolor = COLOR_PIVOTE, size = size.tiny))
+    changed
+
+
+// ————— Calculations
+// RSI estándar y CCI de Cava con precio significativo (cap. VII, pp. 185-186)
+float rsiVal = ta.rsi(rsiSourceInput, oscLengthInput)
+float cciVal = ta.cci(cciSourceInput, oscLengthInput)
+float oscVal = oscTypeInput == OSC_RSI ? rsiVal : cciVal
+// Pivotes del oscilador: [Propuesta] se confirman pivotLen velas después
+float oscPivLow = ta.pivotlow(oscVal, pivotLenInput, pivotLenInput)
+float oscPivHigh = ta.pivothigh(oscVal, pivotLenInput, pivotLenInput)
+int startTime = timestamp(startYearInput, startMonthInput, startDayInput, 0, 0, 0)
+bool inRange = not useStartDateInput or time[pivotLenInput] >= startTime
+bool longest = criterionInput == CRIT_LARGA
+
+var array<int> lowBars = array.new<int>()
+var array<float> lowVals = array.new<float>()
+var array<int> highBars = array.new<int>()
+var array<float> highVals = array.new<float>()
+var Ray oscSup = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var Ray oscRes = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var label oscStatus = na
+var int oscState = 0 // 1 = roto al alza, -1 = roto a la baja, 0 = formando
+
+// Soporte creciente sobre los mínimos del oscilador
+if not na(oscPivLow) and inRange
+    int pBar = bar_index - pivotLenInput
+    if lowBars.size() == 0 or lowBars.last() != pBar
+        lowBars.push(pBar)
+        lowVals.push(oscPivLow)
+        if lowBars.size() > lookbackInput
+            lowBars.shift()
+            lowVals.shift()
+        [x1, y1, x2, y2, slope, touches] = findBestRay(lowBars, lowVals, true, 1, minTouchesInput, tolInput,
+             maxBreaksInput, longest)
+        if applyRay(oscSup, x1, y1, x2, y2, slope, touches, supColorInput, lowBars, lowVals) and oscState == -1
+            oscState := 0
+
+// Resistencia decreciente sobre los máximos del oscilador
+if not na(oscPivHigh) and inRange
+    int pBar = bar_index - pivotLenInput
+    if highBars.size() == 0 or highBars.last() != pBar
+        highBars.push(pBar)
+        highVals.push(oscPivHigh)
+        if highBars.size() > lookbackInput
+            highBars.shift()
+            highVals.shift()
+        [x1, y1, x2, y2, slope, touches] = findBestRay(highBars, highVals, false, -1, minTouchesInput, tolInput,
+             maxBreaksInput, longest)
+        if applyRay(oscRes, x1, y1, x2, y2, slope, touches, resColorInput, highBars, highVals) and oscState == 1
+            oscState := 0
+
+// Ruptura: cambio de estado, el oscilador cruza la recta vigente en esa vela (usa la recta conocida entonces)
+float supNow = rayAt(oscSup.x1, oscSup.y1, oscSup.slope, bar_index)
+float supPrev = rayAt(oscSup.x1, oscSup.y1, oscSup.slope, bar_index - 1)
+float resNow = rayAt(oscRes.x1, oscRes.y1, oscRes.slope, bar_index)
+float resPrev = rayAt(oscRes.x1, oscRes.y1, oscRes.slope, bar_index - 1)
+bool oscBreakDown = not oscSup.fired and gapOk(oscSup) and not na(supNow) and not na(oscVal[1]) and
+     oscVal[1] >= supPrev and oscVal < supNow
+bool oscBreakUp = not oscRes.fired and gapOk(oscRes) and not na(resNow) and not na(oscVal[1]) and
+     oscVal[1] <= resPrev and oscVal > resNow
+if oscBreakDown
+    oscSup.fired := true
+    oscSup.lastFire := bar_index
+    oscState := -1
+if oscBreakUp
+    oscRes.fired := true
+    oscRes.lastFire := bar_index
+    oscState := 1
+
+// Estado en la última vela: vértice = punto donde se cortan soporte y resistencia
+if barstate.islast and showStatusInput
+    oscStatus.delete()
+    float den = oscSup.slope - oscRes.slope
+    string apexTxt = ""
+    if not na(den) and den != 0
+        float apexX = (oscRes.y1 - oscSup.y1 + oscSup.slope * oscSup.x1 - oscRes.slope * oscRes.x1) / den
+        int toApex = int(math.round(apexX - bar_index))
+        apexTxt := toApex > apexMaxInput ? " · sin vértice cercano" : toApex > 0 ?
+             " · vértice en " + str.tostring(toApex) + " velas" : " · vértice superado"
+    string stateTxt = na(oscSup.x1) or na(oscRes.x1) ? "Sin triángulo" :
+         oscState == 1 ? "Roto al alza" : oscState == -1 ? "Roto a la baja" : "Formando"
+    oscStatus := label.new(bar_index + 3, oscVal, stateTxt + apexTxt, xloc = xloc.bar_index, yloc = yloc.price,
+         style = label.style_label_left, color = color.new(color.gray, 80), textcolor = color.gray,
+         size = size.small)
+
+
+// ————— Visuals
+hline(levelHighInput, "Nivel alto", color = color.gray, linestyle = hline.style_dashed)
+hline(levelMidInput, "Nivel medio", color = color.gray, linestyle = hline.style_solid)
+hline(levelLowInput, "Nivel bajo", color = color.gray, linestyle = hline.style_dashed)
+plot(oscVal, "Oscilador", color = oscColorInput, linewidth = 2)
+plotshape(oscBreakUp, "Oscilador rompe la resistencia", style = shape.triangleup, location = location.bottom,
+     color = color.new(COLOR_COMPRA, 40), size = size.tiny)
+plotshape(oscBreakDown, "Oscilador pierde el soporte", style = shape.triangledown, location = location.top,
+     color = color.new(COLOR_VENTA, 40), size = size.tiny)
+
+
+// ————— Alerts
+alertcondition(oscBreakUp, "GEN40 Oscilador · rompe la resistencia",
+     "El oscilador ha cruzado por encima de su recta de resistencia.")
+alertcondition(oscBreakDown, "GEN40 Oscilador · pierde el soporte",
+     "El oscilador ha cruzado por debajo de su recta de soporte.")

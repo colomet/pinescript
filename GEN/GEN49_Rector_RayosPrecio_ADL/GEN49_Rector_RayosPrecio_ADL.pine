@@ -1,0 +1,658 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator("[GEN49 Trend] Price Trendlines", shorttitle = "GEN49 Price Lines", overlay = true, precision = 2,
+     max_lines_count = 30, max_labels_count = 450, max_bars_back = 5000)
+
+// ————— About
+// Versión: 0.2.0.0 · Explicit Versioning (W.X.Y.Z) · 21/12/2026 · BORRADOR
+// Qué es: rectas de tendencia sobre el precio. Soporte que sube y resistencia por arriba, en dos escalas: las
+//   rectas actuales (pivotes recientes) y las rectas largas, que nacen en los primeros pivotes del historial.
+//   Más una directriz bajista desde el máximo más alto de la ventana. Juntas permiten ver el triángulo.
+// Cómo se lee: cian = soporte actual; azul = soporte desde el origen; magenta = resistencia actual; marrón =
+//   resistencia desde el origen; naranja = directriz bajista del máximo. ▲ verde = el cierre rompe la directriz
+//   al alza (posible compra); ▼ rojo = el cierre pierde el soporte (posible venta). ◆ gris = pivote que toca.
+//   La tabla de estado, en el lado que elijas, da el precio de cada recta ahora, el estado del triángulo y el
+//   vértice en velas. Cada recta tiene sus propios ajustes (mostrar, color, trazo, toques, tolerancia). El modo
+//   «Solo las largas» oculta las rectas actuales y mide avisos y triángulo con el soporte largo.
+// Datos y marco: solo el gráfico actual; cualquier marco, pensado para diario y semanal. Las rectas largas usan
+//   todo el historial cargado (hasta 5.000 velas).
+// Fuente: José Luis Cava, El arte de especular: rectas directrices sobre el precio (cap. del RSI, página por
+//   confirmar). Buscarlas de forma automática, elegir la más larga y anclarlas en el origen es propuesta propia.
+// Créditos: código reescrito. Parte de un script de autor no confirmado que cita conceptos de Trend Lines v2
+//   (© LonesomeTheBlue, MPL 2.0); licencia y alcance de lo tomado, por confirmar.
+// Marcas: sin marca = regla de la fuente.
+//   [Propuesta] pivotes; tolerancias; perforaciones; toques mínimos; historial; ventana de la directriz; criterio
+//   de la recta más larga; pivotes y tolerancia de las rectas largas; colores de las rectas largas; ajustes
+//   propios por recta y modo «Solo las largas».
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const string GRUPO_MODO = "Modo de rectas"
+const string GRUPO_SUPCUR = "Soporte actual"
+const string GRUPO_RESCUR = "Resistencia actual"
+const string GRUPO_SUPLARGO = "Soporte desde el origen"
+const string GRUPO_RESLARGO = "Resistencia desde el origen"
+const string GRUPO_MACRO = "Directriz bajista del máximo"
+const string GRUPO_RECTAS = "General de las rectas"
+const string GRUPO_LARGAS = "General de las rectas largas"
+const string GRUPO_DETECTOR = "Detector de pivotes"
+const string GRUPO_RANGO = "Rango temporal"
+const string GRUPO_VISUAL = "Marcas y tabla de estado"
+const string MODO_TODAS = "Todas"
+const string MODO_LARGAS = "Solo las largas"
+const string DET_PRECIO = "Precio"
+const string DET_CCI = "CCI"
+const string CRIT_LARGA = "La más larga"
+const string CRIT_TOQUES = "Más toques"
+const string PEND_CRE = "Creciente"
+const string PEND_DEC = "Decreciente"
+const string PEND_CUALQ = "Cualquiera"
+const string STYLE_CONT = "Continua"
+const string STYLE_DISC = "Discontinua"
+const string STYLE_PUNT = "Punteada"
+const string POS_AIZQ = "Arriba izquierda"
+const string POS_ACEN = "Arriba centro"
+const string POS_ADER = "Arriba derecha"
+const string POS_CIZQ = "Centro izquierda"
+const string POS_CDER = "Centro derecha"
+const string POS_BIZQ = "Abajo izquierda"
+const string POS_BCEN = "Abajo centro"
+const string POS_BDER = "Abajo derecha"
+const string TXT_DIM = "Diminuto"
+const string TXT_PEQ = "Pequeño"
+const string TXT_NOR = "Normal"
+const color COLOR_SOPORTE = #0097A7
+const color COLOR_SOPORTE_LARGO = #1565C0
+const color COLOR_RESISTENCIA = #D500F9
+const color COLOR_RESISTENCIA_LARGA = #8D6E63
+const color COLOR_DIRECTRIZ = #EF6C00
+const color COLOR_COMPRA = #2E7D32
+const color COLOR_VENTA = #C62828
+const color COLOR_PIVOTE = #9E9E9E
+
+
+// ————— Inputs
+string modeInput = input.string(MODO_TODAS, "Rectas a calcular", options = [MODO_TODAS, MODO_LARGAS],
+     group = GRUPO_MODO,
+     tooltip = "Todas: las cinco rectas. Solo las largas: se ocultan el soporte y la resistencia actuales; los " +
+     "avisos ▼ y el triángulo se miden con el soporte desde el origen, que solo se calcula en la última vela: " +
+     "las marcas ▼ aparecen desde ahora, no en el histórico.")
+
+string detectorInput = input.string(DET_PRECIO, "Pivotes de las rectas actuales", options = [DET_PRECIO, DET_CCI],
+     group = GRUPO_DETECTOR,
+     tooltip = "Precio: la recta pasa por mínimos y máximos reales. CCI: usa el mínimo o máximo de la vela donde " +
+     "el CCI marca su pivote, como el script original. Las rectas largas siempre usan el precio.")
+int cciLengthInput = input.int(14, "Longitud del CCI (velas)", minval = 1, maxval = 500, group = GRUPO_DETECTOR,
+     tooltip = "Solo si el detector es CCI. Más velas: más lento. Para largo plazo prueba 50 o 100.")
+float cciSourceInput = input.source(hlc3, "Fuente del CCI", group = GRUPO_DETECTOR,
+     tooltip = "Precio significativo de Cava: máximo, mínimo y cierre entre 3 (pp. 185-186).")
+
+bool showSupCurInput = input.bool(true, "Mostrar", group = GRUPO_SUPCUR,
+     tooltip = "Dibuja el soporte actual, por mínimos recientes. Oculto no se calcula.")
+color supColorInput = input.color(COLOR_SOPORTE, "Color", group = GRUPO_SUPCUR)
+int supWidthInput = input.int(1, "Grosor", minval = 1, maxval = 4, group = GRUPO_SUPCUR,
+     tooltip = "Grosor de la línea, de 1 a 4.")
+string supStyleInput = input.string(STYLE_DISC, "Trazo", options = [STYLE_CONT, STYLE_DISC, STYLE_PUNT],
+     group = GRUPO_SUPCUR,
+     tooltip = "Continua, discontinua o punteada.")
+string supCritInput = input.string(CRIT_LARGA, "Elegir la recta", options = [CRIT_LARGA, CRIT_TOQUES],
+     group = GRUPO_SUPCUR,
+     tooltip = "La más larga: mayor distancia entre su primer y último toque. Más toques: la que toca más pivotes.")
+int supMinTouchesInput = input.int(3, "Toques mínimos", minval = 2, maxval = 10, group = GRUPO_SUPCUR,
+     tooltip = "Pivotes que debe tocar la recta para valer. La fuente no cuantifica «varios puntos».")
+float supTolInput = input.float(1.5, "Tolerancia de toque (%)", minval = 0.1, step = 0.1, group = GRUPO_SUPCUR,
+     tooltip = "Distancia máxima, en porcentaje del precio, para que un pivote cuente como toque.") / 100.0
+int supBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10, group = GRUPO_SUPCUR,
+     tooltip = "Pivotes que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+
+bool showResCurInput = input.bool(true, "Mostrar", group = GRUPO_RESCUR,
+     tooltip = "Dibuja la resistencia actual, por máximos recientes. Oculta no se calcula.")
+color resColorInput = input.color(COLOR_RESISTENCIA, "Color", group = GRUPO_RESCUR)
+int resWidthInput = input.int(1, "Grosor", minval = 1, maxval = 4, group = GRUPO_RESCUR,
+     tooltip = "Grosor de la línea, de 1 a 4.")
+string resStyleInput = input.string(STYLE_DISC, "Trazo", options = [STYLE_CONT, STYLE_DISC, STYLE_PUNT],
+     group = GRUPO_RESCUR,
+     tooltip = "Continua, discontinua o punteada.")
+string resCritInput = input.string(CRIT_LARGA, "Elegir la recta", options = [CRIT_LARGA, CRIT_TOQUES],
+     group = GRUPO_RESCUR,
+     tooltip = "La más larga: mayor distancia entre su primer y último toque. Más toques: la que toca más pivotes.")
+string resSlopeInput = input.string(PEND_CUALQ, "Pendiente de la resistencia",
+     options = [PEND_CRE, PEND_DEC, PEND_CUALQ], group = GRUPO_RESCUR,
+     tooltip = "Creciente: canal superior paralelo al soporte. Decreciente o cualquiera: también vale la bajista.")
+int resMinTouchesInput = input.int(3, "Toques mínimos", minval = 2, maxval = 10, group = GRUPO_RESCUR,
+     tooltip = "Pivotes que debe tocar la recta para valer.")
+float resTolInput = input.float(1.5, "Tolerancia de toque (%)", minval = 0.1, step = 0.1, group = GRUPO_RESCUR,
+     tooltip = "Distancia máxima, en porcentaje del precio, para que un pivote cuente como toque.") / 100.0
+int resBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10, group = GRUPO_RESCUR,
+     tooltip = "Pivotes que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+
+bool showSupLongInput = input.bool(true, "Mostrar", group = GRUPO_SUPLARGO,
+     tooltip = "Soporte que nace en los primeros pivotes del historial cargado. Se calcula en la última vela.")
+color supLongColorInput = input.color(COLOR_SOPORTE_LARGO, "Color", group = GRUPO_SUPLARGO)
+int supLongWidthInput = input.int(1, "Grosor", minval = 1, maxval = 4, group = GRUPO_SUPLARGO,
+     tooltip = "Grosor de la línea, de 1 a 4.")
+string supLongStyleInput = input.string(STYLE_DISC, "Trazo", options = [STYLE_CONT, STYLE_DISC, STYLE_PUNT],
+     group = GRUPO_SUPLARGO,
+     tooltip = "Continua, discontinua o punteada.")
+int supLongMinTouchesInput = input.int(3, "Toques mínimos", minval = 2, maxval = 10, group = GRUPO_SUPLARGO,
+     tooltip = "Pivotes largos que debe tocar la recta desde el origen para valer.")
+float supLongTolInput = input.float(2.0, "Tolerancia de toque (%)", minval = 0.1, step = 0.1,
+     group = GRUPO_SUPLARGO,
+     tooltip = "Distancia máxima, en porcentaje del precio, para que un pivote largo cuente como toque. " +
+     "Las rectas largas admiten más holgura.") / 100.0
+int supLongBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10,
+     group = GRUPO_SUPLARGO,
+     tooltip = "Pivotes largos que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+
+bool showResLongInput = input.bool(true, "Mostrar", group = GRUPO_RESLARGO,
+     tooltip = "Resistencia que nace en los primeros pivotes del historial cargado. Se calcula en la última vela.")
+color resLongColorInput = input.color(COLOR_RESISTENCIA_LARGA, "Color", group = GRUPO_RESLARGO)
+int resLongWidthInput = input.int(1, "Grosor", minval = 1, maxval = 4, group = GRUPO_RESLARGO,
+     tooltip = "Grosor de la línea, de 1 a 4.")
+string resLongStyleInput = input.string(STYLE_DISC, "Trazo", options = [STYLE_CONT, STYLE_DISC, STYLE_PUNT],
+     group = GRUPO_RESLARGO,
+     tooltip = "Continua, discontinua o punteada.")
+int resLongMinTouchesInput = input.int(3, "Toques mínimos", minval = 2, maxval = 10, group = GRUPO_RESLARGO,
+     tooltip = "Pivotes largos que debe tocar la recta desde el origen para valer.")
+float resLongTolInput = input.float(2.0, "Tolerancia de toque (%)", minval = 0.1, step = 0.1,
+     group = GRUPO_RESLARGO,
+     tooltip = "Distancia máxima, en porcentaje del precio, para que un pivote largo cuente como toque. " +
+     "Las rectas largas admiten más holgura.") / 100.0
+int resLongBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10,
+     group = GRUPO_RESLARGO,
+     tooltip = "Pivotes largos que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+
+bool showMacroInput = input.bool(true, "Mostrar", group = GRUPO_MACRO,
+     tooltip = "Recta descendente desde el máximo más alto de la ventana hasta ahora.")
+color macColorInput = input.color(COLOR_DIRECTRIZ, "Color", group = GRUPO_MACRO)
+int macWidthInput = input.int(1, "Grosor", minval = 1, maxval = 4, group = GRUPO_MACRO,
+     tooltip = "Grosor de la línea, de 1 a 4.")
+string macStyleInput = input.string(STYLE_DISC, "Trazo", options = [STYLE_CONT, STYLE_DISC, STYLE_PUNT],
+     group = GRUPO_MACRO,
+     tooltip = "Continua, discontinua o punteada.")
+int macroWindowInput = input.int(250, "Ventana del máximo (velas)", minval = 20, maxval = 1500, group = GRUPO_MACRO,
+     tooltip = "Busca el máximo más alto en estas velas. Solo mira los pivotes guardados: si no llega, sube " +
+     "«Pivotes que se consideran».")
+string macCritInput = input.string(CRIT_LARGA, "Elegir la recta", options = [CRIT_LARGA, CRIT_TOQUES],
+     group = GRUPO_MACRO,
+     tooltip = "La más larga: mayor distancia entre su primer y último toque. Más toques: la que toca más pivotes.")
+int macMinTouchesInput = input.int(3, "Toques mínimos", minval = 2, maxval = 10, group = GRUPO_MACRO,
+     tooltip = "Pivotes que debe tocar la directriz para valer.")
+float macTolInput = input.float(1.5, "Tolerancia de toque (%)", minval = 0.1, step = 0.1, group = GRUPO_MACRO,
+     tooltip = "Distancia máxima, en porcentaje del precio, para que un pivote cuente como toque.") / 100.0
+int macBreaksInput = input.int(2, "Perforaciones leves permitidas", minval = 0, maxval = 10, group = GRUPO_MACRO,
+     tooltip = "Pivotes que pueden pasar la recta más allá de la tolerancia sin descartarla.")
+
+int pivotLenInput = input.int(5, "Fuerza del pivote (velas a cada lado)", minval = 2, maxval = 20,
+     group = GRUPO_RECTAS,
+     tooltip = "Un pivote se confirma esta cantidad de velas después. Más velas: menos pivotes y más tarde.")
+int lookbackInput = input.int(40, "Pivotes que se consideran", minval = 10, maxval = 100, group = GRUPO_RECTAS,
+     tooltip = "Cuántos pivotes recientes busca. El coste crece con el cubo: 100 es el máximo y puede hacer lento " +
+     "el script. 40 pivotes: unas 300 a 400 velas con los ajustes por defecto.")
+int minGapInput = input.int(10, "Velas mínimas entre marcas de la misma recta", minval = 0, maxval = 200,
+     group = GRUPO_RECTAS,
+     tooltip = "Evita ráfagas de ▲ ▼: tras una marca, la misma recta no da otra hasta pasadas estas velas. " +
+     "0: sin límite.")
+bool checkClosesInput = input.bool(true, "Validar cierres del precio", group = GRUPO_RECTAS,
+     tooltip = "Descarta rectas que los cierres atraviesan. Más lento.")
+int maxCloseBreakInput = input.int(0, "Cierres que pueden traspasar la recta", minval = 0, maxval = 20,
+     group = GRUPO_RECTAS,
+     tooltip = "Cierres que pueden quedar al otro lado de la recta sin descartarla. 0: ninguno.")
+int closeCapInput = input.int(1000, "Velas máximas al validar cierres", minval = 50, maxval = 1500,
+     group = GRUPO_RECTAS,
+     tooltip = "Hasta cuántas velas hacia atrás se comprueban los cierres de las rectas actuales.")
+bool useLogInput = input.bool(false, "Escala logarítmica (si el eje del precio está en log)", group = GRUPO_RECTAS,
+     tooltip = "Pine no detecta la escala del eje: debe coincidir con la del gráfico. Con eje log, actívalo.")
+
+int longPivotLenInput = input.int(20, "Fuerza del pivote largo (velas a cada lado)", minval = 5, maxval = 100,
+     group = GRUPO_LARGAS,
+     tooltip = "Pivotes más fuertes que los de las rectas actuales: solo extremos importantes. " +
+     "20 velas: un mes en diario.")
+int longCapInput = input.int(300, "Pivotes largos que se guardan", minval = 20, maxval = 400, group = GRUPO_LARGAS,
+     tooltip = "Máximo de pivotes largos guardados. Si el historial tiene más, se pierden los más antiguos.")
+int originPivotsInput = input.int(5, "Pivotes de origen", minval = 1, maxval = 20, group = GRUPO_LARGAS,
+     tooltip = "La recta larga debe nacer en uno de los primeros pivotes guardados. Más pivotes: más candidatas y " +
+     "más lento.")
+int longCloseCapInput = input.int(5000, "Velas máximas al validar cierres (larga)", minval = 100, maxval = 5000,
+     group = GRUPO_LARGAS,
+     tooltip = "Hasta cuántas velas hacia atrás se comprueban los cierres de las rectas largas.")
+
+bool useStartDateInput = input.bool(false, "Limitar por fecha de inicio", group = GRUPO_RANGO,
+     tooltip = "Ignora los pivotes anteriores a la fecha indicada.")
+int startYearInput = input.int(2023, "Año", minval = 1970, maxval = 2100, group = GRUPO_RANGO,
+     tooltip = "Año de inicio, de 1970 a 2100.")
+int startMonthInput = input.int(1, "Mes", minval = 1, maxval = 12, group = GRUPO_RANGO,
+     tooltip = "Mes de inicio, de 1 a 12.")
+int startDayInput = input.int(1, "Día", minval = 1, maxval = 31, group = GRUPO_RANGO,
+     tooltip = "Día de inicio, de 1 a 31.")
+
+bool showTouchesInput = input.bool(true, "Marcar toques (◆)", group = GRUPO_VISUAL,
+     tooltip = "Rombo gris en cada pivote que toca la recta elegida.")
+int apexMaxInput = input.int(300, "Vértice: velas máximas para mostrarlo", minval = 10, maxval = 2000,
+     group = GRUPO_VISUAL,
+     tooltip = "Si el soporte y la directriz se cortan más lejos que esto, la tabla dice «sin vértice cercano».")
+bool showStatusInput = input.bool(true, "Tabla de estado", group = GRUPO_VISUAL,
+     tooltip = "Precio de cada recta y estado del triángulo, en una tabla fuera del centro del gráfico.")
+string statusPosInput = input.string(POS_BIZQ, "Posición de la tabla",
+     options = [POS_AIZQ, POS_ACEN, POS_ADER, POS_CIZQ, POS_CDER, POS_BIZQ, POS_BCEN, POS_BDER],
+     group = GRUPO_VISUAL,
+     tooltip = "Lado del gráfico donde se dibuja la tabla. Se aplica al volver a cargar el indicador.")
+string statusSizeInput = input.string(TXT_PEQ, "Tamaño del texto de la tabla", options = [TXT_DIM, TXT_PEQ, TXT_NOR],
+     group = GRUPO_VISUAL,
+     tooltip = "Diminuto, pequeño o normal. Se aplica a toda la tabla.")
+
+string fichaInput = input.text_area("Rectas de precio actuales y desde el origen. ▲ rompe la directriz, " +
+     "▼ pierde el soporte, ◆ toque.", "Ficha", active = false)
+
+
+// ————— Function declarations
+//@type Recta guardada: puntos, pendiente, toques, aviso ya dado, línea y rombos de toque.
+type Ray
+    int x1
+    float y1
+    int x2
+    float slope
+    int touches
+    bool fired
+    int lastFire
+    line ln
+    array<label> marks
+
+//@function Pasa un valor a la escala de cálculo (logaritmo si el eje es log).
+//@param p Valor.
+//@param logMode Verdadero si el eje es logarítmico.
+//@returns Valor en la escala de cálculo.
+toScale(float p, bool logMode) =>
+    logMode ? math.log(math.max(p, syminfo.mintick)) : p
+
+//@function Devuelve un valor de la escala de cálculo a la escala del gráfico.
+//@param v Valor en escala de cálculo.
+//@param logMode Verdadero si el eje es logarítmico.
+//@returns Valor en la escala del gráfico.
+fromScale(float v, bool logMode) =>
+    logMode ? math.exp(v) : v
+
+//@function Valor de una recta en una vela.
+//@param x1 Vela de origen.
+//@param y1 Valor en el origen.
+//@param slope Pendiente por vela, en escala de cálculo.
+//@param x Vela en la que se evalúa.
+//@param logMode Verdadero si el eje es logarítmico.
+//@returns Valor de la recta en la vela x.
+rayAt(int x1, float y1, float slope, int x, bool logMode) =>
+    fromScale(toScale(y1, logMode) + slope * (x - x1), logMode)
+
+//@function Tolerancia de toque en un punto de la recta: porcentaje del precio, con un mínimo de diez ticks.
+//@param lineY Valor de la recta.
+//@param tolPct Porcentaje, en tanto por uno.
+//@returns Tolerancia en unidades de precio.
+tolAt(float lineY, float tolPct) =>
+    math.max(math.abs(lineY) * tolPct, syminfo.mintick * 10)
+
+//@function Busca la recta mejor puntuada entre los pivotes dados.
+//@param bars Velas de los pivotes, de más antiguo a más reciente.
+//@param vals Precio de cada pivote.
+//@param isSupport Verdadero si la recta va por debajo (mínimos), falso por encima (máximos).
+//@param slopeDir 1 solo creciente, -1 solo decreciente, 0 cualquiera.
+//@param reqTouches Toques mínimos.
+//@param tolPct Tolerancia de toque, en tanto por uno.
+//@param maxBrk Perforaciones leves permitidas.
+//@param longest Verdadero para preferir la más larga; falso, la de más toques.
+//@param anchorBar Si no es na, la recta debe nacer en esa vela.
+//@param maxStartIdx Si no es na, la recta debe nacer en uno de los pivotes con índice hasta este valor.
+//@param logMode Verdadero si el eje del precio es logarítmico.
+//@param checkCloses Verdadero para validar los cierres.
+//@param closeCap Velas máximas al validar cierres.
+//@param maxCloseBrk Cierres que pueden traspasar la recta.
+//@returns Tupla: dos puntos, pendiente en escala de cálculo y toques. Todo na si no hay recta válida.
+findBestRay(array<int> bars, array<float> vals, bool isSupport, int slopeDir, int reqTouches, float tolPct,
+     int maxBrk, bool longest, int anchorBar, int maxStartIdx, bool logMode, bool checkCloses, int closeCap,
+     int maxCloseBrk) =>
+    int total = bars.size()
+    int bestTouches = 0
+    int bestSpan = 0
+    int bestX1 = na
+    float bestY1 = na
+    int bestX2 = na
+    float bestY2 = na
+    float bestSlope = na
+    if total >= reqTouches
+        int lastStart = na(maxStartIdx) ? total - reqTouches : math.min(total - reqTouches, maxStartIdx)
+        for i = 0 to lastStart
+            int x1 = bars.get(i)
+            if na(anchorBar) or x1 == anchorBar
+                float y1 = vals.get(i)
+                float sy1 = toScale(y1, logMode)
+                for j = i + 1 to total - 1
+                    int x2 = bars.get(j)
+                    float y2 = vals.get(j)
+                    float sy2 = toScale(y2, logMode)
+                    bool rightDir = slopeDir == 0 or (slopeDir > 0 ? sy2 > sy1 : sy2 < sy1)
+                    if x2 > x1 and rightDir
+                        float slope = (sy2 - sy1) / (x2 - x1)
+                        int touches = 0
+                        int breaks = 0
+                        int firstTouch = na
+                        int lastTouch = na
+                        for k = i to total - 1
+                            int xk = bars.get(k)
+                            float yk = vals.get(k)
+                            float lineY = fromScale(sy1 + slope * (xk - x1), logMode)
+                            float tol = tolAt(lineY, tolPct)
+                            bool broken = isSupport ? yk < lineY - tol : yk > lineY + tol
+                            if broken
+                                breaks += 1
+                                if breaks > maxBrk
+                                    break
+                            else if math.abs(yk - lineY) <= tol
+                                touches += 1
+                                if na(firstTouch)
+                                    firstTouch := xk
+                                lastTouch := xk
+                        if breaks <= maxBrk and touches >= reqTouches
+                            int span = lastTouch - firstTouch
+                            bool better = false
+                            if na(bestX1)
+                                better := true
+                            else if longest
+                                better := span > bestSpan or (span == bestSpan and touches > bestTouches)
+                            else
+                                better := touches > bestTouches or (touches == bestTouches and span > bestSpan)
+                            if better and checkCloses
+                                int startBar = math.max(x1, bar_index - closeCap)
+                                int cBreaks = 0
+                                for b = startBar to bar_index
+                                    int offset = bar_index - b
+                                    float lineB = fromScale(sy1 + slope * (b - x1), logMode)
+                                    bool cBreak = isSupport ? close[offset] < lineB : close[offset] > lineB
+                                    if cBreak
+                                        cBreaks += 1
+                                        if cBreaks > maxCloseBrk
+                                            better := false
+                                            break
+                            if better
+                                bestTouches := touches
+                                bestSpan := span
+                                bestX1 := x1
+                                bestY1 := y1
+                                bestX2 := x2
+                                bestY2 := y2
+                                bestSlope := slope
+    [bestX1, bestY1, bestX2, bestY2, bestSlope, bestTouches]
+
+//@function Comprueba que ha pasado el mínimo de velas desde la última marca de la recta.
+//@param r Recta que se consulta.
+//@returns Verdadero si puede dar otra marca.
+gapOk(Ray r) =>
+    na(r.lastFire) or bar_index - r.lastFire >= minGapInput
+
+//@function Estilo de línea de Pine a partir del texto del ajuste.
+//@param s Texto del ajuste «Trazo».
+//@returns Estilo de línea: continuo, punteado o discontinuo.
+lineStyleOf(string s) =>
+    s == STYLE_CONT ? line.style_solid : s == STYLE_PUNT ? line.style_dotted : line.style_dashed
+
+//@function Guarda la recta nueva, la dibuja y rehace los rombos de toque.
+//@param r Recta que se actualiza.
+//@param x1 Vela del primer punto.
+//@param y1 Precio del primer punto.
+//@param x2 Vela del segundo punto.
+//@param y2 Precio del segundo punto.
+//@param slope Pendiente en escala de cálculo.
+//@param touches Toques de la recta.
+//@param c Color de la línea.
+//@param w Grosor de la línea.
+//@param st Trazo: continuo, discontinuo o punteado.
+//@param show Verdadero para dibujar la recta; falso la guarda sin dibujarla.
+//@param bars Velas de los pivotes.
+//@param vals Precio de cada pivote.
+//@param tolPct Tolerancia de toque, en tanto por uno.
+//@param logMode Verdadero si el eje del precio es logarítmico.
+//@returns Verdadero si la recta ha cambiado.
+applyRay(Ray r, int x1, float y1, int x2, float y2, float slope, int touches, color c, int w, string st,
+     bool show, array<int> bars, array<float> vals, float tolPct, bool logMode) =>
+    bool changed = false
+    if not na(x1)
+        changed := na(r.x1) or x1 != r.x1 or x2 != r.x2
+        if changed
+            r.fired := false
+        r.x1 := x1
+        r.y1 := y1
+        r.x2 := x2
+        r.slope := slope
+        r.touches := touches
+        r.ln.delete()
+        for lbl in r.marks
+            lbl.delete()
+        r.marks.clear()
+        if show
+            r.ln := line.new(x1, y1, x2, y2, xloc = xloc.bar_index, extend = extend.right, color = c,
+                 style = lineStyleOf(st), width = w)
+        if show and showTouchesInput
+            for k = 0 to bars.size() - 1
+                int xk = bars.get(k)
+                float yk = vals.get(k)
+                float lineY = rayAt(x1, y1, slope, xk, logMode)
+                if xk >= x1 and math.abs(yk - lineY) <= tolAt(lineY, tolPct)
+                    r.marks.push(label.new(xk, yk, "◆", xloc = xloc.bar_index, yloc = yloc.price,
+                         style = label.style_none, textcolor = COLOR_PIVOTE, size = size.tiny))
+    changed
+
+//@function Texto del precio de una recta para la etiqueta de estado.
+//@param v Precio de la recta ahora.
+//@returns Precio con los decimales del activo, o un guion si no hay recta.
+priceTxt(float v) =>
+    na(v) ? "-" : str.tostring(v, format.mintick)
+
+//@function Posición de la tabla de estado a partir del texto del ajuste.
+//@param s Texto del ajuste «Posición de la tabla».
+//@returns Posición de Pine; abajo a la izquierda si no coincide ninguna.
+tablePos(string s) =>
+    s == POS_AIZQ ? position.top_left : s == POS_ACEN ? position.top_center : s == POS_ADER ? position.top_right :
+         s == POS_CIZQ ? position.middle_left : s == POS_CDER ? position.middle_right :
+         s == POS_BCEN ? position.bottom_center : s == POS_BDER ? position.bottom_right : position.bottom_left
+
+//@function Tamaño de texto de la tabla a partir del texto del ajuste.
+//@param s Texto del ajuste «Tamaño del texto de la tabla».
+//@returns Tamaño de texto de Pine.
+textSizeOf(string s) =>
+    s == TXT_DIM ? size.tiny : s == TXT_NOR ? size.normal : size.small
+
+
+// ————— Calculations
+// Detector CCI de Cava, solo si se elige: precio significativo (cap. VII, pp. 185-186)
+float cciVal = ta.cci(cciSourceInput, cciLengthInput)
+float cciPivLow = ta.pivotlow(cciVal, pivotLenInput, pivotLenInput)
+float cciPivHigh = ta.pivothigh(cciVal, pivotLenInput, pivotLenInput)
+// Pivotes de precio: [Propuesta] se confirman pivotLen velas después
+float pricePivLow = ta.pivotlow(low, pivotLenInput, pivotLenInput)
+float pricePivHigh = ta.pivothigh(high, pivotLenInput, pivotLenInput)
+// Pivotes largos: [Propuesta] extremos más fuertes para las rectas desde el origen
+float longPivLow = ta.pivotlow(low, longPivotLenInput, longPivotLenInput)
+float longPivHigh = ta.pivothigh(high, longPivotLenInput, longPivotLenInput)
+int startTime = timestamp(startYearInput, startMonthInput, startDayInput, 0, 0, 0)
+bool inRange = not useStartDateInput or time[pivotLenInput] >= startTime
+bool inRangeLong = not useStartDateInput or time[longPivotLenInput] >= startTime
+bool byPrice = detectorInput == DET_PRECIO
+bool supLongest = supCritInput == CRIT_LARGA
+bool resLongest = resCritInput == CRIT_LARGA
+bool macLongest = macCritInput == CRIT_LARGA
+bool onlyLong = modeInput == MODO_LARGAS
+bool drawSupCur = showSupCurInput and not onlyLong
+bool drawResCur = showResCurInput and not onlyLong
+bool calcSupLong = showSupLongInput or onlyLong
+int resDir = resSlopeInput == PEND_CRE ? 1 : resSlopeInput == PEND_DEC ? -1 : 0
+
+var array<int> pLowBars = array.new<int>()
+var array<float> pLowVals = array.new<float>()
+var array<int> pHighBars = array.new<int>()
+var array<float> pHighVals = array.new<float>()
+var array<int> lLowBars = array.new<int>()
+var array<float> lLowVals = array.new<float>()
+var array<int> lHighBars = array.new<int>()
+var array<float> lHighVals = array.new<float>()
+var Ray priceSup = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var Ray priceRes = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var Ray priceMac = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var Ray longSup = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var Ray longRes = Ray.new(na, na, na, na, 0, false, na, na, array.new<label>())
+var table statusTbl = showStatusInput ? table.new(tablePos(statusPosInput), 2, 7, bgcolor = color.new(color.gray, 85),
+     border_width = 1, border_color = color.new(color.gray, 60)) : na
+var int priceState = 0 // 1 = roto al alza, -1 = roto a la baja, 0 = formando
+varip int lastLongBar = na // varip: no se revierte entre ticks, evita recalcular las largas en cada tick
+varip int lastLongCount = 0
+
+// Mínimos: soporte creciente actual
+bool lowEvent = byPrice ? not na(pricePivLow) : not na(cciPivLow)
+if lowEvent and inRange
+    int pBar = bar_index - pivotLenInput
+    if pLowBars.size() == 0 or pLowBars.last() != pBar
+        pLowBars.push(pBar)
+        pLowVals.push(low[pivotLenInput])
+        if pLowBars.size() > lookbackInput
+            pLowBars.shift()
+            pLowVals.shift()
+        if drawSupCur
+            [x1, y1, x2, y2, slope, touches] = findBestRay(pLowBars, pLowVals, true, 1, supMinTouchesInput,
+                 supTolInput, supBreaksInput, supLongest, na, na, useLogInput, checkClosesInput, closeCapInput,
+                 maxCloseBreakInput)
+            if applyRay(priceSup, x1, y1, x2, y2, slope, touches, supColorInput, supWidthInput, supStyleInput,
+                 true, pLowBars, pLowVals, supTolInput, useLogInput) and priceState == -1
+                priceState := 0
+
+// Máximos: resistencia actual y directriz bajista desde el máximo más alto de la ventana
+bool highEvent = byPrice ? not na(pricePivHigh) : not na(cciPivHigh)
+if highEvent and inRange
+    int pBar = bar_index - pivotLenInput
+    if pHighBars.size() == 0 or pHighBars.last() != pBar
+        pHighBars.push(pBar)
+        pHighVals.push(high[pivotLenInput])
+        if pHighBars.size() > lookbackInput
+            pHighBars.shift()
+            pHighVals.shift()
+        if drawResCur
+            [x1, y1, x2, y2, slope, touches] = findBestRay(pHighBars, pHighVals, false, resDir, resMinTouchesInput,
+                 resTolInput, resBreaksInput, resLongest, na, na, useLogInput, checkClosesInput, closeCapInput,
+                 maxCloseBreakInput)
+            applyRay(priceRes, x1, y1, x2, y2, slope, touches, resColorInput, resWidthInput, resStyleInput, true,
+                 pHighBars, pHighVals, resTolInput, useLogInput)
+        if showMacroInput
+            int anchor = na
+            float anchorVal = na
+            for k = 0 to pHighBars.size() - 1
+                if pHighBars.get(k) >= bar_index - macroWindowInput
+                    float v = pHighVals.get(k)
+                    if na(anchorVal) or v > anchorVal
+                        anchorVal := v
+                        anchor := pHighBars.get(k)
+            if not na(anchor)
+                [mx1, my1, mx2, my2, mslope, mtouches] = findBestRay(pHighBars, pHighVals, false, -1,
+                     macMinTouchesInput, macTolInput, macBreaksInput, macLongest, anchor, na, useLogInput,
+                     checkClosesInput, closeCapInput, maxCloseBreakInput)
+                if applyRay(priceMac, mx1, my1, mx2, my2, mslope, mtouches, macColorInput, macWidthInput,
+                     macStyleInput, true, pHighBars, pHighVals, macTolInput, useLogInput) and priceState == 1
+                    priceState := 0
+
+// Pivotes largos: solo se guardan; las rectas largas se calculan una vez por vela, en la última
+if not na(longPivLow) and inRangeLong
+    int lBar = bar_index - longPivotLenInput
+    if lLowBars.size() == 0 or lLowBars.last() != lBar
+        lLowBars.push(lBar)
+        lLowVals.push(longPivLow)
+        if lLowBars.size() > longCapInput
+            lLowBars.shift()
+            lLowVals.shift()
+if not na(longPivHigh) and inRangeLong
+    int lBar = bar_index - longPivotLenInput
+    if lHighBars.size() == 0 or lHighBars.last() != lBar
+        lHighBars.push(lBar)
+        lHighVals.push(longPivHigh)
+        if lHighBars.size() > longCapInput
+            lHighBars.shift()
+            lHighVals.shift()
+
+// Rectas largas: soporte y resistencia que nacen en los primeros pivotes guardados. Cálculo anclado:
+// pocas candidatas de origen, así el coste es origen por pivotes al cuadrado
+if barstate.islast and (calcSupLong or showResLongInput) and (na(lastLongBar) or bar_index != lastLongBar or
+     lLowBars.size() + lHighBars.size() != lastLongCount)
+    lastLongBar := bar_index
+    lastLongCount := lLowBars.size() + lHighBars.size()
+    if calcSupLong
+        [lx1, ly1, lx2, ly2, lslope, ltouches] = findBestRay(lLowBars, lLowVals, true, 1, supLongMinTouchesInput,
+             supLongTolInput, supLongBreaksInput, true, na, originPivotsInput - 1, useLogInput, checkClosesInput,
+             longCloseCapInput, maxCloseBreakInput)
+        applyRay(longSup, lx1, ly1, lx2, ly2, lslope, ltouches, supLongColorInput, supLongWidthInput,
+             supLongStyleInput, showSupLongInput, lLowBars, lLowVals, supLongTolInput, useLogInput)
+    if showResLongInput
+        [hx1, hy1, hx2, hy2, hslope, htouches] = findBestRay(lHighBars, lHighVals, false, 0, resLongMinTouchesInput,
+             resLongTolInput, resLongBreaksInput, true, na, originPivotsInput - 1, useLogInput, checkClosesInput,
+             longCloseCapInput, maxCloseBreakInput)
+        applyRay(longRes, hx1, hy1, hx2, hy2, hslope, htouches, resLongColorInput, resLongWidthInput,
+             resLongStyleInput, true, lHighBars, lHighVals, resLongTolInput, useLogInput)
+
+// Rupturas: cambio de estado, el cierre cruza la recta vigente en esa vela (usa la recta conocida entonces).
+// El soporte de referencia es el actual, o el largo en el modo «Solo las largas»
+Ray supBase = onlyLong ? longSup : priceSup
+float supNow = rayAt(supBase.x1, supBase.y1, supBase.slope, bar_index, useLogInput)
+float supPrev = rayAt(supBase.x1, supBase.y1, supBase.slope, bar_index - 1, useLogInput)
+float macNow = rayAt(priceMac.x1, priceMac.y1, priceMac.slope, bar_index, useLogInput)
+float macPrev = rayAt(priceMac.x1, priceMac.y1, priceMac.slope, bar_index - 1, useLogInput)
+float resNow = rayAt(priceRes.x1, priceRes.y1, priceRes.slope, bar_index, useLogInput)
+float lSupNow = rayAt(longSup.x1, longSup.y1, longSup.slope, bar_index, useLogInput)
+float lResNow = rayAt(longRes.x1, longRes.y1, longRes.slope, bar_index, useLogInput)
+
+bool priceBreakDown = not supBase.fired and gapOk(supBase) and not na(supNow) and not na(close[1]) and
+     close[1] >= supPrev and close < supNow
+bool priceBreakUp = not priceMac.fired and gapOk(priceMac) and not na(macNow) and not na(close[1]) and
+     close[1] <= macPrev and close > macNow
+if priceBreakDown
+    supBase.fired := true
+    supBase.lastFire := bar_index
+    priceState := -1
+if priceBreakUp
+    priceMac.fired := true
+    priceMac.lastFire := bar_index
+    priceState := 1
+
+// Estado en la última vela: tabla en el lado elegido. Vértice = punto donde se cortan el soporte de referencia
+// y la directriz bajista
+if barstate.islast and showStatusInput
+    float pDen = supBase.slope - priceMac.slope
+    string pApex = "-"
+    if not na(pDen) and pDen != 0
+        float pApexX = (toScale(priceMac.y1, useLogInput) - toScale(supBase.y1, useLogInput) +
+             supBase.slope * supBase.x1 - priceMac.slope * priceMac.x1) / pDen
+        int pToApex = int(math.round(pApexX - bar_index))
+        pApex := pToApex > apexMaxInput ? "sin vértice cercano" : pToApex > 0 ?
+             "en " + str.tostring(pToApex) + " velas" : "superado"
+    string pState = na(supBase.x1) or na(priceMac.x1) ? "Sin triángulo" :
+         priceState == 1 ? "Roto al alza" : priceState == -1 ? "Roto a la baja" : "Formando"
+    array<string> names = array.from("Soporte", "Soporte desde el origen", "Resistencia", "Resistencia desde el origen",
+         "Directriz", "Triángulo", "Vértice")
+    array<string> values = array.from(priceTxt(supNow), priceTxt(lSupNow), priceTxt(resNow), priceTxt(lResNow),
+         priceTxt(macNow), pState, pApex)
+    array<color> colors = array.from(supColorInput, supLongColorInput, resColorInput, resLongColorInput, macColorInput,
+         color.gray, color.gray)
+    for r = 0 to 6
+        table.cell(statusTbl, 0, r, names.get(r), text_color = colors.get(r), text_halign = text.align_left,
+             text_size = textSizeOf(statusSizeInput))
+        table.cell(statusTbl, 1, r, values.get(r), text_color = color.gray, text_halign = text.align_right,
+             text_size = textSizeOf(statusSizeInput))
+
+
+// ————— Visuals
+plotshape(priceBreakUp, "Precio rompe la directriz bajista", style = shape.triangleup,
+     location = location.belowbar, color = color.new(COLOR_COMPRA, 40), size = size.tiny)
+plotshape(priceBreakDown, "Precio pierde el soporte", style = shape.triangledown, location = location.abovebar,
+     color = color.new(COLOR_VENTA, 40), size = size.tiny)
+
+
+// ————— Alerts
+alertcondition(priceBreakUp, "GEN49 Precio · rompe la directriz",
+     "El cierre ha cruzado por encima de la directriz bajista desde el máximo.")
+alertcondition(priceBreakDown, "GEN49 Precio · pierde el soporte",
+     "El cierre ha cruzado por debajo del soporte de referencia (el actual, o el largo en el modo Solo las largas).")

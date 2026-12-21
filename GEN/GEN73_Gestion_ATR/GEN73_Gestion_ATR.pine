@@ -7,13 +7,13 @@ indicator("[GEN73 Management] ATR", shorttitle = "GEN73 ATR", overlay = false, p
 
 // ————— About
 // Datos del script: versión, qué es, cómo se lee, datos y marco, fuente, créditos, marcas y aviso. Sin enlaces ni referencias privadas.
-// Versión: 0.2.4.0 (Explicit Versioning W.X.Y.Z) · 2026-12-20
+// Versión: 0.3.0.0 (Explicit Versioning W.X.Y.Z) · 2026-12-21
 // Qué es: el rango medio verdadero (ATR) del activo, en unidades de precio y en porcentaje del cierre. Sirve para dimensionar
 //   márgenes y stops según la volatilidad actual. Un solo cálculo (True Range suavizado); el porcentaje es el mismo valor
-//   dividido entre el cierre. Opcionalmente dibuja la línea de «k veces el ATR» (el margen de un stop ya calculado),
-//   además de las series o en su lugar. No emite señales ni alertas.
+//   dividido entre el cierre. Opcionalmente dibuja de una a tres líneas de «k veces el ATR» (el margen de un stop ya calculado:
+//   1,5, 2 y 3 veces por defecto), además de las series o en su lugar. No emite señales ni alertas.
 // Cómo se lee: línea gruesa = ATR en precio; línea fina = ATR en % del cierre. Más alta = más volatilidad. Líneas
-//   discontinuas del mismo color = k veces esa serie (con «Sigma»: el ATR más k desviaciones típicas del propio ATR).
+//   discontinuas del mismo color = k veces esa serie (de menor a mayor k) (con «Sigma»: el ATR más k desviaciones típicas del propio ATR).
 //   El script no compara ni avisa.
 // Datos y marco: el símbolo y el marco del gráfico. El True Range usa el cierre anterior. Con «Ambas» las dos series comparten
 //   escala y la de menor valor puede aplastarse: usa «Solo ATR» o «Solo ATR %».
@@ -22,7 +22,7 @@ indicator("[GEN73 Management] ATR", shorttitle = "GEN73 ATR", overlay = false, p
 //   cierre de ayer y cierre de ayer menos mínimo de hoy; se expande y se contrae con la volatilidad y sirve para medir márgenes
 //   (por ejemplo, un escape válido si recorre el doble del rango verdadero). Cava no lo promedia ni lo expresa en porcentaje.
 // Créditos: partido de un código de autor desconocido (licencia MPL 2.0); cálculo conservado, formato y trazo adaptados al lote.
-// Marcas: [Aportado] longitud 14 y suavizado RMA por defecto, el ATR en %, la línea de k veces el ATR (k = 1,5 por defecto)
+// Marcas: [Aportado] longitud 14 y suavizado RMA por defecto, el ATR en %, las líneas de k veces el ATR (k = 1,5, 2 y 3 por defecto)
 //   y la unidad Sigma: valores y usos habituales, no de Cava (Cava da el doble del rango verdadero para validar un escape).
 // Aviso: herramienta de análisis; no es recomendación de inversión.
 
@@ -41,7 +41,10 @@ const string SMOOTH_SMA     = "SMA"                   // Media simple
 const string SMOOTH_EMA     = "EMA"                   // Media exponencial
 const string SMOOTH_WMA     = "WMA"                   // Media ponderada
 const string TXT_HIDDEN     = "Oculto"                // Texto del panel cuando una serie está oculta
-const float  K_DEFAULT      = 1.5                     // [Aportado] múltiplo por defecto (pedido de Antonio, 20/12/2026; Cava da 2 para validar un escape, p. 203)
+const float  K1_DEFAULT     = 1.5                     // [Aportado] múltiplo por defecto de la línea 1 (pedido de Antonio, 20/12/2026; Cava da 2 para validar un escape, p. 203)
+const float  K2_DEFAULT     = 2.0                     // [Aportado] múltiplo por defecto de la línea 2 (el doble del rango verdadero, Cava p. 203)
+const float  K3_DEFAULT     = 3.0                     // [Aportado] múltiplo por defecto de la línea 3 (pedido de Antonio, 21/12/2026)
+const int    LINES_DEFAULT  = 1                       // Líneas k visibles por defecto (como la versión anterior)
 const float  K_MAX          = 50.0                    // Límite del múltiplo
 const string K_PLUS         = "Además de lo elegido"  // Línea k: se suma a las series de «Mostrar»
 const string K_ONLY         = "En lugar de lo elegido" // Línea k: sustituye a las series de «Mostrar»
@@ -58,38 +61,50 @@ const string LOOK_PCT       = "pct"                   // Clave «inline»: color
 
 
 // ————— Inputs
+// «display = display.none»: los valores de los ajustes no se repiten junto al título en el gráfico (línea de estado minimalista).
+// Solo la longitud se deja en la línea de estado; los k activos salen de los plot «k1», «k2» y «k3» (ver Visuals).
 // Todo lo que el usuario puede ajustar, junto. Aparece en Settings > Inputs. Sufijo «Input».
-string modeInput = input.string(MODE_BOTH, "Mostrar", options = [MODE_BOTH, MODE_ABS, MODE_PCT], group = GRP_VIEW,
+string modeInput = input.string(MODE_BOTH, "Mostrar", options = [MODE_BOTH, MODE_ABS, MODE_PCT], display = display.none, group = GRP_VIEW,
      tooltip = "Qué series se dibujan. «Ambas»: ATR en precio y ATR en %, en la misma escala (la de menor valor puede " +
      "quedar aplastada en activos de precio alto). «Solo ATR»: unidades de precio, para márgenes y stops. «Solo ATR %»: " +
      "porcentaje del cierre, para comparar activos o épocas.")
 
-bool panelInput = input.bool(true, "Mostrar panel informativo", group = GRP_VIEW,
-     tooltip = "Tabla resumen con el modo y los valores de la última vela, arriba a la derecha. Solo dibujo.")
+bool panelInput = input.bool(false, "Mostrar panel informativo", group = GRP_VIEW, display = display.none,
+     tooltip = "Tabla resumen con el modo y los valores de la última vela, arriba a la derecha. Solo dibujo. Desactivado por defecto.")
 string tableSizeInput = input.string("Pequeño", "Tamaño de texto", options = ["Diminuto", "Pequeño", "Normal"],
-     group = GRP_VIEW,
+     display = display.none, group = GRP_VIEW,
      tooltip = "Tamaño de la letra de la tabla (estándar de los Pine: Pequeño). Solo dibujo.")
 
-string kModeInput = input.string(K_PLUS, "Línea de múltiplo", options = [K_PLUS, K_ONLY, K_OFF], group = GRP_K,
+string kModeInput = input.string(K_PLUS, "Línea de múltiplo", options = [K_PLUS, K_ONLY, K_OFF], display = display.none, group = GRP_K,
      tooltip = "Dibuja k veces el ATR (el margen de un stop, sin calcularlo a mano), discontinua y del mismo color que su serie. " +
      "«Además»: se ve la serie y su línea k. «En lugar»: solo la línea k de las series elegidas en «Mostrar». «No mostrar»: sin línea k.")
 
-string unitInput = input.string(UNIT_MULT, "Unidad", options = [UNIT_MULT, UNIT_SIGMA], group = GRP_K,
+string unitInput = input.string(UNIT_MULT, "Unidad", options = [UNIT_MULT, UNIT_SIGMA], display = display.none, group = GRP_K,
      tooltip = "«Múltiplo del ATR»: k × ATR (margen de stop). «Sigma del ATR»: ATR + k × desviación típica del propio ATR, " +
      "es decir, cuánto sube el ATR sobre lo normal; mide cuándo la volatilidad es anormalmente alta, no es un stop.")
 
-float kInput = input.float(K_DEFAULT, "k (veces)", minval = 0.1, maxval = K_MAX, step = 0.1, group = GRP_K,
-     tooltip = "Cuántas veces el ATR (o cuántas sigmas). Por defecto 1,5 [Aportado]; Cava da 2, el doble del rango verdadero, para validar un escape (no para stops). " +
+int linesInput = input.int(LINES_DEFAULT, "Líneas de múltiplo (1 a 3)", options = [1, 2, 3], display = display.none, group = GRP_K,
+     tooltip = "Cuántas líneas k se dibujan. 1: solo k1. 2: k1 y k2. 3: k1, k2 y k3. Todas discontinuas y del color de su serie. " +
+     "Solo tiene efecto si «Línea de múltiplo» no es «No mostrar».")
+
+float k1Input = input.float(K1_DEFAULT, "k1 (veces)", minval = 0.1, maxval = K_MAX, step = 0.1, display = display.none, group = GRP_K,
+     tooltip = "Línea 1: cuántas veces el ATR (o cuántas sigmas). Por defecto 1,5 [Aportado]; Cava da 2, el doble del rango verdadero, para validar un escape (no para stops). " +
      "Prueba 1,5 a 3 para stops; JLC71 usa 0,3 y 0,5 como margen bajo un soporte.")
 
-int sigmaLenInput = input.int(LENGTH_DEFAULT, "Sigma: velas", minval = 2, maxval = MAX_BARS, group = GRP_K,
+float k2Input = input.float(K2_DEFAULT, "k2 (veces)", minval = 0.1, maxval = K_MAX, step = 0.1, display = display.none, group = GRP_K,
+     tooltip = "Línea 2 (con 2 o 3 líneas): por defecto 2 [Aportado], el doble del ATR.")
+
+float k3Input = input.float(K3_DEFAULT, "k3 (veces)", minval = 0.1, maxval = K_MAX, step = 0.1, display = display.none, group = GRP_K,
+     tooltip = "Línea 3 (con 3 líneas): por defecto 3 [Aportado].")
+
+int sigmaLenInput = input.int(LENGTH_DEFAULT, "Sigma: velas", minval = 2, maxval = MAX_BARS, display = display.none, group = GRP_K,
      tooltip = "Solo con la unidad «Sigma del ATR»: velas con las que se mide la desviación típica del ATR.")
 
-int lengthInput = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = 1, maxval = MAX_BARS, group = GRP_ATR,
+int lengthInput = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = 1, maxval = MAX_BARS, display = display.status_line, group = GRP_ATR,
      tooltip = "Velas con las que se suaviza el True Range. Más velas: más lento y más estable. 14 velas son " +
      "unas 3 semanas en diario y 14 semanas en semanal. Si usas el ATR como margen, mantén la misma longitud que en el resto de scripts.")
 
-string smoothInput = input.string(SMOOTH_RMA, "Suavizado", options = [SMOOTH_RMA, SMOOTH_SMA, SMOOTH_EMA, SMOOTH_WMA], group = GRP_ATR,
+string smoothInput = input.string(SMOOTH_RMA, "Suavizado", options = [SMOOTH_RMA, SMOOTH_SMA, SMOOTH_EMA, SMOOTH_WMA], display = display.none, group = GRP_ATR,
      tooltip = "Media aplicada al True Range. RMA: la suavizada de Wilder, la del ATR clásico y la del ATR nativo de TradingView. " +
      "SMA, EMA y WMA reaccionan algo más rápido; el valor cambia un poco, no el sentido.")
 
@@ -98,7 +113,7 @@ color atrColorInput = input.color(COLOR_ATR, "ATR: color", group = GRP_LOOK, inl
 color pctColorInput = input.color(COLOR_PCT, "ATR %: color", group = GRP_LOOK, inline = LOOK_PCT)
 
 // Ficha de solo lectura («active = false»).
-string infoInput = input.text_area("ATR (rango medio verdadero) en precio y en % del cierre, con línea opcional de k veces el ATR. Gruesa: precio; fina: %; discontinua: k. Sin señales ni alertas.",
+string infoInput = input.text_area("ATR (rango medio verdadero) en precio y en % del cierre, con de una a tres líneas opcionales de k veces el ATR. Gruesa: precio; fina: %; discontinua: k. Sin señales ni alertas.",
      "Resumen", group = GRP_INFO, active = false)
 
 
@@ -110,6 +125,8 @@ bool showBaseAbs = showAbs and kModeInput != K_ONLY
 bool showBasePct = showPct and kModeInput != K_ONLY
 bool showKAbs    = showAbs and kModeInput != K_OFF
 bool showKPct    = showPct and kModeInput != K_OFF
+bool showK2      = linesInput >= 2
+bool showK3      = linesInput >= 3
 
 // True Range con cierre anterior: mayor de máximo-mínimo, máximo-cierre de ayer y cierre de ayer-mínimo (Cava, VIII.3, p. 202)
 float trueRange = ta.tr(true)
@@ -128,37 +145,64 @@ float atrAbs = switch smoothInput
 // ATR en porcentaje del cierre, con guarda de cierre cero
 float atrPct = close != 0.0 ? atrAbs / close * 100.0 : na
 
-// Línea k: k × ATR, o ATR + k × desviación típica del ATR (se calcula siempre; los ta.* van fuera de condiciones)
+// Líneas k: k × ATR, o ATR + k × desviación típica del ATR (se calcula siempre; los ta.* van fuera de condiciones)
 float atrSigma = ta.stdev(atrAbs, sigmaLenInput)
-float kAbs = unitInput == UNIT_MULT ? kInput * atrAbs : atrAbs + kInput * atrSigma
-float kPct = close != 0.0 ? kAbs / close * 100.0 : na
-string kLabel = unitInput == UNIT_MULT ? str.tostring(kInput) + "×ATR" : "ATR+" + str.tostring(kInput) + "σ"
+f_kLine(float k) =>
+    unitInput == UNIT_MULT ? k * atrAbs : atrAbs + k * atrSigma
+f_kPct(float kLine) =>
+    close != 0.0 ? kLine / close * 100.0 : na
+f_kLabel(float k) =>
+    unitInput == UNIT_MULT ? str.tostring(k) + "×ATR" : "ATR+" + str.tostring(k) + "σ"
+
+float kAbs  = f_kLine(k1Input)
+float kPct  = f_kPct(kAbs)
+float k2Abs = f_kLine(k2Input)
+float k2Pct = f_kPct(k2Abs)
+float k3Abs = f_kLine(k3Input)
+float k3Pct = f_kPct(k3Abs)
 
 
 // ————— Visuals
 // Cada plot aparece en Settings > Style. ATR: serie principal (continua, grosor 2). ATR %: serie secundaria (continua, grosor 1).
-// Línea k: derivada de su serie, discontinua grosor 1 y del mismo color (N107).
+// Líneas k: derivadas de su serie, discontinuas grosor 1 y del mismo color (N107). La 1 conserva el título de la versión anterior.
 plot(showBaseAbs ? atrAbs : na, "ATR", color = atrColorInput, linewidth = 2)
 plot(showBasePct ? atrPct : na, "ATR %", color = pctColorInput, linewidth = 1, format = format.percent)
 plot(showKAbs ? kAbs : na, "Línea k ATR", color = atrColorInput, linewidth = 1, linestyle = plot.linestyle_dashed)
 plot(showKPct ? kPct : na, "Línea k ATR %", color = pctColorInput, linewidth = 1, linestyle = plot.linestyle_dashed,
      format = format.percent)
+plot(showKAbs and showK2 ? k2Abs : na, "Línea k2 ATR", color = atrColorInput, linewidth = 1, linestyle = plot.linestyle_dashed)
+plot(showKPct and showK2 ? k2Pct : na, "Línea k2 ATR %", color = pctColorInput, linewidth = 1, linestyle = plot.linestyle_dashed,
+     format = format.percent)
+plot(showKAbs and showK3 ? k3Abs : na, "Línea k3 ATR", color = atrColorInput, linewidth = 1, linestyle = plot.linestyle_dashed)
+plot(showKPct and showK3 ? k3Pct : na, "Línea k3 ATR %", color = pctColorInput, linewidth = 1, linestyle = plot.linestyle_dashed,
+     format = format.percent)
+
+// Línea de estado: solo muestra la longitud (ajuste) y los k activos, uno al lado de otro. Plots sin dibujo (display.status_line).
+bool anyK = showKAbs or showKPct
+plot(anyK ? k1Input : na, "k1", color = color.gray, display = display.status_line)
+plot(anyK and showK2 ? k2Input : na, "k2", color = color.gray, display = display.status_line)
+plot(anyK and showK3 ? k3Input : na, "k3", color = color.gray, display = display.status_line)
 
 // Panel informativo: se escribe en la última vela y se limpia al desactivarlo
-var table infoTable = table.new(position.top_right, 2, 5, border_width = 1, border_color = color.gray)
+var table infoTable = table.new(position.top_right, 2, 9, border_width = 1, border_color = color.gray)
+
+f_row(int row, string title, string txt, color txtColor, string ts) =>
+    table.cell(infoTable, 0, row, title, text_color = color.white, bgcolor = color.new(color.black, 35), text_size = ts)
+    table.cell(infoTable, 1, row, txt, text_color = txtColor, bgcolor = color.new(color.black, 35), text_size = ts)
 
 if barstate.islast
+    table.clear(infoTable, 0, 0, 1, 8)
     if panelInput
         string ts = tableSizeInput == "Normal" ? size.normal : tableSizeInput == "Pequeño" ? size.small : size.tiny
         table.cell(infoTable, 0, 0, "Modo", text_color = color.white, bgcolor = color.new(#455A64, 15), text_size = ts)
         table.cell(infoTable, 1, 0, modeInput, text_color = color.white, bgcolor = color.new(#455A64, 15), text_size = ts)
-        table.cell(infoTable, 0, 1, "ATR (" + str.tostring(lengthInput) + ")", text_color = color.white, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 1, 1, showBaseAbs ? str.tostring(atrAbs, "#.##") : TXT_HIDDEN, text_color = atrColorInput, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 0, 2, "ATR %", text_color = color.white, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 1, 2, showBasePct ? str.tostring(atrPct, "#.##") + "%" : TXT_HIDDEN, text_color = pctColorInput, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 0, 3, kLabel, text_color = color.white, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 1, 3, showKAbs ? str.tostring(kAbs, "#.##") : TXT_HIDDEN, text_color = atrColorInput, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 0, 4, kLabel + " %", text_color = color.white, bgcolor = color.new(color.black, 35), text_size = ts)
-        table.cell(infoTable, 1, 4, showKPct ? str.tostring(kPct, "#.##") + "%" : TXT_HIDDEN, text_color = pctColorInput, bgcolor = color.new(color.black, 35), text_size = ts)
-    else
-        table.clear(infoTable, 0, 0, 1, 4)
+        f_row(1, "ATR (" + str.tostring(lengthInput) + ")", showBaseAbs ? str.tostring(atrAbs, "#.##") : TXT_HIDDEN, atrColorInput, ts)
+        f_row(2, "ATR %", showBasePct ? str.tostring(atrPct, "#.##") + "%" : TXT_HIDDEN, pctColorInput, ts)
+        f_row(3, f_kLabel(k1Input), showKAbs ? str.tostring(kAbs, "#.##") : TXT_HIDDEN, atrColorInput, ts)
+        f_row(4, f_kLabel(k1Input) + " %", showKPct ? str.tostring(kPct, "#.##") + "%" : TXT_HIDDEN, pctColorInput, ts)
+        if showK2
+            f_row(5, f_kLabel(k2Input), showKAbs ? str.tostring(k2Abs, "#.##") : TXT_HIDDEN, atrColorInput, ts)
+            f_row(6, f_kLabel(k2Input) + " %", showKPct ? str.tostring(k2Pct, "#.##") + "%" : TXT_HIDDEN, pctColorInput, ts)
+        if showK3
+            f_row(7, f_kLabel(k3Input), showKAbs ? str.tostring(k3Abs, "#.##") : TXT_HIDDEN, atrColorInput, ts)
+            f_row(8, f_kLabel(k3Input) + " %", showKPct ? str.tostring(k3Pct, "#.##") + "%" : TXT_HIDDEN, pctColorInput, ts)

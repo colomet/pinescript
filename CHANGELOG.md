@@ -35,6 +35,52 @@ Cada cambio va en una línea y bajo una sola palabra clave.
 
  * Sin cambios pendientes de publicar.
 
+== GEN43 0.3.1.0 - 2026-12-21 ==
+
+ * ENHANCEMENTS
+ * El grosor por defecto de la Media 1 y de la Media 2 pasa de 2 a 1 (petición de Antonio tras probar el script)
+
+ * UPDATE
+ * Cálculo y ajustes no cambian; solo el dibujo
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_MediasBasicas_ADL.pine
+GEN43_Rector_MediasBasicas_ADL_user-guide.md
+GEN43_Rector_MediasBasicas_ADL_technical-guide.md
+
+== GEN43 0.3.0.0 - 2026-12-21 ==
+
+ * NEW FEATURES
+ * Fusiona GEN43 (EMA 50 con suavizado) y GEN47 (SMA 50) en un solo indicador de dos medias: Media 1 (SMA 50) y Media 2 (EMA 50), las dos visibles por defecto, cada una con su casilla «Mostrar», tipo, periodo, fuente, desplazamiento, color y grosor
+ * Tipos disponibles: SMA, EMA, WMA, SMMA (RMA), VWMA y HMA
+ * El suavizado y las bandas de Bollinger se conservan y actúan sobre la Media 2
+
+ * UPDATE
+ * La carpeta pasa a `GEN43_Rector_MediasBasicas_ADL`; GEN47 desaparece del repositorio (sustituido por esta fusión)
+ * Colores: Media 1 azul `#2962FF`, Media 2 morado `#7B1FA2`, suavizado naranja discontinuo `#EF6C00`
+
+= Archivos revisados =
+-----------------------
+GEN43_Rector_MediasBasicas_ADL.pine
+GEN43_Rector_MediasBasicas_ADL_user-guide.md
+GEN43_Rector_MediasBasicas_ADL_technical-guide.md
+
+== GEN73 0.3.0.0 - 2026-12-21 ==
+
+ * ADDITIONS
+ * Añadir hasta tres líneas de k veces el ATR, con el ajuste «Líneas de múltiplo (1 a 3)» y k1 = 1,5, k2 = 2 y k3 = 3 por defecto
+ * Desactivar por defecto el panel informativo y ocultar los valores de los ajustes junto al título del gráfico
+ * Mostrar junto al título solo la longitud y los k de las líneas activas
+ * Ampliar el panel informativo a 9 filas (una pareja por línea activa)
+ * Cálculo del ATR, señales y alertas no cambian; con una sola línea se ve igual que la 0.2.4.0
+
+= Archivos revisados =
+-----------------------
+GEN73_Gestion_ATR.pine
+GEN73_Gestion_ATR_user-guide.md
+GEN73_Gestion_ATR_technical-guide.md
+
 == JLC42 0.3.2.0 - 2026-12-20 ==
 
  * UPDATE

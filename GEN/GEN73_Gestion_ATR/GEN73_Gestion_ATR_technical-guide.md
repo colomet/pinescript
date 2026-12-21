@@ -5,7 +5,7 @@ Qué dice la fuente, qué se ha añadido y cómo se lee. Cómo se ajusta, en la 
 | Campo | Valor |
 |---|---|
 | Código y familia | GEN73 · Gestión («¿cuándo salgo?») |
-| Script | Versión 0.2.4.0 |
+| Script | Versión 0.3.0.0 |
 | Pine | v6 · indicador en panel aparte |
 | Tipo de cálculo | Volatilidad |
 
@@ -27,7 +27,7 @@ Calcula el True Range con el cierre anterior y lo suaviza con la media elegida (
 | Usar el rango como margen que se adapta a la volatilidad | Fuente | VIII.3.1, p. 203 |
 | Promediarlo (ATR), longitud 14 y suavizado RMA | [Aportado] | Cálculo habitual del ATR; Cava no lo promedia |
 | ATR en % del cierre | [Aportado] | Para comparar activos o épocas; no está en Cava |
-| Línea de k veces el ATR (k = 1,5 por defecto) | [Aportado] | Cava da el doble del rango verdadero para validar un escape (p. 203); como stop no da múltiplo [Hueco declarado] |
+| Líneas de k veces el ATR (hasta tres; k = 1,5, 2 y 3 por defecto) | [Aportado] | Cava da el doble del rango verdadero para validar un escape (p. 203); como stop no da múltiplo [Hueco declarado]. El número de líneas y el 3 son elección de Antonio |
 | Unidad «Sigma del ATR» (ATR + k × desviación típica del ATR) | [Aportado] | Medida estadística habitual; no está en Cava |
 
 ## Cómo se lee
@@ -35,7 +35,7 @@ Calcula el True Range con el cierre anterior y lo suaviza con la media elegida (
 - Línea más alta: más volatilidad; más baja: menos. Es un tamaño, no una dirección.
 - Como margen de un stop o de un escape: un múltiplo del ATR en unidades de precio (serie «ATR»). Cava da el doble del rango verdadero para validar un escape (p. 203); para stops no da múltiplo [Hueco declarado]. JLC71 propone 0,3 y 0,5 × ATR [Propuesta] como margen bajo soporte o media.
 - Para comparar activos o épocas, el ATR % (el ATR de precio no es comparable entre activos de distinto precio).
-- Línea k (discontinua, mismo color que su serie): la distancia del stop. Con k = 1,5 es una vez y media el ATR; el nivel del stop es esa distancia restada (largos) o sumada (cortos) al precio de referencia que elijas. La línea no es un precio.
+- Líneas k (discontinuas, mismo color que su serie): la distancia del stop. Con k1 = 1,5 es una vez y media el ATR; el nivel del stop es esa distancia restada (largos) o sumada (cortos) al precio de referencia que elijas. La línea no es un precio.
 - Con la unidad «Sigma»: ATR + k × σ(ATR). Compara el ATR con su propia variación (volatilidad anormalmente alta); no es un stop.
 
 ## Qué no dice
@@ -51,9 +51,11 @@ JLC71 (calcula su propio ATR para los márgenes de sus reglas) y JLC91 (idem, en
 - `ta.tr(true)`: True Range con cierre anterior; en la primera vela no hay cierre previo y se queda con máximo menos mínimo.
 - Las cuatro medias (RMA, SMA, EMA y WMA) se calculan siempre y después se elige una; el valor es el mismo que calcular solo la elegida.
 - ATR % = ATR / cierre × 100, con guarda de cierre cero.
-- Línea k: `k × ATR` (unidad Múltiplo) o `ATR + k × ta.stdev(ATR, sigma velas)` (unidad Sigma); en % = línea / cierre × 100, con guarda de cierre cero. La desviación típica se calcula siempre, aunque no se use.
+- Líneas k (1 a 3, cada una con su k): `k × ATR` (unidad Múltiplo) o `ATR + k × ta.stdev(ATR, sigma velas)` (unidad Sigma); en % = línea / cierre × 100, con guarda de cierre cero. La desviación típica se calcula siempre, aunque no se use.
 - Modo de la línea: «Además» dibuja la serie base y la línea k; «En lugar» oculta la serie base (pero el panel muestra «Oculto») y deja la línea k; «No mostrar» deja el script como la 0.1.1.0.
-- Trazo: la línea k es derivada de su serie, así que va discontinua de grosor 1 y del mismo color (N107 §1).
+- Número de líneas: «Líneas de múltiplo» (1, 2 o 3) solo decide cuáles de los seis `plot` k se dibujan (los `plot` de las líneas 2 y 3 valen `na` si no están activas); el cálculo de las tres se hace siempre. La línea 1 conserva los títulos de `plot` de la 0.2.x.
+- Línea de estado (junto al título): los ajustes llevan `display.none`, salvo la longitud; los k activos salen de tres `plot` sin dibujo («k1», «k2», «k3», `display.status_line`) que valen `na` si su línea no está activa o con «No mostrar». Resultado: «GEN73 ATR 14 1.5 2 3» (con las tres líneas).
+- Trazo: las líneas k son derivadas de su serie, así que va discontinua de grosor 1 y del mismo color (N107 §1).
 - Escala: ATR y ATR % comparten panel y escala (Pine no permite dos ejes). En un activo de precio alto, el ATR % queda cerca de cero: usa «Solo ATR %».
 
 ---
@@ -69,3 +71,4 @@ JLC71 (calcula su propio ATR para los márgenes de sus reglas) y JLC91 (idem, en
 | 0.2.2.0 | 2026-12-20 | El valor por defecto de k pasa de 2 a 1,5 (pedido de Antonio). Describe el script 0.2.2.0 |
 | 0.2.3.0 | 2026-12-20 | El panel pasa a letra Diminuto (estándar de tablas) con el ajuste «Tamaño de texto». Describe el script 0.2.3.0 |
 | 0.2.4.0 | 2026-12-20 | El tamaño de texto por defecto del panel pasa a Pequeño. Describe el script 0.2.4.0 |
+| 0.3.0.0 | 2026-12-21 | Hasta tres líneas de k veces el ATR (k1 = 1,5, k2 = 2, k3 = 3). Describe el script 0.3.0.0 |

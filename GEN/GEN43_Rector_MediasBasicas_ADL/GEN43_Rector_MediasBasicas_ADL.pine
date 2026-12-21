@@ -1,0 +1,152 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// SPDX-License-Identifier: MPL-2.0
+// © colomet 2026
+
+//@version=6
+indicator(title = "[GEN43 Trend] Basic moving averages: SMA and EMA", shorttitle = "GEN43 Basic MAs", overlay = true,
+     timeframe = "", timeframe_gaps = true)
+
+// ————— About
+// Versión: 0.3.1.0 · Explicit Versioning (W.X.Y.Z) · 21/12/2026
+// Qué es: dos medias móviles del precio en un solo indicador. Cada una se puede mostrar u ocultar, y elegir su tipo
+//   (SMA, EMA, WMA, SMMA, VWMA o HMA), periodo, fuente y desplazamiento. Por defecto: Media 1 = SMA de 50 velas y
+//   Media 2 = EMA de 50 velas, las dos visibles. Sobre la Media 2 hay un suavizado opcional (otra media, con bandas
+//   de Bollinger si se elige). Sin señales ni alertas.
+// Cómo configurarlo: (1) de serie salen la SMA 50 y la EMA 50; sirve para ver cuánto se separan. (2) Para una sola
+//   media, apaga la otra con su casilla «Mostrar». (3) Para dos periodos distintos, cambia el periodo de cada una
+//   (p. ej. SMA 50 y SMA 200: pon tipo SMA en las dos). (4) El suavizado solo actúa sobre la Media 2 y viene apagado.
+// Cómo se lee: línea azul = Media 1; línea morada = Media 2; línea naranja discontinua (solo con suavizado) = media
+//   del tipo elegido calculada sobre la Media 2; banda naranja atenuada con relleno (solo con «SMA + Bandas de Bollinger») = esa
+//   media más y menos la desviación típica de la Media 2 por el multiplicador; mide cuánto ha variado la Media 2,
+//   no la dispersión del precio. Con las dos a 50, la EMA reacciona antes que la SMA y se separan en los giros.
+// Datos y marco: gráfico actual, cualquier marco temporal. No pide símbolos externos. VWMA necesita volumen.
+// Fuente: SMA 50: Pablo Gil (canal Pablo Gil Trader). EMA 50: Alex Ruiz. Suavizado y bandas: indicador integrado
+//   «Moving Average Exponential» de TradingView (plantilla oficial, dominio público).
+// Créditos: fusión de los antiguos GEN43 0.2.1.0 (EMA 50 con suavizado) y GEN47 0.1.0.0 (SMA 50); código propio salvo la base de la
+//   plantilla de TradingView; de las fuentes solo vienen los periodos.
+// Marcas: [Aportado] periodo 50 de la EMA (Alex Ruiz) y de la SMA (Pablo Gil; [Por confirmar] contra el vídeo).
+//   [Propuesta] reunir las dos medias en un indicador, los tipos WMA, SMMA, VWMA y HMA y los colores.
+// Aviso: herramienta de análisis; no es una recomendación de inversión.
+
+
+// ————— Constants
+const int LENGTH_DEFAULT = 50 // [Aportado] periodo 50 de las dos medias
+const int LENGTH_MIN = 1 // Mínimo de velas
+const int LENGTH_MAX = 1000 // Máximo de velas
+const int SMOOTH_LENGTH_DEFAULT = 14 // Longitud del suavizado: valor de la plantilla de TradingView
+const float BB_MULT_DEFAULT = 2.0 // Multiplicador de las bandas: valor de la plantilla de TradingView
+const string GRUPO_M1 = "Media 1" // Primera media
+const string GRUPO_M2 = "Media 2" // Segunda media
+const string GRUPO_SUAVIZADO = "Suavizado de la Media 2" // Media sobre la Media 2
+const string GRUPO_INFO = "Info" // Resumen de solo lectura
+const string LOOK_M1 = "lookM1" // Clave «inline»: color y grosor de la Media 1
+const string LOOK_M2 = "lookM2" // Clave «inline»: color y grosor de la Media 2
+const string T_SMA = "SMA" // Media simple
+const string T_EMA = "EMA" // Media exponencial
+const string T_WMA = "WMA" // Media ponderada
+const string T_RMA = "SMMA (RMA)" // Media suavizada de Wilder
+const string T_VWMA = "VWMA" // Media ponderada por volumen
+const string T_HMA = "HMA" // Media de Hull
+const string MA_NINGUNA = "Ninguna" // Opción sin suavizado
+const string MA_SMA_BB = "SMA + Bandas de Bollinger" // Opción con bandas
+const string TT_TIPO = "SMA: todas las velas pesan igual (lenta, estable). EMA: pesa más las últimas (reacciona antes). " +
+     "WMA: ponderada lineal. SMMA (RMA): muy suave, la de Wilder. VWMA: pondera por volumen; sin volumen no se dibuja. " +
+     "HMA: de Hull, rápida y con poco retraso."
+const string TT_BB = "Solo se aplica con «SMA + Bandas de Bollinger». Distancia entre la media y cada banda, " +
+     "en desviaciones típicas de la Media 2."
+
+
+// ————— Inputs
+bool show1Input = input.bool(true, "Mostrar", group = GRUPO_M1,
+     tooltip = "Muestra u oculta la Media 1. De serie: SMA de 50 velas.")
+string type1Input = input.string(T_SMA, "Tipo", options = [T_SMA, T_EMA, T_WMA, T_RMA, T_VWMA, T_HMA], group = GRUPO_M1,
+     tooltip = TT_TIPO)
+int len1Input = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = LENGTH_MIN, maxval = LENGTH_MAX, group = GRUPO_M1,
+     tooltip = "Velas de la media. Menos velas: sigue más de cerca al precio y da más cruces falsos. " +
+     "50 velas: unas 10 semanas en diario, 50 semanas en semanal.")
+float src1Input = input.source(close, "Fuente", group = GRUPO_M1,
+     tooltip = "Precio con el que se calcula. Por defecto: cierre.")
+int off1Input = input.int(0, "Desplazamiento", minval = -500, maxval = 500, group = GRUPO_M1, display = display.none,
+     tooltip = "Velas que se desplaza la línea. Positivo: hacia la derecha. No desplaza el suavizado.")
+color color1Input = input.color(#2962FF, "Color / grosor", group = GRUPO_M1, inline = LOOK_M1)
+int width1Input = input.int(1, "", minval = 1, maxval = 4, group = GRUPO_M1, inline = LOOK_M1,
+     tooltip = "Color y grosor de la línea (de 1 a 4 píxeles). Solo cambian el dibujo.")
+
+bool show2Input = input.bool(true, "Mostrar", group = GRUPO_M2,
+     tooltip = "Muestra u oculta la Media 2. De serie: EMA de 50 velas.")
+string type2Input = input.string(T_EMA, "Tipo", options = [T_SMA, T_EMA, T_WMA, T_RMA, T_VWMA, T_HMA], group = GRUPO_M2,
+     tooltip = TT_TIPO)
+int len2Input = input.int(LENGTH_DEFAULT, "Longitud (velas)", minval = LENGTH_MIN, maxval = LENGTH_MAX, group = GRUPO_M2,
+     tooltip = "Velas de la media. Más velas: línea más lenta y suave.")
+float src2Input = input.source(close, "Fuente", group = GRUPO_M2,
+     tooltip = "Precio con el que se calcula. Por defecto: cierre.")
+int off2Input = input.int(0, "Desplazamiento", minval = -500, maxval = 500, group = GRUPO_M2, display = display.none,
+     tooltip = "Velas que se desplaza la línea. Positivo: hacia la derecha. No desplaza el suavizado ni las bandas.")
+color color2Input = input.color(#7B1FA2, "Color / grosor", group = GRUPO_M2, inline = LOOK_M2)
+int width2Input = input.int(1, "", minval = 1, maxval = 4, group = GRUPO_M2, inline = LOOK_M2,
+     tooltip = "Color y grosor de la línea (de 1 a 4 píxeles). Solo cambian el dibujo.")
+
+string maTypeInput = input.string(MA_NINGUNA, "Tipo", group = GRUPO_SUAVIZADO, display = display.none,
+     options = [MA_NINGUNA, T_SMA, MA_SMA_BB, T_EMA, T_RMA, T_WMA, T_VWMA, T_HMA],
+     tooltip = "Media que se calcula sobre la Media 2 para suavizarla. «Ninguna» la desactiva (de serie).")
+bool isBB = maTypeInput == MA_SMA_BB
+bool enableMA = maTypeInput != MA_NINGUNA
+int maLengthInput = input.int(SMOOTH_LENGTH_DEFAULT, "Longitud", minval = 1, group = GRUPO_SUAVIZADO,
+     display = display.none, active = enableMA,
+     tooltip = "Velas de la media de suavizado. Solo se aplica si el tipo no es «Ninguna».")
+float bbMultInput = input.float(BB_MULT_DEFAULT, "Multiplicador de bandas", minval = 0.001, maxval = 50,
+     step = 0.5, tooltip = TT_BB, group = GRUPO_SUAVIZADO, display = display.none, active = isBB)
+
+string fichaInput = input.text_area("Dos medias del precio en un indicador: Media 1 (SMA 50) y Media 2 (EMA 50), " +
+     "con tipo, periodo, fuente y desplazamiento ajustables. Para una sola media, apaga la otra. Suavizado opcional " +
+     "sobre la Media 2. Sin señales. SMA 50: Pablo Gil; EMA 50: Alex Ruiz.", "Ficha", group = GRUPO_INFO, active = false)
+
+
+// ————— Function declarations
+//@function Media del tipo elegido sobre la serie indicada.
+//@param source Serie sobre la que se calcula.
+//@param length Número de velas.
+//@param maType Tipo de media: una de las opciones de los inputs «Tipo».
+//@returns Valor de la media en la vela actual; na si el tipo no existe o VWMA no tiene volumen.
+ma(float source, int length, string maType) =>
+    // Todas las medias se calculan en todas las velas; el «switch» solo elige cuál devolver.
+    float smaValue  = ta.sma(source, length)
+    float emaValue  = ta.ema(source, length)
+    float rmaValue  = ta.rma(source, length)
+    float wmaValue  = ta.wma(source, length)
+    float vwmaValue = ta.vwma(source, length)
+    float hmaValue  = ta.hma(source, length)
+    switch maType
+        T_SMA     => smaValue
+        MA_SMA_BB => smaValue // Las bandas se calculan alrededor de una SMA
+        T_EMA     => emaValue
+        T_RMA     => rmaValue
+        T_WMA     => wmaValue
+        T_VWMA    => vwmaValue
+        T_HMA     => hmaValue
+        => na
+
+
+// ————— Calculations
+float ma1 = ma(src1Input, len1Input, type1Input)
+float ma2 = ma(src2Input, len2Input, type2Input)
+
+// Media de suavizado sobre la Media 2, solo si se ha elegido un tipo; sin tipo queda en na y no se dibuja.
+float maAll = ma(ma2, maLengthInput, maTypeInput) // Se calcula siempre; no se llama dentro de una condición
+float smoothingMA = enableMA ? maAll : na
+// Desviación típica de la Media 2 (no del precio) por el multiplicador: ancho de cada banda.
+float stDevAll = ta.stdev(ma2, maLengthInput)
+float smoothingStDev = isBB ? stDevAll * bbMultInput : na
+
+
+// ————— Visuals
+plot(show1Input ? ma1 : na, "Media 1", color = color1Input, linewidth = width1Input, offset = off1Input)
+plot(show2Input ? ma2 : na, "Media 2", color = color2Input, linewidth = width2Input, offset = off2Input)
+plot(smoothingMA, "Media sobre la Media 2", color = #EF6C00, linewidth = 1, linestyle = plot.linestyle_dashed,
+     display = enableMA ? display.all : display.none, editable = enableMA)
+bbUpperBand = plot(smoothingMA + smoothingStDev, title = "Banda superior", color = color.new(#EF6C00, 30), linewidth = 1,
+     display = isBB ? display.all : display.none, editable = isBB)
+bbLowerBand = plot(smoothingMA - smoothingStDev, title = "Banda inferior", color = color.new(#EF6C00, 30), linewidth = 1,
+     display = isBB ? display.all : display.none, editable = isBB)
+fill(bbUpperBand, bbLowerBand, color = isBB ? color.new(#EF6C00, 90) : na, title = "Relleno de bandas",
+     display = isBB ? display.all : display.none, editable = isBB)
